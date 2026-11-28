@@ -39,8 +39,7 @@ class Registry:
             h["count"] += 1
             h["sum"] += value
             for b in buckets:
-                if value <= b:
-                    h["buckets"][b] += 1
+                h["buckets"][b] += int(value <= b)
             h["values"].append(value)
             del h["values"][:-keep]          # bounded memory; used for p95/p99
 

@@ -51,16 +51,11 @@ def render_metric_card(
         badge_html = render_status_badge(badge_text, variant=badge_variant, return_html=True)
 
     st.markdown(
-        f"""
-        <div class="ss-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.35rem;">
-                <div class="ss-metric-label" style="margin-bottom:0;">{safe_label}</div>
-                {badge_html}
-            </div>
-            <div class="ss-metric-value">{safe_value}</div>
-            {caption_html}
-        </div>
-        """,
+        (f'<div class="ss-card">'
+         '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.35rem;">'
+         f'<div class="ss-metric-label" style="margin-bottom:0;">{safe_label}</div>'
+         f'{badge_html}</div><div class="ss-metric-value">{safe_value}</div>'
+         f'{caption_html}</div>'),
         unsafe_allow_html=True
     )
 

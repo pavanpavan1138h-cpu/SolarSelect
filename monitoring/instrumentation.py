@@ -57,6 +57,7 @@ def _variants():
 
 def monitored_factory(factory, registry=REGISTRY):
     def build(settings):
+        registry.set_gauge("solarselect_model_loaded", 0.0)
         provider = factory(settings)
         return MonitoredProvider(provider, registry)
     return build

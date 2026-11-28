@@ -9,9 +9,10 @@ import pandas as pd
 
 from src.energy_economics.catalogue import ReadOnlyPanelCatalogue
 from src.roof_fit.engine import RoofFitEngine
+from app.backend.workflows import DashboardWorkflows
 
 
-class SolarSelectPlatformService:
+class SolarSelectPlatformService(DashboardWorkflows):
     """
     Service adapter providing read-only access to existing Phase 6, 7, and 8 interfaces
     without duplicating business logic.
