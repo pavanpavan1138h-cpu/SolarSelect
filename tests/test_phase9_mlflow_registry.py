@@ -191,9 +191,12 @@ def test_historical_runs_preservation(project_root: Path):
     conn.close()
 
 
-def test_logged_visualization_artifacts(project_root: Path):
-    """Verify that academic evaluation visualizations are attached to existing primary runs in mlflow.db."""
-    db_file = project_root / "mlflow.db"
+def test_logged_visualization_artifacts(project_root: Path, tmp_path: Path):
+    """Verify historical visualizations through a portable, non-mutating tracking copy."""
+    from scripts.portable_mlflow import prepare
+    portable = tmp_path / "tracking"
+    prepare(project_root, portable)
+    db_file = portable / "mlflow.db"
     assert db_file.exists()
 
     client = MlflowClient(f"sqlite:///{db_file.as_posix()}")
@@ -227,6 +230,8 @@ def test_logged_visualization_artifacts(project_root: Path):
         "visualizations/cohort_model_comparison.png",
     }
     assert expected_full.issubset(full_artifacts)
+    assert Path(client.download_artifacts(peer_run.info.run_id, "visualizations/actual_vs_predicted.png")).is_file()
+    assert Path(client.download_artifacts(full_run.info.run_id, "visualizations/actual_vs_predicted.png")).is_file()
 
 
 def test_model_artifact_immutability(project_root: Path):

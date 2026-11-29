@@ -15,8 +15,8 @@ stages:
       nfiles: 4
     - path: src/prepare_phase3_data.py
       hash: md5
-      md5: 743a95a3a73b89b8b50c3f89e01d3f0b
-      size: 52650
+      md5: 0c377d257ca55676005e35d7eeab18e7
+      size: 61573
     outs:
     - path: data/processed/kaggle_benchmark/plant1_prepared.csv
       hash: md5
