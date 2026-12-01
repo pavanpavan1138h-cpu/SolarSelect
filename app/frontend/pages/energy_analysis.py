@@ -15,6 +15,7 @@ from app.frontend.components.ui import (
     render_metric_card,
 )
 from app.backend.services import SolarSelectPlatformService
+from app.frontend.workflows import historical_workflow
 
 
 def render_energy_page(service: SolarSelectPlatformService) -> None:
@@ -42,11 +43,13 @@ def render_energy_page(service: SolarSelectPlatformService) -> None:
     )
 
     if not show_demo:
+        if historical_workflow(service):
+            return
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             render_metric_card(
                 label="Specific Daily Yield",
-                value="— kWh/kWp",
+                value="— kWh/kWp/day",
                 caption="Phase 5 ML Estimate",
                 badge_text="Pending Lag Policy",
                 badge_variant="neutral"
@@ -91,11 +94,15 @@ def render_energy_page(service: SolarSelectPlatformService) -> None:
             title="DEMONSTRATION MODE ACTIVE"
         )
 
+        years = list(range(1, 26))
+        baseline = [45000.0] * 25
+        compounded = [45000.0 * ((1 - 0.0055) ** (t - 1)) for t in years]
+
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             render_metric_card(
                 label="Demo Specific Yield",
-                value="3.85 kWh/kWp",
+                value="3.85 kWh/kWp/day",
                 caption="Synthetic Demonstration",
                 badge_text="Demo Value",
                 badge_variant="neutral"
@@ -111,7 +118,7 @@ def render_energy_page(service: SolarSelectPlatformService) -> None:
         with m3:
             render_metric_card(
                 label="25-Yr Baseline",
-                value="1,125.0 MWh",
+                value=f"{sum(baseline) / 1000:,.1f} MWh",
                 caption="Constant Nominal",
                 badge_text="Demo Value",
                 badge_variant="neutral"
@@ -119,7 +126,7 @@ def render_energy_page(service: SolarSelectPlatformService) -> None:
         with m4:
             render_metric_card(
                 label="Degraded Total (0.55%/yr)",
-                value="1,053.4 MWh",
+                value=f"{sum(compounded) / 1000:,.1f} MWh",
                 caption="Compounded Degradation",
                 badge_text="Demo Value",
                 badge_variant="neutral"
@@ -130,9 +137,6 @@ def render_energy_page(service: SolarSelectPlatformService) -> None:
             subtitle="Comparison of constant baseline vs compounded annual degradation (d = 0.55%/yr)"
         )
 
-        years = list(range(1, 26))
-        baseline = [45000.0] * 25
-        compounded = [45000.0 * ((1 - 0.0055) ** (t - 1)) for t in years]
 
         fig = go.Figure()
         fig.add_trace(go.Scatter(

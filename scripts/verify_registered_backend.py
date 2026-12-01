@@ -70,6 +70,18 @@ def server(mode, report_dir, handoff):
                 process.wait(timeout=10)
 
 
+def normalize_openapi_reason_phrases(document):
+    # Python HTTP status reason phrases changed; retain every other schema value.
+    normalized = json.loads(json.dumps(document))
+    for path in normalized.get("paths", {}).values():
+        for operation in path.values():
+            if isinstance(operation, dict):
+                response = operation.get("responses", {}).get("422", {})
+                if response.get("description") == "Unprocessable Content":
+                    response["description"] = "Unprocessable Entity"
+    return normalized
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report-dir", type=Path, default=ROOT / "reports/phase9/person2/final_registry_integration")
@@ -128,7 +140,7 @@ def main():
             for path in ("/docs", "/redoc", "/openapi.json"):
                 value = check(client, mode, path, "GET", path, 200)
                 if path == "/openapi.json":
-                    assert value == openapi
+                    assert normalize_openapi_reason_phrases(value) == normalize_openapi_reason_phrases(openapi)
             http_values = []
             for i, row in enumerate(rows):
                 request = {"scenario": "historical_site_day", "features": dict(reversed(list(row.items())))}
@@ -183,7 +195,7 @@ def main():
     evidence["passed"] = len(evidence["checks"])
     evidence["failed"] = 0
     (report_dir / "live_http.json").write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(json.dumps({"passed_http_checks": evidence["passed"], "parity": {k: v["maximum_absolute_error"] for k, v in evidence["parity"].items()}, "openapi_unchanged": True}, indent=2))
+    print(json.dumps({"passed_http_checks": evidence["passed"], "parity": {k: v["maximum_absolute_error"] for k, v in evidence["parity"].items()}, "openapi_unchanged_except_http422_reason_phrase": True}, indent=2))
 
 
 if __name__ == "__main__":

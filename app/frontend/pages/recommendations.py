@@ -16,6 +16,7 @@ from app.frontend.components.ui import (
     render_status_badge,
 )
 from app.backend.services import SolarSelectPlatformService
+from app.frontend.workflows import recommendation_workflow
 
 
 def render_recommendations_page(service: SolarSelectPlatformService) -> None:
@@ -29,8 +30,8 @@ def render_recommendations_page(service: SolarSelectPlatformService) -> None:
     render_banner(
         message=(
             "Eligibility Governance: Primary ranking is strictly restricted to candidates with "
-            "RECOMMENDATION_ELIGIBLE or RECOMMENDATION_FLAGGED status. Real prospective configurations "
-            "currently evaluate strictly to RECOMMENDATION_NOT_EVALUATED and are never displayed as successful recommendations."
+            "RECOMMENDATION_ELIGIBLE or RECOMMENDATION_FLAGGED status. Quoted scenarios below are evaluated "
+            "from submitted assumptions; prospective ML forecasts remain blocked without an approved lag policy."
         ),
         variant="info",
         title="Recommendation Governance"
@@ -43,35 +44,36 @@ def render_recommendations_page(service: SolarSelectPlatformService) -> None:
 
     if not show_demo:
         render_empty_state(
-            title="No Candidate Configurations Currently Eligible",
+            title="Candidate Evaluation Inputs",
             description=(
-                "Prospective rooftop configurations currently evaluate to RECOMMENDATION_NOT_EVALUATED "
-                "due to unverified AC/DC metering (B-1), missing prospective yield history (B-2), unpopulated panel pricing, "
-                "and unpopulated inverter records. Returning NOT_EVALUATED is the compliant engineering verdict. "
-                "Toggle demonstration mode above to preview the multi-criteria ranking interface."
+                "Supply roof geometry, financial assumptions, module quotations and inverter specifications "
+                "to evaluate real engineering scenarios below. The reference checklist describes the default "
+                "state before inputs are supplied. Prospective ML forecasts still require an approved lag "
+                "policy (B-2); AC/DC metering remains unverified (B-1)."
             ),
             badge_text="RECOMMENDATION_NOT_EVALUATED (Preserved)"
         )
 
         render_section_header(
-            title="Mandatory Feasibility Gate Status Across Real Candidates",
-            subtitle="Ordered evaluation hierarchy defined in Mathematical Specification §4.7"
+            title="Candidate Gate Checklist (Not Evaluated)",
+            subtitle="Default state before inputs; the scenario workflow below evaluates your submitted roof and quotations."
         )
 
         gate_df = pd.DataFrame([
-            {"Evaluation Gate": "1. Geometric Feasibility", "Module": "Phase 7 Placement Engine", "Verdict": "FEASIBLE", "Status": "PASS"},
-            {"Evaluation Gate": "2. Catalogue Validity", "Module": "Phase 6 Catalogue", "Verdict": "VALID", "Status": "PASS"},
-            {"Evaluation Gate": "3. Capacity Distribution", "Module": "Training Distribution", "Verdict": "CAPACITY_ELIGIBLE", "Status": "PASS"},
+            {"Evaluation Gate": "1. Geometric Feasibility", "Module": "Phase 7 Placement Engine", "Verdict": "NOT_EVALUATED", "Status": "NOT EVALUATED"},
+            {"Evaluation Gate": "2. Catalogue Validity", "Module": "Phase 6 Catalogue", "Verdict": "NOT_EVALUATED", "Status": "NOT EVALUATED"},
+            {"Evaluation Gate": "3. Capacity Distribution", "Module": "Training Distribution", "Verdict": "NOT_EVALUATED", "Status": "NOT EVALUATED"},
             {"Evaluation Gate": "4. Energy Prediction", "Module": "Phase 5 Inference", "Verdict": "PREDICTION_PENDING_LAG_POLICY", "Status": "BLOCKED (B-2)"},
             {"Evaluation Gate": "5. Electrical Compatibility", "Module": "Phase 8 Electrical", "Verdict": "NOT_EVALUATED_INSUFFICIENT_SPECS", "Status": "BLOCKED (Inverter)"},
             {"Evaluation Gate": "6. Economic Feasibility", "Module": "Phase 8 Cost Engine", "Verdict": "NOT_EVALUATED_MISSING_COSTS", "Status": "BLOCKED (Pricing)"},
             {"Evaluation Gate": "7. Overall Eligibility", "Module": "Feasibility Evaluator", "Verdict": "RECOMMENDATION_NOT_EVALUATED", "Status": "GOVERNANCE VERDICT"},
         ])
         st.dataframe(gate_df, use_container_width=True, hide_index=True)
+        recommendation_workflow(service)
 
     else:
         render_banner(
-            message="Demonstration candidate set illustrating 2-objective Pareto peeling and trade-off explanation narrative.",
+            message="Independent synthetic candidate illustration; not linked to roof, energy or financial page results. No live MCDA scoring is performed.",
             variant="warning",
             title="DEMONSTRATION MODE ACTIVE"
         )
@@ -87,10 +89,10 @@ def render_recommendations_page(service: SolarSelectPlatformService) -> None:
             )
         with m2:
             render_metric_card(
-                label="Consensus Status",
-                value="CONSENSUS",
-                caption="Pareto Top = Weighted Top",
-                badge_text="MCDA Score: 0.942",
+                label="Illustrative Selection",
+                value="PREVIEW",
+                caption="No live preference weights or scoring",
+                badge_text="MCDA Not Evaluated",
                 badge_variant="success"
             )
         with m3:
@@ -110,7 +112,7 @@ def render_recommendations_page(service: SolarSelectPlatformService) -> None:
         demo_cands = [
             {"id": "SYNTH_P7_A", "energy": 45000, "lcoe": 0.047, "rank": "Frontier 1", "desc": "Balanced commercial solution"},
             {"id": "SYNTH_P7_B", "energy": 40000, "lcoe": 0.045, "rank": "Frontier 1", "desc": "Lowest cost per kWh"},
-            {"id": "SYNTH_P7_C", "energy": 42000, "lcoe": 0.051, "rank": "Frontier 2", "desc": "Dominated by A and B"},
+            {"id": "SYNTH_P7_C", "energy": 42000, "lcoe": 0.051, "rank": "Frontier 2", "desc": "Dominated by A"},
             {"id": "SYNTH_P7_D", "energy": 36000, "lcoe": 0.054, "rank": "Frontier 3", "desc": "Dominated alternative"},
         ]
 
@@ -147,10 +149,10 @@ def render_recommendations_page(service: SolarSelectPlatformService) -> None:
             """
             <div style="background-color:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:1rem; margin-top:1rem;">
                 <div style="font-size:0.9rem; font-weight:600; color:#0F172A; margin-bottom:0.25rem;">
-                    Recommendation Explanation (Consensus Narrative)
+                    Illustrative Trade-Off Explanation
                 </div>
                 <div style="font-size:0.85rem; color:#475569; line-height:1.5;">
-                    Configuration <strong>SYNTH_P7_A</strong> is selected on Pareto Frontier 1. It achieves an optimal balance between maximizing total generation (45,000 kWh/yr) and maintaining competitive LCOE ($0.047/kWh). Weighted multi-criteria scoring confirms consensus alignment with user preference weights (60% Energy, 40% LCOE).
+                    Configuration <strong>SYNTH_P7_A</strong> is an illustrative member of Pareto Frontier 1: 45,000 kWh/yr at $0.047/kWh. Candidate B has lower LCOE and lower energy. Neither dominates the other. No weighted ranking or production recommendation has been computed.
                 </div>
             </div>
             """,

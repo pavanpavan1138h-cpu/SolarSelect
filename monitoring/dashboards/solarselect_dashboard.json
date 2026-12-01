@@ -1,237 +1,697 @@
 {
- "title": "SolarSelect Monitoring",
- "uid": "solarselect-mon",
- "schemaVersion": 39,
- "templating": {
-  "list": [
-   {
-    "name": "DS_PROMETHEUS",
-    "type": "datasource",
-    "query": "prometheus"
-   }
-  ]
- },
- "panels": [
-  {
-   "type": "timeseries",
-   "title": "Request rate by route",
-   "gridPos": {
-    "x": 0,
-    "y": 0,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
-    {
-     "expr": "sum by (route) (rate(solarselect_http_requests_total[5m]))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
+  "title": "SolarSelect — MLOps & API Monitoring",
+  "uid": "solarselect-mon",
+  "description": "Operational, API performance, ML model inference, and governance monitoring for SolarSelect (Prometheus datasource).",
+  "tags": ["solarselect", "mlops", "prometheus", "api"],
+  "timezone": "browser",
+  "editable": false,
+  "graphTooltip": 1,
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
   },
-  {
-   "type": "timeseries",
-   "title": "5xx ratio",
-   "gridPos": {
-    "x": 6,
-    "y": 0,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
-    {
-     "expr": "sum(rate(solarselect_http_requests_total{status=\"5xx\"}[5m])) / sum(rate(solarselect_http_requests_total[5m]))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "percentunit"
-    }
-   }
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROMETHEUS",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {
+          "selected": true,
+          "text": "Prometheus",
+          "value": "solarselect-prometheus"
+        },
+        "hide": 0
+      }
+    ]
   },
-  {
-   "type": "timeseries",
-   "title": "Predict p95 latency (ms)",
-   "gridPos": {
-    "x": 12,
-    "y": 0,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+  "panels": [
     {
-     "expr": "histogram_quantile(0.95, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict\"}[5m])))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "ms"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "API errors by code",
-   "gridPos": {
-    "x": 18,
-    "y": 0,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 100,
+      "type": "row",
+      "title": "System Overview",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 1},
+      "collapsed": false
+    },
     {
-     "expr": "sum by (code) (rate(solarselect_api_errors_total[5m]))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Model loaded",
-   "gridPos": {
-    "x": 0,
-    "y": 7,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 1,
+      "type": "stat",
+      "title": "Model Status",
+      "description": "Readiness state of the SolarSelect inference model provider (1 = LOADED, 0 = UNAVAILABLE).",
+      "gridPos": {"x": 0, "y": 1, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "solarselect_model_loaded",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "UNKNOWN",
+          "mappings": [
+            {"type": "value", "options": {"1": {"text": "LOADED", "color": "green", "index": 0}}},
+            {"type": "value", "options": {"0": {"text": "UNAVAILABLE", "color": "red", "index": 1}}}
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "green", "value": 1}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
     {
-     "expr": "solarselect_model_loaded",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Inferences / failures",
-   "gridPos": {
-    "x": 6,
-    "y": 7,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 2,
+      "type": "stat",
+      "title": "Total API Requests",
+      "description": "Cumulative HTTP requests handled by the SolarSelect API since startup (excluding /metrics scrapes).",
+      "gridPos": {"x": 4, "y": 1, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_http_requests_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "textMode": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{"color": "blue", "value": null}]
+          }
+        },
+        "overrides": []
+      }
+    },
     {
-     "expr": "sum(rate(solarselect_inferences_total[5m]))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Non-finite + negative predictions",
-   "gridPos": {
-    "x": 12,
-    "y": 7,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 3,
+      "type": "stat",
+      "title": "Total Inferences",
+      "description": "Cumulative row predictions completed across all model variants since startup.",
+      "gridPos": {"x": 8, "y": 1, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_inferences_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "textMode": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{"color": "semi-dark-blue", "value": null}]
+          }
+        },
+        "overrides": []
+      }
+    },
     {
-     "expr": "sum(solarselect_nonfinite_predictions_total) + sum(solarselect_negative_predictions_total)",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Prediction distribution p50",
-   "gridPos": {
-    "x": 18,
-    "y": 7,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 4,
+      "type": "stat",
+      "title": "API Error Count",
+      "description": "Cumulative API error responses since API start. Includes client input rejections (HTTP 422) and governance rejections (HTTP 409) as well as server errors (5xx); see the Governance section for the split. Resets when the API restarts.",
+      "gridPos": {"x": 12, "y": 1, "w": 4, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_api_errors_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "orange", "value": 1},
+              {"color": "red", "value": 10}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
     {
-     "expr": "histogram_quantile(0.5, sum by (le) (rate(solarselect_prediction_value_bucket[1h])))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Input rejections",
-   "gridPos": {
-    "x": 0,
-    "y": 14,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 5,
+      "type": "table",
+      "title": "Active Model Information",
+      "description": "Identity, serving variant, and provenance source of the active model (long fingerprint hashes hidden).",
+      "gridPos": {"x": 16, "y": 1, "w": 8, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "solarselect_model_info",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "primary_artifact_fingerprint": true,
+              "feature_schema_fingerprint": true
+            },
+            "indexByName": {
+              "model_name": 0,
+              "model_variant": 1,
+              "source": 2,
+              "registered_version": 3
+            },
+            "renameByName": {
+              "model_name": "Model",
+              "model_variant": "Variant",
+              "source": "Source",
+              "registered_version": "Version"
+            }
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {"noValue": "local-frozen"},
+        "overrides": []
+      }
+    },
     {
-     "expr": "sum by (code) (rate(solarselect_input_rejections_total[5m]))",
-     "refId": "A"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  },
-  {
-   "type": "timeseries",
-   "title": "Governance rejections (lag policy)",
-   "gridPos": {
-    "x": 6,
-    "y": 14,
-    "w": 6,
-    "h": 7
-   },
-   "datasource": "${DS_PROMETHEUS}",
-   "targets": [
+      "id": 200,
+      "type": "row",
+      "title": "API Performance",
+      "gridPos": {"x": 0, "y": 5, "w": 24, "h": 1},
+      "collapsed": false
+    },
     {
-     "expr": "sum(solarselect_governance_rejections_total)",
-     "refId": "A"
+      "id": 6,
+      "type": "timeseries",
+      "title": "HTTP Request Rate by Endpoint",
+      "description": "Per-second HTTP request rate grouped by FastAPI route template (5m rate window).",
+      "gridPos": {"x": 0, "y": 6, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (route) (rate(solarselect_http_requests_total[5m]))",
+          "legendFormat": "{{route}}"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "auto"}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "HTTP Prediction Latency (p50 / p95 / p99)",
+      "description": "Latency of POST /api/v1/predict (single-row) in milliseconds, matching the PredictLatencyP95High alert scope. Batch requests are far slower by design, so /api/v1/predict/batch is shown separately as p95 only. Series are suppressed when the 5m window has no samples (no NaN).",
+      "gridPos": {"x": 8, "y": 6, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict\"}[5m]))) and sum(rate(solarselect_http_request_duration_ms_count{route=\"/api/v1/predict\"}[5m])) > 0",
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict\"}[5m]))) and sum(rate(solarselect_http_request_duration_ms_count{route=\"/api/v1/predict\"}[5m])) > 0",
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict\"}[5m]))) and sum(rate(solarselect_http_request_duration_ms_count{route=\"/api/v1/predict\"}[5m])) > 0",
+          "legendFormat": "p99"
+        },
+        {
+          "refId": "D",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict/batch\"}[5m]))) and sum(rate(solarselect_http_request_duration_ms_count{route=\"/api/v1/predict/batch\"}[5m])) > 0",
+          "legendFormat": "batch p95"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "noValue": "Insufficient samples",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 8, "spanNulls": false}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "bargauge",
+      "title": "Total Requests by Endpoint",
+      "description": "Cumulative request distribution across API routes since startup.",
+      "gridPos": {"x": 16, "y": 6, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (route) (solarselect_http_requests_total)",
+          "legendFormat": "{{route}}",
+          "instant": true
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "lcd",
+        "showUnfilled": true,
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{"color": "blue", "value": null}]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "HTTP Status Breakdown (2xx / 4xx / 5xx)",
+      "description": "Request rate partitioned by HTTP status class.",
+      "gridPos": {"x": 0, "y": 13, "w": 12, "h": 6},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(solarselect_http_requests_total[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 15}
+        },
+        "overrides": [
+          {"matcher": {"id": "byName", "options": "2xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "green"}}]},
+          {"matcher": {"id": "byName", "options": "4xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]},
+          {"matcher": {"id": "byName", "options": "5xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]}
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "API Errors by Error Code (5m Window)",
+      "description": "Count of API errors per bounded error code over rolling 5-minute intervals.",
+      "gridPos": {"x": 12, "y": 13, "w": 12, "h": 6},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (code) (increase(solarselect_api_errors_total[5m]))",
+          "legendFormat": "{{code}}"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "0",
+          "custom": {"drawStyle": "bars", "fillOpacity": 60}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 300,
+      "type": "row",
+      "title": "Model Monitoring",
+      "gridPos": {"x": 0, "y": 19, "w": 24, "h": 1},
+      "collapsed": false
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Inference Throughput & Failures",
+      "description": "Per-second row prediction rate alongside model inference failure rate by variant.",
+      "gridPos": {"x": 0, "y": 20, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (rate(solarselect_inferences_total[5m]))",
+          "legendFormat": "{{variant}} inferences/s"
+        },
+        {
+          "refId": "B",
+          "expr": "sum by (variant) (rate(solarselect_inference_failures_total[5m]))",
+          "legendFormat": "{{variant}} failures/s"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12}
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byRegexp", "options": ".*failures/s"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Model Inference Latency (p50 / p95)",
+      "description": "Model predict() execution latency in milliseconds by variant (suppressed when idle).",
+      "gridPos": {"x": 8, "y": 20, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.50, sum by (le, variant) (rate(solarselect_inference_latency_ms_bucket[5m]))) and sum by (variant) (rate(solarselect_inference_latency_ms_count[5m])) > 0",
+          "legendFormat": "{{variant}} p50"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le, variant) (rate(solarselect_inference_latency_ms_bucket[5m]))) and sum by (variant) (rate(solarselect_inference_latency_ms_count[5m])) > 0",
+          "legendFormat": "{{variant}} p95"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "noValue": "Insufficient samples",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 10}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Predicted Yield Distribution (p10 / p50 / p90)",
+      "description": "Approximate p10/p50/p90 of predicted specific daily yield (kWh/kWp/day) over rolling 15-minute windows. Quantiles are interpolated inside fixed histogram buckets (1 kWh/kWp/day wide between 0 and 5), so treat values as coarse estimates, not exact predictions.",
+      "gridPos": {"x": 16, "y": 20, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.10, sum by (le, variant) (rate(solarselect_prediction_value_bucket[15m]))) and sum by (variant) (rate(solarselect_prediction_value_count[15m])) > 0",
+          "legendFormat": "{{variant}} p10"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.50, sum by (le, variant) (rate(solarselect_prediction_value_bucket[15m]))) and sum by (variant) (rate(solarselect_prediction_value_count[15m])) > 0",
+          "legendFormat": "{{variant}} p50"
+        },
+        {
+          "refId": "C",
+          "expr": "histogram_quantile(0.90, sum by (le, variant) (rate(solarselect_prediction_value_bucket[15m]))) and sum by (variant) (rate(solarselect_prediction_value_count[15m])) > 0",
+          "legendFormat": "{{variant}} p90"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh/kWp/day",
+          "decimals": 2,
+          "noValue": "Insufficient samples",
+          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 8}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 400,
+      "type": "row",
+      "title": "Governance & Input Validation",
+      "gridPos": {"x": 0, "y": 27, "w": 24, "h": 1},
+      "collapsed": false
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Governance Rejections",
+      "description": "Cumulative policy rejections (e.g., HTTP 409 prospective roof lag-policy guard).",
+      "gridPos": {"x": 0, "y": 28, "w": 6, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_governance_rejections_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "blue", "value": 1}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Input Validation Rejections",
+      "description": "Cumulative HTTP 422 client validation rejections (payload, feature, or roof geometry).",
+      "gridPos": {"x": 6, "y": 28, "w": 6, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_input_rejections_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "orange", "value": 1},
+              {"color": "red", "value": 20}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Non-Finite Predictions (NaN/Inf)",
+      "description": "Total non-finite model outputs detected. Any value > 0 indicates a critical inference defect.",
+      "gridPos": {"x": 12, "y": 28, "w": 6, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_nonfinite_predictions_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "red", "value": 1}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Negative Predictions",
+      "description": "Total negative specific yield predictions flagged with NEGATIVE_PREDICTION_WARNING.",
+      "gridPos": {"x": 18, "y": 28, "w": 6, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(solarselect_negative_predictions_total) or vector(0)",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "orange", "value": 1}
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Governance & Input Rejections Over Time (5m Window)",
+      "description": "Rolling 5-minute counts of governance policy rejections and input validation rejections by code.",
+      "gridPos": {"x": 0, "y": 33, "w": 24, "h": 6},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (code) (increase(solarselect_governance_rejections_total[5m]))",
+          "legendFormat": "Governance: {{code}}"
+        },
+        {
+          "refId": "B",
+          "expr": "sum by (code) (increase(solarselect_input_rejections_total[5m]))",
+          "legendFormat": "Input: {{code}}"
+        }
+      ],
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "0",
+          "custom": {"drawStyle": "bars", "fillOpacity": 55}
+        },
+        "overrides": []
+      }
     }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "short"
-    }
-   }
-  }
- ],
- "_note": "Drift (PSI) and outcome performance are computed in Python (monitoring.drift / performance), not exposed as Prometheus series."
+  ],
+  "_note": "Drift (PSI) and outcome performance are computed in Python (monitoring.drift / performance), not exposed as Prometheus series."
 }

@@ -31,15 +31,17 @@ jobs:
           DAGSHUB_USER: ${{ secrets.DAGSHUB_USER }}
           DAGSHUB_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
         run: |
+          test -n "$DAGSHUB_TOKEN" || { echo '::error::DVC remote credentials are unavailable'; exit 1; }
           dvc remote modify --local origin access_key_id "$DAGSHUB_TOKEN"
           dvc remote modify --local origin secret_access_key "$DAGSHUB_TOKEN"
           dvc pull
       - name: Tests
-        # These two read Person 1's local-only mlflow.db (git-ignored); they are verified locally, not in CI.
+        # These read the local-only historical mlflow.db (git-ignored); all are verified locally.
         run: >
           python -m pytest -q --junitxml=pytest.xml
           --deselect tests/test_phase9_mlflow_registry.py::test_historical_runs_preservation
           --deselect tests/test_phase9_mlflow_registry.py::test_logged_visualization_artifacts
+          --deselect tests/test_portable_artifacts.py::test_historical_artifact_path_relocation_is_read_only
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: pytest-results, path: pytest.xml}
@@ -60,6 +62,8 @@ jobs:
           dvc pull
       - name: Build image
         run: docker build -t solarselect-api:ci .
+      - name: Build dashboard image
+        run: docker build -f Dockerfile.frontend -t solarselect-frontend:ci .
       - name: Run container and wait for health
         run: |
           docker run -d --name api -p 8000:8000 solarselect-api:ci

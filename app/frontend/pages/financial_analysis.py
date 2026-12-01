@@ -15,6 +15,7 @@ from app.frontend.components.ui import (
     render_metric_card,
 )
 from app.backend.services import SolarSelectPlatformService
+from app.frontend.workflows import financial_workflow
 
 
 def render_financial_page(service: SolarSelectPlatformService) -> None:
@@ -41,6 +42,8 @@ def render_financial_page(service: SolarSelectPlatformService) -> None:
     )
 
     if not show_demo:
+        if financial_workflow(service):
+            return
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             render_metric_card(
@@ -90,10 +93,32 @@ def render_financial_page(service: SolarSelectPlatformService) -> None:
 
     else:
         render_banner(
-            message="Values below represent an isolated synthetic test fixture solely to preview the Stage 7 financial UI layout.",
+            message="Isolated synthetic fixture: net CAPEX $30,000, Year-1 energy 45,000 kWh, net cash flow $7,800, 0.55% annual decline and 5% discount rate. Simplified CAPEX-only LCOE excludes OPEX and replacement costs.",
             variant="warning",
             title="DEMONSTRATION MODE ACTIVE"
         )
+
+        # Keep demonstration cards and chart on the same explicit assumptions.
+        years = list(range(0, 26))
+        net_capex = 30000.0
+        annual_cashflows = [7800.0 * (0.9945 ** (t - 1)) for t in years[1:]]
+        discounted_cashflows = [cf / (1.05 ** t) for t, cf in enumerate(annual_cashflows, 1)]
+        dcf = [-net_capex]
+        for cf in discounted_cashflows:
+            dcf.append(dcf[-1] + cf)
+
+        def fractional_payback(cashflows):
+            remaining = net_capex
+            for year, cf in enumerate(cashflows):
+                if cf >= remaining:
+                    return year + remaining / cf
+                remaining -= cf
+            return None
+
+        simple_payback = fractional_payback(annual_cashflows)
+        discounted_payback = fractional_payback(discounted_cashflows)
+        discounted_energy = sum(45000.0 * (0.9945 ** (t - 1)) / (1.05 ** t) for t in years[1:])
+        demo_lcoe = net_capex / discounted_energy
 
         m1, m2, m3, m4 = st.columns(4)
         with m1:
@@ -107,24 +132,24 @@ def render_financial_page(service: SolarSelectPlatformService) -> None:
         with m2:
             render_metric_card(
                 label="Demo LCOE (Net)",
-                value="$0.047 /kWh",
-                caption="5.0% real discount rate",
+                value=f"${demo_lcoe:.3f} /kWh",
+                caption="CAPEX only; 5% discount; no OPEX",
                 badge_text="Demo Value",
                 badge_variant="neutral"
             )
         with m3:
             render_metric_card(
                 label="Demo 25-Yr NPV",
-                value="+$84,210 AUD",
-                caption="70% self-consumption @ $0.30",
+                value=f"{dcf[-1]:+,.0f} AUD",
+                caption="Year-1 net cash flow: $7,800 AUD",
                 badge_text="Demo Value",
                 badge_variant="neutral"
             )
         with m4:
             render_metric_card(
                 label="Demo Payback",
-                value="3.8 Years",
-                caption="Discounted: 4.3 Years",
+                value=f"{simple_payback:.1f} Years",
+                caption=f"Discounted: {discounted_payback:.1f} Years",
                 badge_text="Demo Value",
                 badge_variant="neutral"
             )
@@ -133,14 +158,6 @@ def render_financial_page(service: SolarSelectPlatformService) -> None:
             title="Cumulative Discounted Cash Flow (Demonstration Preview)",
             subtitle="Initial CAPEX enters strictly once at Year 0; annual savings accumulate over 25 years"
         )
-
-        years = list(range(0, 26))
-        dcf = [-30000.0]
-        running = -30000.0
-        for t in range(1, 26):
-            annual_cf = 7800.0 * ((1 - 0.0055) ** (t - 1)) / ((1 + 0.05) ** t)
-            running += annual_cf
-            dcf.append(running)
 
         colors = ["#DC2626" if val < 0 else "#15803D" for val in dcf]
 

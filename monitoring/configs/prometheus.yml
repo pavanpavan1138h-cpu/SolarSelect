@@ -1,7 +1,18 @@
 global:
   scrape_interval: 15s
+  scrape_timeout: 10s
+  evaluation_interval: 15s
+
+# Alert rules are evaluated by Prometheus (state visible at /alerts). No Alertmanager is configured,
+# so nothing is notified or delivered.
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
 scrape_configs:
+  # Docker Compose service target (api:8000 on the Compose bridge network).
+  # For a standalone host-run Prometheus scraping a local uvicorn server, use 127.0.0.1:8000.
   - job_name: solarselect-api
     metrics_path: /metrics
+    scheme: http
     static_configs:
       - targets: ["api:8000"]
