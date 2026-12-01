@@ -123,6 +123,8 @@ def create_app(settings=None, provider_factory=None, roof_factory=None):
     app.add_exception_handler(RoofFitError, service_error)
     app.add_exception_handler(Phase8Error, service_error)
     app.include_router(router)
+    from monitoring.drift_routes import install_drift
+    install_drift(app)
     install_http_monitoring(app)
     return app
 

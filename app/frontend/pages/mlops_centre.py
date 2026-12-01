@@ -117,3 +117,5 @@ def render_mlops_page(service: SolarSelectPlatformService) -> None:
         badge_text="Reference Metrics / Live Services Below"
     )
     live_mlops_workflow(service)
+    from app.frontend.components.data_drift import render_data_drift
+    render_data_drift(service)

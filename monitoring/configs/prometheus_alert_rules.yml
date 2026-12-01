@@ -4,10 +4,24 @@
 #
 # - Windowed (5m) instead of "since process start", so alerts recover on their own.
 # - FeatureDriftAlert and PerformanceDegradation are NOT here: PSI and MAE are not exported as Prometheus series.
-# - ApiDown is the only rule not in alert_rules.json: in-process rules cannot fire when the API is unreachable.
+# - ApiDown and DataDriftSustained are Prometheus-only: availability and sustained, fresh drift need its evaluator.
 # - No Alertmanager is configured: firing alerts are visible in Prometheus (/alerts, ALERTS series) only;
 #   no notification is delivered anywhere.
 groups:
+  - name: solarselect-data-drift
+    rules:
+      - alert: DataDriftSustained
+        expr: |
+          (max without(status) (solarselect_data_drift_status{status="DRIFTED"}) == 1
+            and on(job, instance) solarselect_data_drift_valid_observations >= 100
+            and on(job, instance) (time() - solarselect_data_drift_last_evaluation_timestamp_seconds < 600))
+          * on(job, instance) group_left(mode) (solarselect_data_drift_mode == 1)
+        for: 5m
+        labels: {severity: warning, component: monitoring}
+        annotations:
+          summary: "Sustained input drift in {{ $labels.mode }} evaluation"
+          description: "Significant ECDF/DKW drift persisted for 5 minutes with at least 100 valid observations and an evaluation less than 10 minutes old. Mode={{ $labels.mode }}; simulations and offline data do not establish production drift."
+          runbook: "monitoring/RUNBOOK.md#datadriftsustained"
   - name: solarselect-availability
     rules:
       - alert: ApiDown

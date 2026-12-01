@@ -1,0 +1,163 @@
+--- ZIP/Dockerfile
++++ workspace/Dockerfile
+@@ -12,6 +12,8 @@
+ COPY models/phase5/final/peer_cohort models/phase5/final/peer_cohort
+ COPY data/processed/unisolar/feature_dictionary.csv data/processed/unisolar/feature_dictionary.csv
+ COPY data/processed/unisolar/peer_cohort/test.csv data/processed/unisolar/peer_cohort/test.csv
++COPY data/processed/unisolar/peer_cohort/train.csv data/processed/unisolar/peer_cohort/train.csv
++COPY data/processed/unisolar/peer_cohort/validation.csv data/processed/unisolar/peer_cohort/validation.csv
+ RUN useradd --system --no-create-home app && chown -R app /srv/solarselect
+ USER app
+ EXPOSE 8000
+--- ZIP/Dockerfile.frontend
++++ workspace/Dockerfile.frontend
+@@ -5,6 +5,7 @@
+ RUN pip install --no-cache-dir -r requirements-frontend.txt
+ COPY app app
+ COPY src src
++COPY monitoring monitoring
+ COPY configs configs
+ COPY models/phase5/final_model_metadata.json models/phase5/final_model_metadata.json
+ COPY data/processed/unisolar/peer_cohort/test.csv data/processed/unisolar/peer_cohort/test.csv
+--- ZIP/monitoring/instrumentation.py
++++ workspace/monitoring/instrumentation.py
+@@ -10,6 +10,11 @@
+ INPUT_REJECTION_CODES = ("VALIDATION_ERROR", "INVALID_MODEL_INPUT", "INVALID_ROOF_INPUT")
+ 
+ DEFAULT_METRIC_DEFINITIONS = (
++    ("solarselect_data_drift_status", "gauge", "Latest manual drift evaluation status, one-hot bounded status labels; absent before evaluation."),
++    ("solarselect_data_drift_drifted_features", "gauge", "Number of inputs exceeding both drift decision thresholds in latest manual evaluation."),
++    ("solarselect_data_drift_valid_observations", "gauge", "Minimum valid observations over monitored inputs in latest manual evaluation."),
++    ("solarselect_data_drift_last_evaluation_timestamp_seconds", "gauge", "Unix timestamp of last completed manual drift evaluation; quality failures remain explicit in status."),
++    ("solarselect_data_drift_evaluation_failures_total", "counter", "Failed manual drift evaluations; previous completed result is retained."),
+     ("solarselect_http_requests_total", "counter", "Total HTTP requests handled by the SolarSelect API, partitioned by route template, method, and status class."),
+     ("solarselect_http_request_duration_ms", "histogram", "HTTP request latency in milliseconds by route template."),
+     ("solarselect_api_errors_total", "counter", "Total API error responses partitioned by bounded error code."),
+--- ZIP/app/backend/main.py
++++ workspace/app/backend/main.py
+@@ -123,6 +123,8 @@
+     app.add_exception_handler(RoofFitError, service_error)
+     app.add_exception_handler(Phase8Error, service_error)
+     app.include_router(router)
++    from monitoring.drift_routes import install_drift
++    install_drift(app)
+     install_http_monitoring(app)
+     return app
+ 
+--- ZIP/monitoring/dashboards/solarselect_dashboard.json
++++ workspace/monitoring/dashboards/solarselect_dashboard.json
+@@ -691,7 +691,74 @@
+         },
+         "overrides": []
+       }
++    },
++    {
++      "id": 19,
++      "type": "stat",
++      "title": "Manual Data Drift Evaluation",
++      "description": "Latest explicit evaluation, including offline and synthetic tests. No automated production drift monitoring. Status is one-hot; absent until evaluated. Timestamp is seconds since last completed evaluation.",
++      "gridPos": {
++        "x": 0,
++        "y": 39,
++        "w": 24,
++        "h": 5
++      },
++      "datasource": {
++        "type": "prometheus",
++        "uid": "${DS_PROMETHEUS}"
++      },
++      "targets": [
++        {
++          "refId": "A",
++          "instant": true,
++          "expr": "solarselect_data_drift_status == 1",
++          "legendFormat": "Status: {{status}}"
++        },
++        {
++          "refId": "B",
++          "instant": true,
++          "expr": "solarselect_data_drift_drifted_features",
++          "legendFormat": "Drifted features"
++        },
++        {
++          "refId": "C",
++          "instant": true,
++          "expr": "solarselect_data_drift_valid_observations",
++          "legendFormat": "Minimum valid observations"
++        },
++        {
++          "refId": "D",
++          "instant": true,
++          "expr": "time() - solarselect_data_drift_last_evaluation_timestamp_seconds",
++          "legendFormat": "Evaluation age (seconds)"
++        },
++        {
++          "refId": "E",
++          "instant": true,
++          "expr": "solarselect_data_drift_evaluation_failures_total",
++          "legendFormat": "Evaluation failures"
++        }
++      ],
++      "options": {
++        "reduceOptions": {
++          "calcs": [
++            "lastNotNull"
++          ],
++          "fields": "",
++          "values": false
++        },
++        "textMode": "value_and_name",
++        "colorMode": "none"
++      },
++      "fieldConfig": {
++        "defaults": {
++          "unit": "short",
++          "decimals": 0,
++          "noValue": "Not evaluated"
++        },
++        "overrides": []
++      }
+     }
+   ],
+-  "_note": "Drift (PSI) and outcome performance are computed in Python (monitoring.drift / performance), not exposed as Prometheus series."
++  "_note": "Manual ECDF/DKW input drift gauges update only after explicit evaluation, including offline/synthetic tests. Legacy PSI alerts and outcome performance remain offline Python evaluations."
+ }
+--- ZIP/app/frontend/pages/mlops_centre.py
++++ workspace/app/frontend/pages/mlops_centre.py
+@@ -117,3 +117,5 @@
+         badge_text="Reference Metrics / Live Services Below"
+     )
+     live_mlops_workflow(service)
++    from app.frontend.components.data_drift import render_data_drift
++    render_data_drift(service)
+--- ZIP/tests/phase9/monitoring/test_grafana_dashboard.py
++++ workspace/tests/phase9/monitoring/test_grafana_dashboard.py
+@@ -73,7 +73,7 @@
+     ]
+ 
+     data_panels = [p for p in panels if p["type"] != "row"]
+-    assert len(data_panels) == 18
++    assert len(data_panels) == 19  # existing 18 panels plus manual data drift
+     for p in data_panels:
+         gp = p["gridPos"]
+         assert 0 <= gp["x"] < 24 and 1 <= gp["w"] <= 24 and gp["x"] + gp["w"] <= 24
+@@ -117,5 +117,19 @@
+         "solarselect_input_rejections_total",
+         "solarselect_nonfinite_predictions_total",
+         "solarselect_negative_predictions_total",
++        "solarselect_data_drift_status",
++        "solarselect_data_drift_drifted_features",
++        "solarselect_data_drift_valid_observations",
++        "solarselect_data_drift_last_evaluation_timestamp_seconds",
++        "solarselect_data_drift_evaluation_failures_total",
+     ):
+         assert required in referenced, f"Expected metric {required} not referenced in dashboard"
++
++
++def test_manual_drift_panel_uses_instant_values_not_historical_statuses():
++    doc = json.loads(DASHBOARD_PATH.read_text())
++    panel = next(p for p in doc["panels"] if p["id"] == 19)
++    assert panel["title"] == "Manual Data Drift Evaluation"
++    assert all(t["instant"] is True for t in panel["targets"])
++    assert panel["targets"][0]["expr"] == "solarselect_data_drift_status == 1"
++    assert panel["fieldConfig"]["defaults"]["noValue"] == "Not evaluated"

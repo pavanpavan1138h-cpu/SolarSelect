@@ -12,3 +12,5 @@ class Settings:
     tracking_uri: str | None = field(default_factory=lambda: os.getenv("MLFLOW_TRACKING_URI"))
     model_uri: str | None = field(default_factory=lambda: os.getenv("MLFLOW_MODEL_URI"))
     registry_handoff: str | None = field(default_factory=lambda: os.getenv("REGISTRY_HANDOFF_FILE"))
+    observation_db: Path | None = field(default_factory=lambda: Path(os.environ["SOLARSELECT_OBSERVATION_DB"]) if os.getenv("SOLARSELECT_OBSERVATION_DB") else None)
+    observation_mode: str = field(default_factory=lambda: os.getenv("SOLARSELECT_OBSERVATION_MODE", "HISTORICAL_OFFLINE").upper())

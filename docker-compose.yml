@@ -21,6 +21,10 @@ services:
     ports: ["8000:8000"]
     environment:
       MODEL_SOURCE: local        # frozen, hash-verified Phase 5 artifacts
+      SOLARSELECT_OBSERVATION_MODE: HISTORICAL_OFFLINE
+      SOLARSELECT_OBSERVATION_DB: /srv/solarselect/runtime/observations.sqlite3
+    volumes:
+      - solarselect-observations:/srv/solarselect/runtime
     restart: unless-stopped
   prometheus:
     image: prom/prometheus:v2.55.1
@@ -40,3 +44,5 @@ services:
     ports: ["3000:3000"]
     depends_on: [prometheus]
     restart: unless-stopped
+volumes:
+  solarselect-observations:

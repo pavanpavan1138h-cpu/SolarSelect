@@ -6,6 +6,7 @@ from app.backend.contracts import (PredictionRequest, HistoricalRequest, Prospec
                                    HistoricalFeatures)
 from app.backend.core.errors import APIError, ErrorEnvelope
 from app.backend.prediction_service import PredictionService
+from monitoring.observations import record_success
 from src.energy_economics.types import ModelVariant
 
 router = APIRouter(prefix="/api/v1", responses={
@@ -74,13 +75,16 @@ def predict(body: PredictionRequest, request: Request, provider=Depends(optional
                         "predicted_specific_yield_kwh_per_kwp_day": None})
     provider = require_provider(provider)
     request.state.model_variant = body.model_variant.value
-    return PredictionService(provider, request.app.state.limitations).predict([body], request.state.request_id)[0]
+    result = PredictionService(provider, request.app.state.limitations).predict([body], request.state.request_id)[0]
+    record_success(request, [body])
+    return result
 
 @router.post("/predict/batch", response_model=BatchResult, tags=["prediction"])
 def predict_batch(body: BatchRequest, request: Request, provider=Depends(get_provider)):
     request.state.model_variant = ",".join(sorted({r.model_variant.value for r in body.rows}))
-    return {"results": PredictionService(provider, request.app.state.limitations).predict(body.rows, request.state.request_id),
-            "request_id": request.state.request_id}
+    results = PredictionService(provider, request.app.state.limitations).predict(body.rows, request.state.request_id)
+    record_success(request, body.rows)
+    return {"results": results, "request_id": request.state.request_id}
 
 @router.get("/panels", tags=["catalogue"])
 def panels(service=Depends(get_roof_service)):

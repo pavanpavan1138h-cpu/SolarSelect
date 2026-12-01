@@ -1,0 +1,45 @@
+SOURCE / CONFIG / TEST CHANGES RELATIVE TO THE SUPPLIED ZIP
+Dockerfile
+Dockerfile.frontend
+app/backend/main.py
+app/frontend/components/data_drift.py
+app/frontend/pages/mlops_centre.py
+monitoring/dashboards/solarselect_dashboard.json
+monitoring/data_drift.py
+monitoring/drift_routes.py
+monitoring/instrumentation.py
+monitoring/scripts/evaluate_data_drift.py
+tests/phase9/monitoring/test_grafana_dashboard.py
+tests/test_person2_data_drift.py
+
+DOCUMENTATION AND VERIFICATION ARTIFACTS CREATED BY THIS TASK
+reports/phase9/person2/data_drift/README.md
+reports/phase9/person2/data_drift/baseline_git_status.txt
+reports/phase9/person2/data_drift/baseline_retry.log
+reports/phase9/person2/data_drift/baseline_retry.xml
+reports/phase9/person2/data_drift/baseline_tests.log
+reports/phase9/person2/data_drift/baseline_tests.xml
+reports/phase9/person2/data_drift/changed_files.txt
+reports/phase9/person2/data_drift/dashboard_heldout.png
+reports/phase9/person2/data_drift/dashboard_insufficient.png
+reports/phase9/person2/data_drift/dashboard_invalid.png
+reports/phase9/person2/data_drift/dashboard_shifted_distribution.png
+reports/phase9/person2/data_drift/dashboard_stable.png
+reports/phase9/person2/data_drift/evidence.json
+reports/phase9/person2/data_drift/final_tests.log
+reports/phase9/person2/data_drift/final_tests.xml
+reports/phase9/person2/data_drift/full_tests.log
+reports/phase9/person2/data_drift/full_tests.xml
+reports/phase9/person2/data_drift/grafana_drift.png
+reports/phase9/person2/data_drift/heldout_report.json
+reports/phase9/person2/data_drift/implementation.diff
+reports/phase9/person2/data_drift/metrics.prom
+reports/phase9/person2/data_drift/new_tests.log
+reports/phase9/person2/data_drift/new_tests.xml
+reports/phase9/person2/data_drift/prometheus_metrics.png
+reports/phase9/person2/data_drift/targeted_tests.log
+reports/phase9/person2/data_drift/targeted_tests.xml
+reports/phase9/person2/data_drift/verified_tests.log
+reports/phase9/person2/data_drift/verified_tests.xml
+
+The extracted original repository, .venv dependencies and ignored .person2-local/drift-runtime service state are not duplicate submission repositories. No Git commit or deployment was made.

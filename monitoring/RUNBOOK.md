@@ -1,5 +1,19 @@
 # SolarSelect monitoring runbook
 
+## datadriftsustained
+
+Prometheus evaluates `DataDriftSustained` continuously. It requires DRIFTED status
+from the ECDF/DKW detector, at least 100 valid rows per input, a report younger
+than 10 minutes, and five uninterrupted minutes of the condition. The alert's
+bounded `mode` label distinguishes LIVE, HISTORICAL_OFFLINE and SIMULATED data.
+Evaluate a current persisted source at least every 10 minutes while monitoring;
+there is no automatic evaluation schedule. A stale, stable, insufficient or
+invalid result clears the alert. This is a warning for investigation, not an
+accuracy verdict or retraining trigger. Review feature scores, data quality and
+seasonality in MLOps Centre. LIVE is operator-declared; simulated traffic never
+proves production drift. No Alertmanager/notification channel is configured, so
+delivery remains unverified.
+
 How alerts are evaluated today (read this first):
 
 | Layer | What it is | Status |

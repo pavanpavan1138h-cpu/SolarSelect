@@ -1,0 +1,46 @@
+ D .DS_Store
+ M .github/workflows/cd.yml
+ M .github/workflows/ci.yml
+ M .gitignore
+ M app/backend/main.py
+ M app/backend/services.py
+ M app/frontend/components/ui.py
+ M app/frontend/pages/energy_analysis.py
+ M app/frontend/pages/financial_analysis.py
+ M app/frontend/pages/mlops_centre.py
+ M app/frontend/pages/recommendations.py
+ M app/frontend/pages/roof_config.py
+ M docker-compose.yml
+ M docs/machine_learning/model_development.md
+ M monitoring/RUNBOOK.md
+ M monitoring/configs/prometheus.yml
+ M monitoring/dashboards/solarselect_dashboard.json
+ M monitoring/instrumentation.py
+ M monitoring/metrics.py
+ M scripts/verify_registered_backend.py
+ M src/mlops/register_phase5_mlflow.py
+ M tests/phase9/monitoring/test_instrumentation.py
+ M tests/test_phase9_mlflow_registry.py
+?? Dockerfile.frontend
+?? app/backend/workflows.py
+?? app/frontend/workflows.py
+?? monitoring/README.md
+?? monitoring/configs/prometheus_alert_rules.yml
+?? monitoring/configs/prometheus_alert_rules_test.yml
+?? monitoring/provisioning/
+?? reports/phase9/monitoring/TASK3_TASK4_EVIDENCE.md
+?? reports/phase9/monitoring/task3_task4_live_evidence.json
+?? reports/phase9/person2/data_drift/
+?? reports/phase9/screenshots/prometheus_alerts_live.png
+?? reports/phase9/screenshots/prometheus_targets_up.png
+?? requirements-frontend.txt
+?? screenshots/
+?? src/mlops/artifacts.py
+?? tests/phase9/monitoring/test_alert_scenarios.py
+?? tests/phase9/monitoring/test_final_integration_regressions.py
+?? tests/phase9/monitoring/test_grafana_dashboard.py
+?? tests/phase9/monitoring/test_prometheus_alert_rules.py
+?? tests/test_final_roof_workflow.py
+?? tests/test_live_workflows.py
+?? tests/test_manual_functional_regressions.py
+?? tests/test_portable_artifacts.py
