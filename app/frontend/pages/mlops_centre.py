@@ -15,6 +15,7 @@ from app.frontend.components.ui import (
     render_empty_state,
 )
 from app.backend.services import SolarSelectPlatformService
+from app.frontend.workflows import live_mlops_workflow
 
 
 def render_mlops_page(service: SolarSelectPlatformService) -> None:
@@ -66,14 +67,14 @@ def render_mlops_page(service: SolarSelectPlatformService) -> None:
             label="Feature Space",
             value="29 Features",
             caption="Temporal, solar, weather, lags",
-            badge_text="Zero Leakage",
+            badge_text="29-Feature Contract",
             badge_variant="neutral"
         )
 
     # Chronological Partitioning Breakdown
     render_section_header(
         title="Chronological Dataset Partitions (UNISOLAR Peer Cohort)",
-        subtitle="Chronological splitting strictly prevents temporal lookahead leakage"
+        subtitle="Held-out dates are separate; training-fold imputation requires separate leakage review."
     )
 
     part_df = pd.DataFrame([
@@ -108,9 +109,11 @@ def render_mlops_page(service: SolarSelectPlatformService) -> None:
     render_empty_state(
         title="MLflow & DVC Remote Tracking (Phase 9 Integration)",
         description=(
-            "Local MLflow database (`mlflow.db`) and DVC metadata (`.dvc/`) are initialized in the repository. "
-            "Full REST model serving, artifact registry synchronization, and automated drift telemetry "
-            "will be integrated in subsequent Phase 9 milestone tasks. No synthetic run logs are fabricated."
+            "The metrics above are a static reference view of the approved Phase 5 evaluation. "
+            "FastAPI frozen and registered model serving is available separately. "
+            "Live registry records, model status and monitoring connectivity are queried below. "
+            "Historical evaluation charts are not recomputed or presented as live drift measurements."
         ),
-        badge_text="Phase 9 Milestone / In Progress"
+        badge_text="Reference Metrics / Live Services Below"
     )
+    live_mlops_workflow(service)

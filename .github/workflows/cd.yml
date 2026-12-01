@@ -8,7 +8,8 @@ permissions: {contents: read, packages: write}
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    # A successful static-only CI run must not attempt credential-dependent publication.
+    if: ${{ vars.HAS_DVC_REMOTE == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     outputs: {image: "${{ steps.meta.outputs.image }}"}
     steps:
@@ -19,6 +20,7 @@ jobs:
       - run: pip install dvc==3.67.1 dvc-s3==3.3.0
       - env: {DAGSHUB_TOKEN: "${{ secrets.DAGSHUB_TOKEN }}"}
         run: |
+          test -n "$DAGSHUB_TOKEN" || { echo '::error::DVC remote credentials are unavailable'; exit 1; }
           dvc remote modify --local origin access_key_id "$DAGSHUB_TOKEN"
           dvc remote modify --local origin secret_access_key "$DAGSHUB_TOKEN"
           dvc pull

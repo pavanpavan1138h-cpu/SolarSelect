@@ -1,0 +1,87 @@
+# Prometheus-evaluated mirror of the metric-based rules in alert_rules.json (the Python/JSON file remains
+# the source of truth for names, severities and thresholds; tests/phase9/monitoring/test_prometheus_alert_rules.py
+# keeps the two consistent).
+#
+# - Windowed (5m) instead of "since process start", so alerts recover on their own.
+# - FeatureDriftAlert and PerformanceDegradation are NOT here: PSI and MAE are not exported as Prometheus series.
+# - ApiDown is the only rule not in alert_rules.json: in-process rules cannot fire when the API is unreachable.
+# - No Alertmanager is configured: firing alerts are visible in Prometheus (/alerts, ALERTS series) only;
+#   no notification is delivered anywhere.
+groups:
+  - name: solarselect-availability
+    rules:
+      - alert: ApiDown
+        expr: up{job="solarselect-api"} == 0
+        for: 1m
+        labels: {severity: critical, component: api}
+        annotations:
+          summary: "SolarSelect API is not reachable by Prometheus"
+          description: "Scrape target {{ $labels.instance }} has been down for more than 1 minute; in-process metrics and alerts are unavailable."
+          runbook: "monitoring/RUNBOOK.md#apidown"
+      - alert: ModelNotLoaded
+        expr: solarselect_model_loaded < 1
+        for: 1m
+        labels: {severity: critical, component: model}
+        annotations:
+          summary: "SolarSelect model is not loaded"
+          description: "solarselect_model_loaded has been 0 for more than 1 minute; predictions return 503."
+          runbook: "monitoring/RUNBOOK.md#modelnotloaded"
+  - name: solarselect-api
+    rules:
+      - alert: High5xxRate
+        expr: |
+          sum(rate(solarselect_http_requests_total{status="5xx"}[5m]))
+            / sum(rate(solarselect_http_requests_total[5m])) > 0.01
+          and sum(increase(solarselect_http_requests_total[5m])) >= 50
+        for: 2m
+        labels: {severity: critical, component: api}
+        annotations:
+          summary: "More than 1% of API requests are failing with 5xx"
+          description: "5xx ratio is {{ $value | humanizePercentage }} over the last 5m (minimum 50 requests)."
+          runbook: "monitoring/RUNBOOK.md#high5xxrate"
+      - alert: PredictLatencyP95High
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route="/api/v1/predict"}[5m]))) > 500
+          and sum(increase(solarselect_http_request_duration_ms_count{route="/api/v1/predict"}[5m])) >= 50
+        for: 5m
+        labels: {severity: warning, component: api}
+        annotations:
+          summary: "POST /api/v1/predict p95 latency above 500 ms"
+          description: "p95 is {{ $value | printf \"%.0f\" }} ms over the last 5m (minimum 50 requests). Batch requests are not covered."
+          runbook: "monitoring/RUNBOOK.md#predictlatencyp95high"
+      - alert: InputRejectionSpike
+        expr: |
+          sum(increase(solarselect_input_rejections_total[5m]))
+            / sum(increase(solarselect_http_requests_total[5m])) > 0.2
+          and sum(increase(solarselect_http_requests_total[5m])) >= 50
+        for: 5m
+        labels: {severity: warning, component: api}
+        annotations:
+          summary: "More than 20% of requests are rejected by input validation"
+          description: "Rejection ratio is {{ $value | humanizePercentage }} over the last 5m (minimum 50 requests)."
+          runbook: "monitoring/RUNBOOK.md#inputrejectionspike"
+  - name: solarselect-model
+    rules:
+      - alert: InferenceFailures
+        expr: sum(increase(solarselect_inference_failures_total[5m])) > 0
+        labels: {severity: critical, component: model}
+        annotations:
+          summary: "Model inference raised an exception"
+          description: "{{ $value | printf \"%.0f\" }} inference failure(s) in the last 5m; the frozen model should never fail on validated input."
+          runbook: "monitoring/RUNBOOK.md#inferencefailures"
+      - alert: NonFinitePrediction
+        expr: sum(increase(solarselect_nonfinite_predictions_total[5m])) > 0
+        labels: {severity: critical, component: model}
+        annotations:
+          summary: "Model produced a NaN/Inf prediction"
+          description: "{{ $value | printf \"%.0f\" }} non-finite prediction(s) in the last 5m."
+          runbook: "monitoring/RUNBOOK.md#nonfiniteprediction"
+  - name: solarselect-governance
+    rules:
+      - alert: GovernanceRejections
+        expr: sum(increase(solarselect_governance_rejections_total[5m])) > 0
+        labels: {severity: info, component: governance}
+        annotations:
+          summary: "Requests blocked by the prospective-roof lag policy (HTTP 409)"
+          description: "{{ $value | printf \"%.0f\" }} governance rejection(s) in the last 5m. Expected until the lag policy is decided."
+          runbook: "monitoring/RUNBOOK.md#governancerejections"

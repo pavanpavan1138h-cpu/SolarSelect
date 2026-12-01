@@ -1,0 +1,204 @@
+# promtool unit tests for prometheus_alert_rules.yml (synthetic series; no running stack needed).
+# Run:  docker run --rm --entrypoint promtool -v "$PWD/monitoring/configs:/cfg" prom/prometheus:v2.55.1 test rules /cfg/prometheus_alert_rules_test.yml
+# These prove Prometheus' evaluation of the rules (thresholds, `for`, minimum-traffic guards, recovery).
+# They do NOT prove notification delivery - no Alertmanager is configured.
+rule_files:
+  - prometheus_alert_rules.yml
+evaluation_interval: 1m
+
+tests:
+  # ---------------------------------------------------------------- healthy operation: nothing fires
+  - name: healthy_operation_is_quiet
+    interval: 1m
+    input_series:
+      - series: 'up{job="solarselect-api", instance="api:8000"}'
+        values: '1x20'
+      - series: 'solarselect_model_loaded{job="solarselect-api", instance="api:8000"}'
+        values: '1x20'
+      - series: 'solarselect_http_requests_total{job="solarselect-api", instance="api:8000", route="/api/v1/predict", method="POST", status="2xx"}'
+        values: '0+100x20'
+      - series: 'solarselect_http_request_duration_ms_count{route="/api/v1/predict"}'
+        values: '0+100x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="5"}'
+        values: '0x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="25"}'
+        values: '0+100x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="500"}'
+        values: '0+100x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="+Inf"}'
+        values: '0+100x20'
+      - series: 'solarselect_inference_failures_total{variant="primary_extra_trees"}'
+        values: '0x20'
+      - series: 'solarselect_nonfinite_predictions_total{variant="primary_extra_trees"}'
+        values: '0x20'
+      - series: 'solarselect_input_rejections_total{code="VALIDATION_ERROR"}'
+        values: '0x20'
+      - series: 'solarselect_governance_rejections_total{code="PREDICTION_PENDING_LAG_POLICY"}'
+        values: '0x20'
+    alert_rule_test:
+      - {eval_time: 15m, alertname: ApiDown, exp_alerts: []}
+      - {eval_time: 15m, alertname: ModelNotLoaded, exp_alerts: []}
+      - {eval_time: 15m, alertname: High5xxRate, exp_alerts: []}
+      - {eval_time: 15m, alertname: PredictLatencyP95High, exp_alerts: []}
+      - {eval_time: 15m, alertname: InputRejectionSpike, exp_alerts: []}
+      - {eval_time: 15m, alertname: InferenceFailures, exp_alerts: []}
+      - {eval_time: 15m, alertname: NonFinitePrediction, exp_alerts: []}
+      - {eval_time: 15m, alertname: GovernanceRejections, exp_alerts: []}
+
+  # ---------------------------------------------------------------- API unavailable, then recovery
+  - name: api_down_fires_after_for_and_recovers
+    interval: 1m
+    input_series:
+      - series: 'up{job="solarselect-api", instance="api:8000"}'
+        values: '1 1 1 0 0 0 0 0 0 0 1 1 1 1'
+    alert_rule_test:
+      - {eval_time: 2m, alertname: ApiDown, exp_alerts: []}          # still up
+      - {eval_time: 3m, alertname: ApiDown, exp_alerts: []}          # first down sample: pending (for: 1m)
+      - eval_time: 4m                                                # down for 1m: firing
+        alertname: ApiDown
+        exp_alerts:
+          - exp_labels: {severity: critical, component: api, job: solarselect-api, instance: "api:8000"}
+            exp_annotations:
+              summary: "SolarSelect API is not reachable by Prometheus"
+              description: "Scrape target api:8000 has been down for more than 1 minute; in-process metrics and alerts are unavailable."
+              runbook: "monitoring/RUNBOOK.md#apidown"
+      - {eval_time: 12m, alertname: ApiDown, exp_alerts: []}         # recovered
+
+  # ---------------------------------------------------------------- model unavailable, then recovery
+  - name: model_not_loaded_fires_and_recovers
+    interval: 1m
+    input_series:
+      - series: 'solarselect_model_loaded{job="solarselect-api", instance="api:8000"}'
+        values: '1 1 0 0 0 0 0 0 1 1 1 1'
+    alert_rule_test:
+      - {eval_time: 2m, alertname: ModelNotLoaded, exp_alerts: []}   # first 0 sample: pending (for: 1m)
+      - eval_time: 3m                                                # 0 for 1m: firing
+        alertname: ModelNotLoaded
+        exp_alerts:
+          - exp_labels: {severity: critical, component: model, job: solarselect-api, instance: "api:8000"}
+            exp_annotations:
+              summary: "SolarSelect model is not loaded"
+              description: "solarselect_model_loaded has been 0 for more than 1 minute; predictions return 503."
+              runbook: "monitoring/RUNBOOK.md#modelnotloaded"
+      - {eval_time: 10m, alertname: ModelNotLoaded, exp_alerts: []}
+
+  # ---------------------------------------------------------------- 5xx error rate above threshold
+  - name: high_5xx_rate_fires_with_enough_traffic
+    interval: 1m
+    input_series:
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="2xx"}'
+        values: '0+100x20'
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="5xx"}'
+        values: '0+10x20'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: High5xxRate
+        exp_alerts:
+          - exp_labels: {severity: critical, component: api}
+            exp_annotations:
+              summary: "More than 1% of API requests are failing with 5xx"
+              description: "5xx ratio is 9.091% over the last 5m (minimum 50 requests)."
+              runbook: "monitoring/RUNBOOK.md#high5xxrate"
+
+  - name: high_5xx_rate_ignored_below_minimum_traffic
+    interval: 1m
+    input_series:
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="2xx"}'
+        values: '0+4x20'
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="5xx"}'
+        values: '0+4x20'
+    alert_rule_test:
+      - {eval_time: 12m, alertname: High5xxRate, exp_alerts: []}     # 50% errors but only ~40 requests / 5m
+
+  # ---------------------------------------------------------------- excessive prediction latency
+  - name: predict_latency_p95_fires_when_slow
+    interval: 1m
+    input_series:
+      - series: 'solarselect_http_request_duration_ms_count{route="/api/v1/predict"}'
+        values: '0+20x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="500"}'
+        values: '0x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="1000"}'
+        values: '0+20x20'
+      - series: 'solarselect_http_request_duration_ms_bucket{route="/api/v1/predict", le="+Inf"}'
+        values: '0+20x20'
+    alert_rule_test:
+      - {eval_time: 6m, alertname: PredictLatencyP95High, exp_alerts: []}   # pending (for: 5m)
+      - eval_time: 14m
+        alertname: PredictLatencyP95High
+        exp_alerts:
+          - exp_labels: {severity: warning, component: api}
+            exp_annotations:
+              summary: "POST /api/v1/predict p95 latency above 500 ms"
+              description: "p95 is 975 ms over the last 5m (minimum 50 requests). Batch requests are not covered."
+              runbook: "monitoring/RUNBOOK.md#predictlatencyp95high"
+
+  # ---------------------------------------------------------------- inference failures: fire, then clear when window passes
+  - name: inference_failures_fire_and_clear
+    interval: 1m
+    input_series:
+      - series: 'solarselect_inference_failures_total{variant="primary_extra_trees"}'
+        values: '0 0 0 1 1 1 1 1 1 1 1 1 1 1 1'
+    alert_rule_test:
+      - {eval_time: 2m, alertname: InferenceFailures, exp_alerts: []}
+      - eval_time: 4m
+        alertname: InferenceFailures
+        exp_alerts:
+          - exp_labels: {severity: critical, component: model}
+            exp_annotations:
+              summary: "Model inference raised an exception"
+              description: "1 inference failure(s) in the last 5m; the frozen model should never fail on validated input."
+              runbook: "monitoring/RUNBOOK.md#inferencefailures"
+      - {eval_time: 12m, alertname: InferenceFailures, exp_alerts: []}   # recovered: no new failures in 5m window
+
+  - name: nonfinite_prediction_fires
+    interval: 1m
+    input_series:
+      - series: 'solarselect_nonfinite_predictions_total{variant="primary_extra_trees"}'
+        values: '0 0 1 1 1 1 1'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: NonFinitePrediction
+        exp_alerts:
+          - exp_labels: {severity: critical, component: model}
+            exp_annotations:
+              summary: "Model produced a NaN/Inf prediction"
+              description: "1 non-finite prediction(s) in the last 5m."
+              runbook: "monitoring/RUNBOOK.md#nonfiniteprediction"
+
+  # ---------------------------------------------------------------- input validation rejection spike
+  - name: input_rejection_spike_fires
+    interval: 1m
+    input_series:
+      - series: 'solarselect_input_rejections_total{code="VALIDATION_ERROR"}'
+        values: '0+30x20'
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="4xx"}'
+        values: '0+30x20'
+      - series: 'solarselect_http_requests_total{route="/api/v1/predict", method="POST", status="2xx"}'
+        values: '0+30x20'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: InputRejectionSpike
+        exp_alerts:
+          - exp_labels: {severity: warning, component: api}
+            exp_annotations:
+              summary: "More than 20% of requests are rejected by input validation"
+              description: "Rejection ratio is 50% over the last 5m (minimum 50 requests)."
+              runbook: "monitoring/RUNBOOK.md#inputrejectionspike"
+
+  # ---------------------------------------------------------------- governance rejection spike (info) and clear
+  - name: governance_rejections_fire_and_clear
+    interval: 1m
+    input_series:
+      - series: 'solarselect_governance_rejections_total{code="PREDICTION_PENDING_LAG_POLICY"}'
+        values: '0 0 5 5 5 5 5 5 5 5 5 5 5 5'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: GovernanceRejections
+        exp_alerts:
+          - exp_labels: {severity: info, component: governance}
+            exp_annotations:
+              summary: "Requests blocked by the prospective-roof lag policy (HTTP 409)"
+              description: "5 governance rejection(s) in the last 5m. Expected until the lag policy is decided."
+              runbook: "monitoring/RUNBOOK.md#governancerejections"
+      - {eval_time: 12m, alertname: GovernanceRejections, exp_alerts: []}

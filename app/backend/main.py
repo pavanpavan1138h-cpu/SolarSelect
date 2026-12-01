@@ -80,6 +80,7 @@ def create_app(settings=None, provider_factory=None, roof_factory=None):
         logger.info(json.dumps({"event": "http_request", "request_id": request.state.request_id,
                                 "route": getattr(route, "path", "unmatched"),
                                 "status": response.status_code,
+                                "model_source": settings.model_source,
                                 "duration_ms": round((time.perf_counter()-start)*1000, 3),
                                 "model_variant": getattr(request.state, "model_variant", None),
                                 "error_code": getattr(request.state, "error_code", None)}))

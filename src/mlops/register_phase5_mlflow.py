@@ -587,7 +587,8 @@ def execute_registration(
     specs: List[Dict[str, Any]],
     evidence: Dict[str, Any],
     tracking_uri: str,
-    project_root: Path
+    project_root: Path,
+    artifact_root: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
     Execute controlled, idempotent database writes and model registrations.
@@ -607,7 +608,7 @@ def execute_registration(
     # 1. Create or get experiment 'SolarSelect-Phase5-Evaluation'
     exp = mlflow.get_experiment_by_name(EXPERIMENT_NAME)
     if exp is None:
-        artifact_loc = (project_root / "mlruns").resolve().as_uri()
+        artifact_loc = (artifact_root or project_root / "mlruns").resolve().as_uri()
         exp_id = mlflow.create_experiment(EXPERIMENT_NAME, artifact_location=artifact_loc)
         print(f"Created experiment '{EXPERIMENT_NAME}' (ID: {exp_id})")
     else:

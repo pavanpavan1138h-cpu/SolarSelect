@@ -15,6 +15,7 @@ from app.frontend.components.ui import (
     render_status_badge,
 )
 from app.backend.services import SolarSelectPlatformService
+from src.roof_fit.exceptions import RoofFitError
 
 
 def render_roof_config_page(service: SolarSelectPlatformService) -> None:
@@ -35,6 +36,7 @@ def render_roof_config_page(service: SolarSelectPlatformService) -> None:
         title="Geometric Contract"
     )
 
+    draft = st.session_state.get("roof_spec", {})
     col_form, col_preview = st.columns([1, 1], gap="large")
 
     with col_form:
@@ -43,25 +45,25 @@ def render_roof_config_page(service: SolarSelectPlatformService) -> None:
             subtitle="Configure physical boundary dimensions and safety clearances"
         )
 
-        roof_id = st.text_input("Roof Identifier", value="ROOF-COMMERCIAL-01")
+        roof_id = st.text_input("Roof Identifier", value=draft.get("roof_id", "ROOF-COMMERCIAL-01"))
 
         dim_col1, dim_col2 = st.columns(2)
         with dim_col1:
-            length = st.number_input("Eave Length (m)", min_value=2.0, max_value=200.0, value=30.0, step=1.0)
+            length = st.number_input("Eave Length (m)", min_value=2.0, max_value=200.0, value=float(draft.get("length", 30.0)), step=1.0)
         with dim_col2:
-            width = st.number_input("Slope Width (m)", min_value=2.0, max_value=200.0, value=20.0, step=1.0)
+            width = st.number_input("Slope Width (m)", min_value=2.0, max_value=200.0, value=float(draft.get("width", 20.0)), step=1.0)
 
         setback_col1, setback_col2 = st.columns(2)
         with setback_col1:
-            setback = st.number_input("Perimeter Setback (m)", min_value=0.0, max_value=5.0, value=0.5, step=0.1)
+            setback = st.number_input("Perimeter Setback (m)", min_value=0.0, max_value=5.0, value=float(draft.get("perimeter_setback", .5)), step=0.1)
         with setback_col2:
-            walkway = st.number_input("Inter-Row Walkway (m)", min_value=0.0, max_value=2.0, value=0.5, step=0.05)
+            walkway = st.number_input("Inter-Row Walkway (m)", min_value=0.0, max_value=2.0, value=float(draft.get("walkway_gap", .5)), step=0.05)
 
         panel_ids = service.catalogue.list_panel_ids()
         selected_panel = st.selectbox(
             "Target Commercial Panel Model",
             options=panel_ids,
-            index=0
+            index=panel_ids.index(draft.get("panel_id", panel_ids[0]))
         )
 
         panel_record = service.catalogue.get_panel(selected_panel)
@@ -77,10 +79,21 @@ def render_roof_config_page(service: SolarSelectPlatformService) -> None:
         orientation = st.radio(
             "Orientation Selection Policy",
             options=["Automatic Optimization (Maximize Capacity)", "Forced Portrait", "Forced Landscape"],
-            index=0
+            index={"both": 0, "portrait": 1, "landscape": 2}.get(draft.get("allowed_orientations"), 0)
         )
 
-        st.button("Run Phase 7 Placement Engine", type="primary", use_container_width=True)
+        run_placement = st.button("Run Phase 7 Placement Engine", type="primary", use_container_width=True)
+
+    policy = {"Automatic Optimization (Maximize Capacity)": "both", "Forced Portrait": "portrait",
+              "Forced Landscape": "landscape"}[orientation]
+    spec = {"roof_id": roof_id, "length": length, "width": width, "perimeter_setback": setback,
+            "walkway_gap": walkway, "allowed_orientations": policy}
+    if draft and {k: v for k, v in draft.items() if k != "panel_id"} != spec:
+        st.session_state.pop("roof_layout", None)
+        st.session_state.pop("ranking_result", None)
+    st.session_state.roof_spec = dict(spec, panel_id=selected_panel)
+    if draft.get("panel_id", selected_panel) != selected_panel:
+        st.session_state.pop("roof_layout", None)
 
     with col_preview:
         render_section_header(
@@ -109,12 +122,30 @@ def render_roof_config_page(service: SolarSelectPlatformService) -> None:
                 badge_variant="neutral"
             )
 
-        render_empty_state(
-            title="Interactive Layout Canvas Ready",
-            description=(
-                "Click 'Run Phase 7 Placement Engine' to execute the row-wise heuristic strip packing algorithm, "
-                "generate coordinate placements, and audit whole-array physical constraints."
-            ),
-            badge_text="Integration Ready — Phase 7 Engine"
-        )
+        if run_placement:
+            st.session_state.pop("roof_layout", None)
+            try:
+                layout = service.roof_engine.run_dict(
+                    spec,
+                    panel_id=selected_panel, allowed_orientations=policy,
+                )
+            except RoofFitError as exc:
+                st.error(f"Roof geometry could not be evaluated: {exc}")
+            else:
+                st.session_state.roof_layout = layout
+        layout = st.session_state.get("roof_layout")
+        if layout:
+            st.write(f"Geometry status: {layout['feasibility_status']}")
+            st.write(f"Placed {layout['panel_count']} panels; installed DC capacity: "
+                     f"{layout['installed_dc_capacity_kwp']:.3f} kWp.")
+            st.json(layout, expanded=False)
+        else:
+            render_empty_state(
+                title="Interactive Layout Canvas Ready",
+                description=(
+                    "Click 'Run Phase 7 Placement Engine' to execute the row-wise heuristic strip packing algorithm, "
+                    "generate coordinate placements, and audit whole-array physical constraints."
+                ),
+                badge_text="Integration Ready — Phase 7 Engine"
+            )
 

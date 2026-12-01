@@ -24,16 +24,17 @@ To provide rigorous benchmarks for machine learning performance, three empirical
 
 ## 2. Machine Learning Algorithm Families Evaluated
 
-Eight distinct machine learning algorithms were trained and tuned independently on both Dataset A (Full Cohort) and Dataset B (Peer Cohort):
+The research design listed the following algorithm families. The available saved artifacts support Linear Regression, Ridge, ElasticNet, Random Forest, ExtraTrees and sklearn Gradient Boosting (including the separate histogram variant). No Lasso or LightGBM artifact or executable training implementation is present in this checkout. Those two are optional, unverified research gaps, not required dependencies of the approved Phase 5 ExtraTrees/ElasticNet serving contract. They must not be reported as trained or deployed without approved training work and genuine artifacts.
 
 1. **Linear Regression (OLS):** Standard ordinary least squares baseline.
 2. **Ridge Regression:** $L_2$-regularized linear model ($\alpha = 1.0$).
-3. **Lasso Regression:** $L_1$-regularized sparse linear model ($\alpha = 0.05$).
+3. **Lasso Regression (optional, unavailable):** Proposed $L_1$-regularized sparse linear model ($\alpha = 0.05$).
 4. **ElasticNet:** Joint $L_1/L_2$-regularized linear model ($\alpha = 0.05, l_1 = 0.90$).
 5. **Random Forest Regressor:** Bagged decision tree ensemble ($n=100, d=12$).
 6. **Extra Trees Regressor (Extremely Randomized Trees):** Randomized decision tree ensemble ($n=100, d=12, f=0.8$).
 7. **Gradient Boosting Regressor (GBR):** Sequential gradient boosting ($n=100, \text{lr}=0.05, d=4$).
-8. **LightGBM Regressor:** Leaf-wise histogram-based gradient boosting ($n=100, \text{lr}=0.05, \text{num\_leaves}=31$).
+8. **LightGBM Regressor (optional, unavailable):** Proposed leaf-wise histogram-based gradient boosting ($n=100, \text{lr}=0.05, \text{num\_leaves}=31$). sklearn HistGradientBoosting is a different implementation.
+9. **XGBoost (historical Phase 1 benchmark):** Four preserved UBJ models use seven instantaneous plant/weather/time features to predict next-interval AC power. They are a different target and feature contract from the Phase 5 29-feature daily-yield service, and must not be substituted for its approved estimators.
 
 ---
 

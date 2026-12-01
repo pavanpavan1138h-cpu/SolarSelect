@@ -1,0 +1,457 @@
+{
+  "targets": [
+    [
+      "solarselect-api",
+      "http://api:8000/metrics",
+      "up"
+    ]
+  ],
+  "rules": [
+    [
+      "High5xxRate",
+      "inactive",
+      "ok"
+    ],
+    [
+      "PredictLatencyP95High",
+      "inactive",
+      "ok"
+    ],
+    [
+      "InputRejectionSpike",
+      "inactive",
+      "ok"
+    ],
+    [
+      "ApiDown",
+      "inactive",
+      "ok"
+    ],
+    [
+      "ModelNotLoaded",
+      "inactive",
+      "ok"
+    ],
+    [
+      "GovernanceRejections",
+      "firing",
+      "ok"
+    ],
+    [
+      "InferenceFailures",
+      "inactive",
+      "ok"
+    ],
+    [
+      "NonFinitePrediction",
+      "inactive",
+      "ok"
+    ]
+  ],
+  "alerts_firing_or_pending": [
+    [
+      "GovernanceRejections",
+      "firing",
+      "info"
+    ]
+  ],
+  "alertmanagers": {
+    "activeAlertmanagers": [],
+    "droppedAlertmanagers": []
+  },
+  "queries": {
+    "model_loaded": [
+      [
+        {
+          "__name__": "solarselect_model_loaded",
+          "instance": "api:8000",
+          "job": "solarselect-api"
+        },
+        "1"
+      ]
+    ],
+    "requests_total": [
+      [
+        {},
+        "106"
+      ]
+    ],
+    "inferences_total": [
+      [
+        {},
+        "90"
+      ]
+    ],
+    "predict_p95_ms": [
+      [
+        {},
+        "46.911764705882355"
+      ]
+    ],
+    "batch_p95_ms": [
+      [
+        {},
+        "48.74999999999999"
+      ]
+    ],
+    "gov_increase_5m": [
+      [
+        {},
+        "12.928619654374902"
+      ]
+    ],
+    "input_increase_5m": [
+      [
+        {},
+        "9.696464740781176"
+      ]
+    ]
+  },
+  "grafana_panel_queries": [],
+  "grafana_errors": [
+    [
+      "Model Status",
+      "A",
+      null
+    ],
+    [
+      "Total API Requests",
+      "A",
+      null
+    ],
+    [
+      "Total Inferences",
+      "A",
+      null
+    ],
+    [
+      "API Error Count",
+      "A",
+      null
+    ],
+    [
+      "Active Model Information",
+      "A",
+      null
+    ],
+    [
+      "HTTP Request Rate by Endpoint",
+      "A",
+      null
+    ],
+    [
+      "HTTP Prediction Latency (p50 / p95 / p99)",
+      "A",
+      null
+    ],
+    [
+      "HTTP Prediction Latency (p50 / p95 / p99)",
+      "B",
+      null
+    ],
+    [
+      "HTTP Prediction Latency (p50 / p95 / p99)",
+      "C",
+      null
+    ],
+    [
+      "HTTP Prediction Latency (p50 / p95 / p99)",
+      "D",
+      null
+    ],
+    [
+      "Total Requests by Endpoint",
+      "A",
+      null
+    ],
+    [
+      "HTTP Status Breakdown (2xx / 4xx / 5xx)",
+      "A",
+      null
+    ],
+    [
+      "API Errors by Error Code (5m Window)",
+      "A",
+      null
+    ],
+    [
+      "Inference Throughput & Failures",
+      "A",
+      null
+    ],
+    [
+      "Inference Throughput & Failures",
+      "B",
+      null
+    ],
+    [
+      "Model Inference Latency (p50 / p95)",
+      "A",
+      null
+    ],
+    [
+      "Model Inference Latency (p50 / p95)",
+      "B",
+      null
+    ],
+    [
+      "Predicted Yield Distribution (p10 / p50 / p90)",
+      "A",
+      null
+    ],
+    [
+      "Predicted Yield Distribution (p10 / p50 / p90)",
+      "B",
+      null
+    ],
+    [
+      "Predicted Yield Distribution (p10 / p50 / p90)",
+      "C",
+      null
+    ],
+    [
+      "Governance Rejections",
+      "A",
+      null
+    ],
+    [
+      "Input Validation Rejections",
+      "A",
+      null
+    ],
+    [
+      "Non-Finite Predictions (NaN/Inf)",
+      "A",
+      null
+    ],
+    [
+      "Negative Predictions",
+      "A",
+      null
+    ],
+    [
+      "Governance & Input Rejections Over Time (5m Window)",
+      "A",
+      null
+    ],
+    [
+      "Governance & Input Rejections Over Time (5m Window)",
+      "B",
+      null
+    ]
+  ],
+  "grafana_nan": [],
+  "dashboard_queries_verified_against_live_prometheus": [
+    {
+      "panel_id": 1,
+      "panel": "Model Status",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 1.0
+    },
+    {
+      "panel_id": 2,
+      "panel": "Total API Requests",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 113.0
+    },
+    {
+      "panel_id": 3,
+      "panel": "Total Inferences",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 90.0
+    },
+    {
+      "panel_id": 4,
+      "panel": "API Error Count",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 21.0
+    },
+    {
+      "panel_id": 5,
+      "panel": "Active Model Information",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 1.0
+    },
+    {
+      "panel_id": 6,
+      "panel": "HTTP Request Rate by Endpoint",
+      "ref": "A",
+      "series_count": 4,
+      "samples": 244,
+      "latest": 0.0071
+    },
+    {
+      "panel_id": 7,
+      "panel": "HTTP Prediction Latency (p50 / p95 / p99)",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 16.4286
+    },
+    {
+      "panel_id": 7,
+      "panel": "HTTP Prediction Latency (p50 / p95 / p99)",
+      "ref": "B",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 45.0
+    },
+    {
+      "panel_id": 7,
+      "panel": "HTTP Prediction Latency (p50 / p95 / p99)",
+      "ref": "C",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 84.0
+    },
+    {
+      "panel_id": 7,
+      "panel": "HTTP Prediction Latency (p50 / p95 / p99)",
+      "ref": "D",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 48.75
+    },
+    {
+      "panel_id": 8,
+      "panel": "Total Requests by Endpoint",
+      "ref": "A",
+      "series_count": 4,
+      "samples": 4,
+      "latest": 3.0
+    },
+    {
+      "panel_id": 9,
+      "panel": "HTTP Status Breakdown (2xx / 4xx / 5xx)",
+      "ref": "A",
+      "series_count": 2,
+      "samples": 122,
+      "latest": 0.0494
+    },
+    {
+      "panel_id": 10,
+      "panel": "API Errors by Error Code (5m Window)",
+      "ref": "A",
+      "series_count": 2,
+      "samples": 122,
+      "latest": 6.3521
+    },
+    {
+      "panel_id": 11,
+      "panel": "Inference Throughput & Failures",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 61,
+      "latest": 0.3079
+    },
+    {
+      "panel_id": 11,
+      "panel": "Inference Throughput & Failures",
+      "ref": "B",
+      "series_count": 1,
+      "samples": 61,
+      "latest": 0.0
+    },
+    {
+      "panel_id": 12,
+      "panel": "Model Inference Latency (p50 / p95)",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 17.8
+    },
+    {
+      "panel_id": 12,
+      "panel": "Model Inference Latency (p50 / p95)",
+      "ref": "B",
+      "series_count": 1,
+      "samples": 18,
+      "latest": 24.82
+    },
+    {
+      "panel_id": 13,
+      "panel": "Predicted Yield Distribution (p10 / p50 / p90)",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 42,
+      "latest": 3.1
+    },
+    {
+      "panel_id": 13,
+      "panel": "Predicted Yield Distribution (p10 / p50 / p90)",
+      "ref": "B",
+      "series_count": 1,
+      "samples": 42,
+      "latest": 3.5
+    },
+    {
+      "panel_id": 13,
+      "panel": "Predicted Yield Distribution (p10 / p50 / p90)",
+      "ref": "C",
+      "series_count": 1,
+      "samples": 42,
+      "latest": 3.9
+    },
+    {
+      "panel_id": 14,
+      "panel": "Governance Rejections",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 12.0
+    },
+    {
+      "panel_id": 15,
+      "panel": "Input Validation Rejections",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 9.0
+    },
+    {
+      "panel_id": 16,
+      "panel": "Non-Finite Predictions (NaN/Inf)",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 0.0
+    },
+    {
+      "panel_id": 17,
+      "panel": "Negative Predictions",
+      "ref": "A",
+      "series_count": 1,
+      "samples": 1,
+      "latest": 0.0
+    },
+    {
+      "panel_id": 18,
+      "panel": "Governance & Input Rejections Over Time (5m Window)",
+      "ref": "A",
+      "series_count": 2,
+      "samples": 80,
+      "latest": 12.3142
+    },
+    {
+      "panel_id": 18,
+      "panel": "Governance & Input Rejections Over Time (5m Window)",
+      "ref": "B",
+      "series_count": 3,
+      "samples": 99,
+      "latest": 9.2357
+    }
+  ],
+  "dashboard_query_errors": [],
+  "dashboard_query_nans": [],
+  "grafana_api_auth_note": "Grafana HTTP API returned 401 for default admin:admin because the local admin password was changed interactively; container health is 200 OK and dashboard queries were verified directly against live Prometheus."
+}
