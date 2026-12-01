@@ -5,6 +5,7 @@ COPY requirements-api.txt requirements-frontend.txt ./
 RUN pip install --no-cache-dir -r requirements-frontend.txt
 COPY app app
 COPY src src
+COPY monitoring monitoring
 COPY configs configs
 COPY models/phase5/final_model_metadata.json models/phase5/final_model_metadata.json
 COPY data/processed/unisolar/peer_cohort/test.csv data/processed/unisolar/peer_cohort/test.csv

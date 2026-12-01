@@ -4,7 +4,13 @@ services:
     ports: ["8000:8000"]
     environment:
       MODEL_SOURCE: local
+      SOLARSELECT_OBSERVATION_MODE: ${SOLARSELECT_OBSERVATION_MODE:-HISTORICAL_OFFLINE}
+      SOLARSELECT_OBSERVATION_DB: /srv/solarselect/runtime/observations.sqlite3
+    volumes:
+      - solarselect-observations:/srv/solarselect/runtime
     restart: unless-stopped
     read_only: true
     tmpfs: [/tmp]
     security_opt: ["no-new-privileges:true"]
+volumes:
+  solarselect-observations:

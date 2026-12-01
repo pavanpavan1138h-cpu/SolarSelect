@@ -202,3 +202,126 @@ tests:
               description: "5 governance rejection(s) in the last 5m. Expected until the lag policy is decided."
               runbook: "monitoring/RUNBOOK.md#governancerejections"
       - {eval_time: 12m, alertname: GovernanceRejections, exp_alerts: []}
+
+  # Person 2: significant, fresh drift; stable/insufficient/transient/stale guards and recovery.
+
+  - name: drift_sustained_fires_then_stable_recovers
+    interval: 1m
+    input_series:
+    - series: solarselect_data_drift_status{job="solarselect-api",instance="api:8000",status="DRIFTED"}
+      values: 1 1 1 1 1 1 1 0x13
+    - series: solarselect_data_drift_valid_observations{job="solarselect-api",instance="api:8000"}
+      values: 1000x20
+    - series: solarselect_data_drift_last_evaluation_timestamp_seconds{job="solarselect-api",instance="api:8000"}
+      values: 0+60x20
+    - series: solarselect_data_drift_mode{job="solarselect-api",instance="api:8000",mode="SIMULATED"}
+      values: 1x20
+    alert_rule_test:
+    - eval_time: 4m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 6m
+      alertname: DataDriftSustained
+      exp_alerts:
+      - exp_labels:
+          severity: warning
+          component: monitoring
+          job: solarselect-api
+          instance: api:8000
+          mode: SIMULATED
+        exp_annotations:
+          summary: Sustained input drift in SIMULATED evaluation
+          description: Significant ECDF/DKW drift persisted for 5 minutes with at least 100 valid observations and an evaluation less
+            than 10 minutes old. Mode=SIMULATED; simulations and offline data do not establish production drift.
+          runbook: monitoring/RUNBOOK.md#datadriftsustained
+    - eval_time: 12m
+      alertname: DataDriftSustained
+      exp_alerts: []
+
+  - name: stable_no_drift_alert
+    interval: 1m
+    input_series:
+    - series: solarselect_data_drift_status{job="solarselect-api",instance="api:8000",status="DRIFTED"}
+      values: '0x20'
+    - series: solarselect_data_drift_valid_observations{job="solarselect-api",instance="api:8000"}
+      values: 1000x20
+    - series: solarselect_data_drift_last_evaluation_timestamp_seconds{job="solarselect-api",instance="api:8000"}
+      values: 0+60x20
+    - series: solarselect_data_drift_mode{job="solarselect-api",instance="api:8000",mode="SIMULATED"}
+      values: 1x20
+    alert_rule_test:
+    - eval_time: 4m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 6m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 12m
+      alertname: DataDriftSustained
+      exp_alerts: []
+
+  - name: insufficient_never_fires
+    interval: 1m
+    input_series:
+    - series: solarselect_data_drift_status{job="solarselect-api",instance="api:8000",status="DRIFTED"}
+      values: 1x20
+    - series: solarselect_data_drift_valid_observations{job="solarselect-api",instance="api:8000"}
+      values: 20x20
+    - series: solarselect_data_drift_last_evaluation_timestamp_seconds{job="solarselect-api",instance="api:8000"}
+      values: 0+60x20
+    - series: solarselect_data_drift_mode{job="solarselect-api",instance="api:8000",mode="INSUFFICIENT_DATA"}
+      values: 1x20
+    alert_rule_test:
+    - eval_time: 4m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 6m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 12m
+      alertname: DataDriftSustained
+      exp_alerts: []
+
+  - name: stale_report_never_fires
+    interval: 1m
+    input_series:
+    - series: solarselect_data_drift_status{job="solarselect-api",instance="api:8000",status="DRIFTED"}
+      values: 0 0 0 0 0 0 0 0 0 0 0 1x10
+    - series: solarselect_data_drift_valid_observations{job="solarselect-api",instance="api:8000"}
+      values: 1000x20
+    - series: solarselect_data_drift_last_evaluation_timestamp_seconds{job="solarselect-api",instance="api:8000"}
+      values: '0x20'
+    - series: solarselect_data_drift_mode{job="solarselect-api",instance="api:8000",mode="SIMULATED"}
+      values: 1x20
+    alert_rule_test:
+    - eval_time: 4m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 6m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 12m
+      alertname: DataDriftSustained
+      exp_alerts: []
+
+  - name: short_transient_never_fires
+    interval: 1m
+    input_series:
+    - series: solarselect_data_drift_status{job="solarselect-api",instance="api:8000",status="DRIFTED"}
+      values: 1 1 1 1 0x16
+    - series: solarselect_data_drift_valid_observations{job="solarselect-api",instance="api:8000"}
+      values: 1000x20
+    - series: solarselect_data_drift_last_evaluation_timestamp_seconds{job="solarselect-api",instance="api:8000"}
+      values: 0+60x20
+    - series: solarselect_data_drift_mode{job="solarselect-api",instance="api:8000",mode="SIMULATED"}
+      values: 1x20
+    alert_rule_test:
+    - eval_time: 4m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 6m
+      alertname: DataDriftSustained
+      exp_alerts: []
+    - eval_time: 12m
+      alertname: DataDriftSustained
+      exp_alerts: []

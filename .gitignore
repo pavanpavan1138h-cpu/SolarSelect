@@ -150,3 +150,6 @@ data/NASA/
 # Machine-local verification output, service data, and rollback snapshots
 /reports/final_verification/
 
+# Disposable pytest databases and generated fixtures
+/reports/phase9/person2/final_verification/tmp_*/
+

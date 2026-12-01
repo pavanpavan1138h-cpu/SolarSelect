@@ -1,0 +1,18 @@
+# HELP solarselect_data_drift_drifted_features Number of inputs exceeding both drift decision thresholds in latest manual evaluation.
+# TYPE solarselect_data_drift_drifted_features gauge
+solarselect_data_drift_drifted_features 23.0
+# HELP solarselect_data_drift_evaluation_failures_total Failed manual drift evaluations; previous completed result is retained.
+# TYPE solarselect_data_drift_evaluation_failures_total counter
+solarselect_data_drift_evaluation_failures_total 0.0
+# HELP solarselect_data_drift_last_evaluation_timestamp_seconds Unix timestamp of last completed manual drift evaluation; quality failures remain explicit in status.
+# TYPE solarselect_data_drift_last_evaluation_timestamp_seconds gauge
+solarselect_data_drift_last_evaluation_timestamp_seconds 1796118790.500169
+# HELP solarselect_data_drift_status Latest manual drift evaluation status, one-hot bounded status labels; absent before evaluation.
+# TYPE solarselect_data_drift_status gauge
+solarselect_data_drift_status{status="DRIFTED"} 1.0
+solarselect_data_drift_status{status="INSUFFICIENT_DATA"} 0.0
+solarselect_data_drift_status{status="INVALID_DATA"} 0.0
+solarselect_data_drift_status{status="STABLE"} 0.0
+# HELP solarselect_data_drift_valid_observations Minimum valid observations over monitored inputs in latest manual evaluation.
+# TYPE solarselect_data_drift_valid_observations gauge
+solarselect_data_drift_valid_observations 1128.0

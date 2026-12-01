@@ -16,7 +16,7 @@ CONFIGS = ROOT / "monitoring/configs"
 RULES = CONFIGS / "prometheus_alert_rules.yml"
 IMAGE = "prom/prometheus:v2.55.1"
 PYTHON_ONLY = {"FeatureDriftAlert", "PerformanceDegradation"}   # PSI/MAE are not Prometheus series
-PROMETHEUS_ONLY = {"ApiDown"}                                    # in-process rules cannot detect an unreachable API
+PROMETHEUS_ONLY = {"ApiDown", "DataDriftSustained"}  # availability / sustained fresh drift require Prometheus
 
 
 def prom_rules():
@@ -88,7 +88,7 @@ def _promtool(*args, extra_mounts=()):
 def test_promtool_check_rules():
     r = _promtool("check", "rules", "/cfg/prometheus_alert_rules.yml")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "8 rules found" in r.stdout + r.stderr
+    assert "9 rules found" in r.stdout + r.stderr
 
 
 @pytest.mark.skipif(not _docker_ok(), reason="Docker daemon not available")

@@ -10,6 +10,14 @@ GOVERNANCE_REJECTION_CODES = ("PREDICTION_PENDING_LAG_POLICY", "MODEL_VARIANT_NO
 INPUT_REJECTION_CODES = ("VALIDATION_ERROR", "INVALID_MODEL_INPUT", "INVALID_ROOF_INPUT")
 
 DEFAULT_METRIC_DEFINITIONS = (
+    ("solarselect_data_drift_mode", "gauge", "Latest evaluation data mode, one-hot bounded labels; LIVE requires operator traffic classification."),
+    ("solarselect_observations_recorded_total", "counter", "Successfully persisted validated inference rows by bounded traffic mode."),
+    ("solarselect_observation_failures_total", "counter", "Best-effort observation writes that failed without failing predictions."),
+    ("solarselect_data_drift_status", "gauge", "Latest manual drift evaluation status, one-hot bounded status labels; absent before evaluation."),
+    ("solarselect_data_drift_drifted_features", "gauge", "Number of inputs exceeding both drift decision thresholds in latest manual evaluation."),
+    ("solarselect_data_drift_valid_observations", "gauge", "Minimum valid observations over monitored inputs in latest manual evaluation."),
+    ("solarselect_data_drift_last_evaluation_timestamp_seconds", "gauge", "Unix timestamp of last completed manual drift evaluation; quality failures remain explicit in status."),
+    ("solarselect_data_drift_evaluation_failures_total", "counter", "Failed manual drift evaluations; previous completed result is retained."),
     ("solarselect_http_requests_total", "counter", "Total HTTP requests handled by the SolarSelect API, partitioned by route template, method, and status class."),
     ("solarselect_http_request_duration_ms", "histogram", "HTTP request latency in milliseconds by route template."),
     ("solarselect_api_errors_total", "counter", "Total API error responses partitioned by bounded error code."),

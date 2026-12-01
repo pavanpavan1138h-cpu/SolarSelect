@@ -1,0 +1,1215 @@
+{
+  "reference": {
+    "label": "Approved Phase 5 Peer Cohort combined pretest fit reference",
+    "kind": "training_reference",
+    "rows": 5328,
+    "date_range": "2021-05-01 to 2022-02-28",
+    "files": [
+      {
+        "path": "data/processed/unisolar/peer_cohort/train.csv",
+        "sha256": "3e7eb50993b5b71a44212615b3f32dcb1231e2e4fd1546673110ca907dc06641"
+      },
+      {
+        "path": "data/processed/unisolar/peer_cohort/validation.csv",
+        "sha256": "14d94ae94d0dc8d493e7a26a1b6df411f56cf094b1df6ec91f3f3ba8e08219a5"
+      }
+    ]
+  },
+  "sources": {
+    "heldout": {
+      "status": "DRIFTED",
+      "monitored_features": 29,
+      "drifted_features": 23,
+      "current_rows": 1128,
+      "current_provenance": {
+        "label": "Offline approved held-out test (March\u2013April 2022)",
+        "kind": "offline_evaluation",
+        "files": [
+          {
+            "path": "data/processed/unisolar/peer_cohort/test.csv",
+            "sha256": "64a404afcd3ad819cf6d3d69611c87ff3ab5880d2809a33900e00946f7b8b018"
+          }
+        ],
+        "overlaps_reference": false
+      }
+    },
+    "validation": {
+      "status": "DRIFTED",
+      "monitored_features": 29,
+      "drifted_features": 24,
+      "current_rows": 945,
+      "current_provenance": {
+        "label": "Offline validation (already included in fit reference)",
+        "kind": "offline_evaluation",
+        "files": [
+          {
+            "path": "data/processed/unisolar/peer_cohort/validation.csv",
+            "sha256": "14d94ae94d0dc8d493e7a26a1b6df411f56cf094b1df6ec91f3f3ba8e08219a5"
+          }
+        ],
+        "overlaps_reference": true
+      }
+    },
+    "calibration_stable": {
+      "status": "STABLE",
+      "monitored_features": 29,
+      "drifted_features": 0,
+      "current_rows": 1000,
+      "current_provenance": {
+        "label": "Synthetic test: reference resample, seed 2026",
+        "kind": "synthetic_test",
+        "seed": 2026,
+        "overlaps_reference": true
+      }
+    },
+    "calibration_shifted": {
+      "status": "DRIFTED",
+      "monitored_features": 29,
+      "drifted_features": 1,
+      "current_rows": 1000,
+      "current_provenance": {
+        "label": "Synthetic test: reference resample +15 C lag1_temp_mean",
+        "kind": "synthetic_test",
+        "seed": 2026,
+        "overlaps_reference": true,
+        "change": "lag1_temp_mean +15 degrees C"
+      }
+    },
+    "calibration_invalid": {
+      "status": "INVALID_DATA",
+      "monitored_features": 29,
+      "drifted_features": 0,
+      "current_rows": 1000,
+      "current_provenance": {
+        "label": "Synthetic test: missing temperature and fractional month",
+        "kind": "synthetic_test",
+        "seed": 2026,
+        "overlaps_reference": true,
+        "change": "One missing lag1_temp_mean; one fractional month (never sent to inference)"
+      }
+    },
+    "live_window": {
+      "status": "INSUFFICIENT_DATA",
+      "monitored_features": 29,
+      "drifted_features": 0,
+      "current_rows": 0,
+      "current_provenance": {
+        "label": "Manual API input window (process memory; traffic origin unverified)",
+        "kind": "unverified_api_window",
+        "production_verified": false,
+        "note": "Inputs can include historical replay/tests; not proof of production observations"
+      }
+    }
+  },
+  "calibration": [
+    {
+      "seed": 0,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4933638059567696,
+          "status": "STABLE",
+          "score": 0.09072508591065293,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.466819029783848,
+          "status": "DRIFTED",
+          "score": 0.2868694158075602,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.933638059567696,
+          "status": "DRIFTED",
+          "score": 0.5034639175257731,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.867276119135392,
+          "status": "DRIFTED",
+          "score": 0.7152027491408934,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49067076000091997,
+          "status": "STABLE",
+          "score": 0.09596907216494849,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4533538000046,
+          "status": "DRIFTED",
+          "score": 0.2958694158075602,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.9067076000092,
+          "status": "DRIFTED",
+          "score": 0.5190412371134021,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.8134152000184,
+          "status": "DRIFTED",
+          "score": 0.7268762886597938,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4975408778037281,
+          "status": "STABLE",
+          "score": 0.09296907216494849,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4877043890186403,
+          "status": "DRIFTED",
+          "score": 0.2990103092783505,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.975408778037281,
+          "status": "DRIFTED",
+          "score": 0.5040103092783506,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.950817556074561,
+          "status": "DRIFTED",
+          "score": 0.7220103092783504,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4938184813655623,
+          "status": "DRIFTED",
+          "score": 0.12062542955326461,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4690924068278113,
+          "status": "DRIFTED",
+          "score": 0.3278591065292096,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.938184813655623,
+          "status": "DRIFTED",
+          "score": 0.5246529209621993,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.876369627311245,
+          "status": "DRIFTED",
+          "score": 0.7246323024054984,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49861234332533066,
+          "status": "DRIFTED",
+          "score": 0.11180412371134024,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.493061716626653,
+          "status": "DRIFTED",
+          "score": 0.3181855670103092,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.986123433253306,
+          "status": "DRIFTED",
+          "score": 0.5266975945017182,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.972246866506612,
+          "status": "DRIFTED",
+          "score": 0.7252233676975945,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4938556900613278,
+          "status": "DRIFTED",
+          "score": 0.10822680412371133,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4692784503066387,
+          "status": "DRIFTED",
+          "score": 0.3080240549828178,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.9385569006132775,
+          "status": "DRIFTED",
+          "score": 0.5245051546391752,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.877113801226555,
+          "status": "DRIFTED",
+          "score": 0.7324536082474227,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4913026806402405,
+          "status": "DRIFTED",
+          "score": 0.10683505154639172,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4565134032012024,
+          "status": "DRIFTED",
+          "score": 0.29434707903780066,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.913026806402405,
+          "status": "DRIFTED",
+          "score": 0.5153161512027491,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.82605361280481,
+          "status": "DRIFTED",
+          "score": 0.7269209621993128,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.48857820722675466,
+          "status": "STABLE",
+          "score": 0.09458419243986255,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4428910361337732,
+          "status": "DRIFTED",
+          "score": 0.30044673539518896,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.8857820722675465,
+          "status": "DRIFTED",
+          "score": 0.5091512027491409,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.771564144535093,
+          "status": "DRIFTED",
+          "score": 0.7286838487972509,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4904283500630589,
+          "status": "STABLE",
+          "score": 0.07694158075601376,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4521417503152945,
+          "status": "DRIFTED",
+          "score": 0.2826769759450172,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.904283500630589,
+          "status": "DRIFTED",
+          "score": 0.49891408934707904,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.808567001261178,
+          "status": "DRIFTED",
+          "score": 0.726594501718213,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.48972885712993003,
+          "status": "STABLE",
+          "score": 0.09906529209621995,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.44864428564965,
+          "status": "DRIFTED",
+          "score": 0.30668384879725086,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.8972885712993,
+          "status": "DRIFTED",
+          "score": 0.5124845360824742,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.7945771425986,
+          "status": "DRIFTED",
+          "score": 0.722639175257732,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.48393923363820135,
+          "status": "DRIFTED",
+          "score": 0.10568728522336768,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4196961681910065,
+          "status": "DRIFTED",
+          "score": 0.2966701030927835,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.839392336382013,
+          "status": "DRIFTED",
+          "score": 0.5041030927835052,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.678784672764026,
+          "status": "DRIFTED",
+          "score": 0.7218041237113402,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49890390836832454,
+          "status": "DRIFTED",
+          "score": 0.10679037800687285,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4945195418416226,
+          "status": "DRIFTED",
+          "score": 0.31412027491408934,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.989039083683245,
+          "status": "DRIFTED",
+          "score": 0.5107216494845361,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.97807816736649,
+          "status": "DRIFTED",
+          "score": 0.7209106529209622,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.5009358338307671,
+          "status": "STABLE",
+          "score": 0.09845017182130583,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.5046791691538353,
+          "status": "DRIFTED",
+          "score": 0.300807560137457,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 5.0093583383076705,
+          "status": "DRIFTED",
+          "score": 0.5146701030927835,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 10.018716676615341,
+          "status": "DRIFTED",
+          "score": 0.7172164948453609,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49352062581523803,
+          "status": "DRIFTED",
+          "score": 0.1080274914089347,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.46760312907619,
+          "status": "DRIFTED",
+          "score": 0.3044845360824743,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.93520625815238,
+          "status": "DRIFTED",
+          "score": 0.5213127147766323,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.87041251630476,
+          "status": "DRIFTED",
+          "score": 0.731446735395189,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4965256575175562,
+          "status": "DRIFTED",
+          "score": 0.12037457044673538,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4826282875877808,
+          "status": "DRIFTED",
+          "score": 0.31444673539518897,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.9652565751755615,
+          "status": "DRIFTED",
+          "score": 0.5261821305841925,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.930513150351123,
+          "status": "DRIFTED",
+          "score": 0.7272611683848798,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49939934412009646,
+          "status": "DRIFTED",
+          "score": 0.10679725085910652,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.496996720600482,
+          "status": "DRIFTED",
+          "score": 0.30478694158075603,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.993993441200964,
+          "status": "DRIFTED",
+          "score": 0.5243264604810997,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.987986882401929,
+          "status": "DRIFTED",
+          "score": 0.7265223367697594,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4845848664638524,
+          "status": "DRIFTED",
+          "score": 0.10584192439862544,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.422924332319262,
+          "status": "DRIFTED",
+          "score": 0.3007353951890035,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.845848664638524,
+          "status": "DRIFTED",
+          "score": 0.5067113402061856,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.691697329277048,
+          "status": "DRIFTED",
+          "score": 0.7210171821305842,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.49220109435522313,
+          "status": "DRIFTED",
+          "score": 0.11263917525773198,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4610054717761156,
+          "status": "DRIFTED",
+          "score": 0.317594501718213,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.922010943552231,
+          "status": "DRIFTED",
+          "score": 0.5241649484536083,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.844021887104462,
+          "status": "DRIFTED",
+          "score": 0.7385945017182131,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4960709237987633,
+          "status": "STABLE",
+          "score": 0.08251890034364262,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.4803546189938164,
+          "status": "DRIFTED",
+          "score": 0.28494501718213056,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.960709237987633,
+          "status": "DRIFTED",
+          "score": 0.5013367697594502,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.921418475975265,
+          "status": "DRIFTED",
+          "score": 0.7157285223367698,
+          "threshold": 0.1
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "reference_rows": 3000,
+      "current_rows": 2328,
+      "disjoint": true,
+      "stable_status": "STABLE",
+      "stable_drifted_features": 0,
+      "shifts": [
+        {
+          "reference_std_shift": 0.1,
+          "degrees_C_shift": 0.4943053883148066,
+          "status": "DRIFTED",
+          "score": 0.11156013745704463,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 0.5,
+          "degrees_C_shift": 2.471526941574033,
+          "status": "DRIFTED",
+          "score": 0.3126975945017182,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 1.0,
+          "degrees_C_shift": 4.943053883148066,
+          "status": "DRIFTED",
+          "score": 0.5196116838487973,
+          "threshold": 0.1
+        },
+        {
+          "reference_std_shift": 2.0,
+          "degrees_C_shift": 9.886107766296131,
+          "status": "DRIFTED",
+          "score": 0.7243951890034365,
+          "threshold": 0.1
+        }
+      ]
+    }
+  ],
+  "stable_false_positives": 0,
+  "stable_trials": 20,
+  "shift_detections": {
+    "0.1": 12,
+    "0.5": 20,
+    "1.0": 20,
+    "2.0": 20
+  },
+  "source_zip": {
+    "name": "SolarSelect 6.zip",
+    "sha256": "68d560d437c0bad781b829b136daeed3e041117bb79748316245bcc4ae022113",
+    "matches_latest_download": true
+  },
+  "archive_comparison": {
+    "modified_original_files": [
+      "Dockerfile",
+      "Dockerfile.frontend",
+      "monitoring/instrumentation.py",
+      "app/backend/main.py",
+      "monitoring/dashboards/solarselect_dashboard.json",
+      "app/frontend/pages/mlops_centre.py",
+      "tests/phase9/monitoring/test_grafana_dashboard.py"
+    ],
+    "protected_files_checked": 142,
+    "protected_files_changed": []
+  },
+  "integration": {
+    "api_status": "DRIFTED",
+    "drifted_features": 23,
+    "queries": {
+      "prometheus": {
+        "status": "success",
+        "data": {
+          "resultType": "vector",
+          "result": [
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_drifted_features",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.456,
+                "23"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_evaluation_failures_total",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.456,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_last_evaluation_timestamp_seconds",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.456,
+                "1796118790.500169"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "DRIFTED"
+              },
+              "value": [
+                1796118855.456,
+                "1"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "INSUFFICIENT_DATA"
+              },
+              "value": [
+                1796118855.456,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "INVALID_DATA"
+              },
+              "value": [
+                1796118855.456,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "STABLE"
+              },
+              "value": [
+                1796118855.456,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_valid_observations",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.456,
+                "1128"
+              ]
+            }
+          ]
+        }
+      },
+      "grafana": {
+        "status": "success",
+        "data": {
+          "resultType": "vector",
+          "result": [
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_drifted_features",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.475,
+                "23"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_evaluation_failures_total",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.475,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_last_evaluation_timestamp_seconds",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.475,
+                "1796118790.500169"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "DRIFTED"
+              },
+              "value": [
+                1796118855.475,
+                "1"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "INSUFFICIENT_DATA"
+              },
+              "value": [
+                1796118855.475,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "INVALID_DATA"
+              },
+              "value": [
+                1796118855.475,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_status",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api",
+                "status": "STABLE"
+              },
+              "value": [
+                1796118855.475,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "solarselect_data_drift_valid_observations",
+                "instance": "127.0.0.1:18000",
+                "job": "solarselect-api"
+              },
+              "value": [
+                1796118855.475,
+                "1128"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "grafana_health": {
+      "database": "ok",
+      "version": "11.3.0",
+      "commit": "d9455ff7db73b694db7d412e49a68bec767f2b5a"
+    },
+    "prometheus_targets": [
+      {
+        "discoveredLabels": {
+          "__address__": "127.0.0.1:18000",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "job": "solarselect-api"
+        },
+        "labels": {
+          "instance": "127.0.0.1:18000",
+          "job": "solarselect-api"
+        },
+        "scrapePool": "solarselect-api",
+        "scrapeUrl": "http://127.0.0.1:18000/metrics",
+        "globalUrl": "http://Nithesh:18000/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-01T15:24:04.5747456+05:30",
+        "lastScrapeDuration": 0.003224,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "mode": "manual/offline; no automated production drift monitoring",
+    "promtool": {
+      "rules_check": "PASS: 8 rules",
+      "local_scrape_configuration": "PASS",
+      "existing_alert_unit_tests": "PASS"
+    }
+  },
+  "baseline_test_results": {
+    "tests": "535",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "4",
+    "time": "62.575"
+  },
+  "final_test_results": {
+    "tests": "585",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "4",
+    "time": "82.531"
+  },
+  "test_attempts": [
+    {
+      "log": "baseline_tests.log",
+      "result": "515 passed / 4 skipped / 16 temp-folder permission setup errors"
+    },
+    {
+      "log": "baseline_retry.log",
+      "result": "531 passed / 4 skipped; original ZIP code, workspace-local temp directory"
+    },
+    {
+      "log": "new_tests.log",
+      "result": "47 passed / 2 failed; fixed duplicate-column handling and used tight numeric tolerance for parallel tree sum roundoff"
+    },
+    {
+      "log": "full_tests.log",
+      "result": "578 passed / 4 skipped / 2 failed; preserved OpenAPI by hiding monitoring routes; named .py AppTest fixture avoids Streamlit global pages discovery interaction"
+    },
+    {
+      "log": "targeted_tests.log",
+      "result": "77 passed; drift + actual MLflow registry checks"
+    },
+    {
+      "log": "final_tests.log",
+      "result": "577 passed / 4 skipped / 4 failed; fixed Windows cp1252/UTF-8 re-encoding of Grafana JSON"
+    },
+    {
+      "log": "verified_tests.log",
+      "result": "581 passed / 4 skipped / 0 failures / 0 errors"
+    }
+  ],
+  "browser_verification": {
+    "browser": "Installed Google Chrome via native computer-use; browser connector unavailable",
+    "verified": [
+      "Overview",
+      "Roof Configuration",
+      "Energy Analysis",
+      "Financial Analysis",
+      "Recommendations",
+      "MLOps Centre",
+      "approved held-out evaluation: DRIFTED / 23",
+      "synthetic stable evaluation: STABLE / 0",
+      "synthetic temperature shift: DRIFTED / 1",
+      "empty unverified API window: INSUFFICIENT_DATA",
+      "missing temperature + fractional month: INVALID_DATA",
+      "feature scores/types/thresholds and highlighted rows",
+      "reference versus current distribution plot",
+      "Prometheus actual metric table",
+      "Grafana current instant status and counts"
+    ],
+    "screenshots": [
+      "dashboard_heldout.png",
+      "dashboard_insufficient.png",
+      "dashboard_invalid.png",
+      "dashboard_shifted_distribution.png",
+      "dashboard_stable.png",
+      "grafana_drift.png",
+      "prometheus_metrics.png"
+    ]
+  },
+  "GOSL": "Undefined in supplied request and project; not assessed or claimed passed",
+  "runtime": {
+    "python": "3.12.14 bundled runtime (project canonical version: 3.13.9)",
+    "api": "http://127.0.0.1:18000",
+    "dashboard": "http://127.0.0.1:18501",
+    "prometheus": "http://127.0.0.1:9090",
+    "grafana": "http://127.0.0.1:3000/d/solarselect-mon/solarselect-monitoring"
+  }
+}

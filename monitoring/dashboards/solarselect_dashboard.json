@@ -691,7 +691,80 @@
         },
         "overrides": []
       }
+    },
+    {
+      "id": 19,
+      "type": "stat",
+      "title": "Manual Data Drift Evaluation",
+      "description": "Latest explicit evaluation, including offline and synthetic tests. No automated production drift monitoring. Status is one-hot; absent until evaluated. Timestamp is seconds since last completed evaluation.",
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "instant": true,
+          "expr": "solarselect_data_drift_status == 1",
+          "legendFormat": "Status: {{status}}"
+        },
+        {
+          "refId": "B",
+          "instant": true,
+          "expr": "solarselect_data_drift_drifted_features",
+          "legendFormat": "Drifted features"
+        },
+        {
+          "refId": "C",
+          "instant": true,
+          "expr": "solarselect_data_drift_valid_observations",
+          "legendFormat": "Minimum valid observations"
+        },
+        {
+          "refId": "D",
+          "instant": true,
+          "expr": "time() - solarselect_data_drift_last_evaluation_timestamp_seconds",
+          "legendFormat": "Evaluation age (seconds)"
+        },
+        {
+          "refId": "E",
+          "instant": true,
+          "expr": "solarselect_data_drift_evaluation_failures_total",
+          "legendFormat": "Evaluation failures"
+        },
+        {
+          "refId": "F",
+          "instant": true,
+          "expr": "solarselect_data_drift_mode == 1",
+          "legendFormat": "Mode: {{mode}}"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Not evaluated"
+        },
+        "overrides": []
+      }
     }
   ],
-  "_note": "Drift (PSI) and outcome performance are computed in Python (monitoring.drift / performance), not exposed as Prometheus series."
+  "_note": "Manual ECDF/DKW input drift gauges update only after explicit evaluation, including offline/synthetic tests. Legacy PSI alerts and outcome performance remain offline Python evaluations."
 }

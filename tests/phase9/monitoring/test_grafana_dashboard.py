@@ -73,7 +73,7 @@ def test_dashboard_structure_sections_and_grid():
     ]
 
     data_panels = [p for p in panels if p["type"] != "row"]
-    assert len(data_panels) == 18
+    assert len(data_panels) == 19  # existing 18 panels plus manual data drift
     for p in data_panels:
         gp = p["gridPos"]
         assert 0 <= gp["x"] < 24 and 1 <= gp["w"] <= 24 and gp["x"] + gp["w"] <= 24
@@ -117,5 +117,19 @@ def test_all_dashboard_promql_queries_reference_real_metrics_and_guard_quantiles
         "solarselect_input_rejections_total",
         "solarselect_nonfinite_predictions_total",
         "solarselect_negative_predictions_total",
+        "solarselect_data_drift_status",
+        "solarselect_data_drift_drifted_features",
+        "solarselect_data_drift_valid_observations",
+        "solarselect_data_drift_last_evaluation_timestamp_seconds",
+        "solarselect_data_drift_evaluation_failures_total",
     ):
         assert required in referenced, f"Expected metric {required} not referenced in dashboard"
+
+
+def test_manual_drift_panel_uses_instant_values_not_historical_statuses():
+    doc = json.loads(DASHBOARD_PATH.read_text())
+    panel = next(p for p in doc["panels"] if p["id"] == 19)
+    assert panel["title"] == "Manual Data Drift Evaluation"
+    assert all(t["instant"] is True for t in panel["targets"])
+    assert panel["targets"][0]["expr"] == "solarselect_data_drift_status == 1"
+    assert panel["fieldConfig"]["defaults"]["noValue"] == "Not evaluated"
