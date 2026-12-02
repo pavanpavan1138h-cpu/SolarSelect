@@ -1,0 +1,251 @@
+{
+  "modified_original_files": [
+    {
+      "path": "app/frontend/pages/mlops_centre.py",
+      "status": "modified",
+      "before_sha256": "89abfed3d13a2317b99c7053a85a00a79b933fda7edf0d30f2a14de19d4af1dd",
+      "after_sha256": "0b0c4854f6effa1bf0a505116849ff93997a078c15d3bcdd2633b947640737b1"
+    },
+    {
+      "path": "app/backend/main.py",
+      "status": "modified",
+      "before_sha256": "a85e5991764a796bf3a4ff6c668f49d33c21340cc47ba65ad1b6972bee9d3f1e",
+      "after_sha256": "a56fe8132e32a4a2664c06d3eb8e927d6109f909bb495a4420cf58ef8d9e9d89"
+    },
+    {
+      "path": "app/backend/routes/__init__.py",
+      "status": "modified",
+      "before_sha256": "6d8227fcda4a4a29d6ad685965e0d39bfe155b5e0de543406bcb5591a06f142d",
+      "after_sha256": "5f1c7d2c6e621eb058fd76136f553578da58f04270eda4607ec7277e266cb8a5"
+    },
+    {
+      "path": "tests/phase9/retraining/test_dataset_and_training.py",
+      "status": "modified",
+      "before_sha256": "de57cf3f191362f931209ed2994845a13c9c84db57fecffcbdeb30ecb3424a9e",
+      "after_sha256": "4afd4bd04f10f28b41fa0fbe9081befcf00fd8dc3904a7b96371cfd85df9bd59"
+    },
+    {
+      "path": "tests/phase9/monitoring/test_prometheus_alert_rules.py",
+      "status": "modified",
+      "before_sha256": "ec59ebde99e1e3af7e0a589dc7c608d26bdcdb326711a4cd7ae93d3ec5b3c4fb",
+      "after_sha256": "38d632dfded357f14a76810037cbc3b84b952e2279612a8e2366535a36509798"
+    },
+    {
+      "path": "tests/phase9/monitoring/test_grafana_dashboard.py",
+      "status": "modified",
+      "before_sha256": "e723f5df414f3de20a2874d76b8353e10c555b28c9f424276b779c7e18328eb1",
+      "after_sha256": "c2b515206e825b706def2f62fce2cb077f6e86a2ef7ade78b7392dbcb49bf39f"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified",
+      "before_sha256": "1a27776c6b0e04da5ef09936e7cbbcf1c7f73ca34708ed40913bb9b617643993",
+      "after_sha256": "d2f9f7e8d47da758ff575e76bbc877e042d044190808f646002bedca79db76a6"
+    },
+    {
+      "path": "scripts/lifecycle.py",
+      "status": "modified",
+      "before_sha256": "7e532ecf7acfe4dfde21daf682ed027885181901f8689e5e14ad8324058cb3bb",
+      "after_sha256": "c9a45a4944128c6452b9369845c6e65fe910b6b0addb4617d51c45ccd244b1a1"
+    },
+    {
+      "path": "monitoring/instrumentation.py",
+      "status": "modified",
+      "before_sha256": "a315f3b53cb73d986ad478fbdf15eb21d80aa0453cc85c925dd5d664e7520c4d",
+      "after_sha256": "64f1ab4a697a9b0dbd6db9fe942c72e9cfe583bee2b53d0faf4756c1e0b29087"
+    },
+    {
+      "path": "monitoring/RUNBOOK.md",
+      "status": "modified",
+      "before_sha256": "d8a4249e24504f9c247347cbfd6115f33148ac162d3ce525acfee0e2f6fe0aa4",
+      "after_sha256": "5c58e54499532f6cfa32daaab80cefc6596fb39cc031ebdab4c1ce1a5713e9d6"
+    },
+    {
+      "path": "monitoring/dashboards/solarselect_dashboard.json",
+      "status": "modified",
+      "before_sha256": "390629c3b673b221adb6bcdcecbbb5fa5e864de0f62d78dac18f6fe2096b9355",
+      "after_sha256": "b08e8523fa813d5b430550391195522f58fce93f3b2619581024d163d5461e47"
+    },
+    {
+      "path": "monitoring/configs/prometheus_alert_rules.yml",
+      "status": "modified",
+      "before_sha256": "4d13607f9015afb26ff479391d8470124a67be323113cd3e0e73abd3f98e4864",
+      "after_sha256": "e24b05e710b7eae57d1e492822bb55a8052f4362a8adee8c42e0a89f05d84a79"
+    },
+    {
+      "path": "src/model_lifecycle/registry.py",
+      "status": "modified",
+      "before_sha256": "a765ebd027b02486ad305c32e3e6627728a5da14821c9a440c09d8c7670fcf82",
+      "after_sha256": "edc6eb9a743b6797cca3f2a187b66eec768dcd5283cb156604efe69e79877ab6"
+    },
+    {
+      "path": "src/model_lifecycle/ledger.py",
+      "status": "modified",
+      "before_sha256": "ab37470337bb7975c4ac1e706ac31498d6bb9c48180803475bc8a4c549b449fb",
+      "after_sha256": "bfad1f06a7f00e0fdbc9f1c12107a351712539cb416c30cb78c5d0d6a22fdb38"
+    },
+    {
+      "path": "src/model_lifecycle/dataset.py",
+      "status": "modified",
+      "before_sha256": "dc2133e6955251b26e8bbb91c47699ed55d8b0b863accc9ce71f875b74dfd2db",
+      "after_sha256": "85b15efee6a1c5a61e5e5136cf93035370b5d78798ba4d10221bf7db06868540"
+    },
+    {
+      "path": "src/model_lifecycle/pipeline.py",
+      "status": "modified",
+      "before_sha256": "ea3c0daa52d2edcfac0253b67240f85c2da8df2851895b22e19ed578385f61bb",
+      "after_sha256": "5175741c980db58fbc901511a0177b02bbe7e8c4bd8a80894fbfebf83e10c293"
+    },
+    {
+      "path": "src/model_lifecycle/provenance.py",
+      "status": "modified",
+      "before_sha256": "30b3d2fb4057a1126d96f4a900701a491242669e09674613d29dd16ec224cf99",
+      "after_sha256": "339db10038234b4fb6fb68e224b735bfd9948016dadd320478596b0f023ba112"
+    },
+    {
+      "path": "src/model_lifecycle/training.py",
+      "status": "modified",
+      "before_sha256": "7604160d13030622d2b07c341f1cd8e48ad40f34cf0750053832406fdbe4b8a3",
+      "after_sha256": "3936ee2212d918db1003cc1a8e456f5fcc9e27c9dc73c68e34f9b67afee7ea5d"
+    }
+  ],
+  "new_person4_source_docs_tests": [
+    {
+      "path": "PERSON4_START_HERE.md",
+      "status": "new",
+      "sha256": "c53d03daa88d33de6977176d9ff3029afbd6d361d6e99daaa25de047b097582b"
+    },
+    {
+      "path": "app/frontend/components/governance.py",
+      "status": "new",
+      "sha256": "a818b3782babf9f8459163bd881214cfffdb2205f620a448191a4fa4aa9fb2f3"
+    },
+    {
+      "path": "configs/governance_policy.json",
+      "status": "new",
+      "sha256": "1f613d182325fcdc51cfaee6bdf8ba86b962867a962afa59b03ae58c91235123"
+    },
+    {
+      "path": "configs/governance_scope.json",
+      "status": "new",
+      "sha256": "317870e427fe00e16ad1bf8232fb89c76939fbdfaf05d30d9b41838eac6958ed"
+    },
+    {
+      "path": "docs/governance/person4/AI_GOVERNANCE_FRAMEWORK.md",
+      "status": "new",
+      "sha256": "402be5ca4f5226b6444842b025a293f7cd92bb2269eedfd2306e2b3a10e3d09e"
+    },
+    {
+      "path": "docs/governance/person4/DATASET_PROVENANCE_REPORT.md",
+      "status": "new",
+      "sha256": "822b3c32ebea8b42f69855e274fd99e774a00a535f5774dcc6221a2cbc3e4899"
+    },
+    {
+      "path": "docs/governance/person4/DEPLOYMENT_ROLLBACK_POLICY.md",
+      "status": "new",
+      "sha256": "18ceea3c340a0daa8dd0c5c68c50558a8d70356ef5d5942b84291f89d46a5072"
+    },
+    {
+      "path": "docs/governance/person4/DRIFT_RESPONSE_POLICY.md",
+      "status": "new",
+      "sha256": "cac0a3f396f2c82f4af2665a31eb8ba7b30da317c17400f6ba90a7893a294abd"
+    },
+    {
+      "path": "docs/governance/person4/GOVERNANCE_AUDIT_TRAIL.md",
+      "status": "new",
+      "sha256": "f157393392e5b4a6cda6abf59f9b1a311c363e59e839d58b8636ce86f725e3ff"
+    },
+    {
+      "path": "docs/governance/person4/GOVERNANCE_VERIFICATION_REPORT.md",
+      "status": "new",
+      "sha256": "0d23dea85d9dbc62145f6a964cc353baa2c65c811feaea949bfa66ca15a62742"
+    },
+    {
+      "path": "docs/governance/person4/INCIDENT_MANAGEMENT_POLICY.md",
+      "status": "new",
+      "sha256": "0a6457c13654c52ab6b3a30628df6e2a776f82c2578f9c08d78716c522164978"
+    },
+    {
+      "path": "docs/governance/person4/MODEL_CARDS.md",
+      "status": "new",
+      "sha256": "45e48751d21a9814d124cf87578b2986bef65c6cb101da5473fb1f2aee102bf2"
+    },
+    {
+      "path": "docs/governance/person4/MODEL_RISK_ASSESSMENT.md",
+      "status": "new",
+      "sha256": "9a7eb83044b19bcc7bdb1a19c3ad6c535bf432346fa5130671e02d56ed48471f"
+    },
+    {
+      "path": "docs/governance/person4/REGULATORY_COMPLIANCE_MAPPING.md",
+      "status": "new",
+      "sha256": "7d6032bf1b2394923c4016e3770cbb980cb020ccbb9b42d1b88f296fc1e8c018"
+    },
+    {
+      "path": "docs/governance/person4/RESPONSIBLE_AI_FRAMEWORK.md",
+      "status": "new",
+      "sha256": "601ec7f7f87e8a436ed8b8645207b96e65fcf5bc7e9d87ad64664b05ccd1428c"
+    },
+    {
+      "path": "docs/governance/person4/RETRAINING_APPROVAL_POLICY.md",
+      "status": "new",
+      "sha256": "936ccac86bb4f352621e71197a0958fc5a8d67c8b46fab68facc2bfb6d98eaec"
+    },
+    {
+      "path": "governance/__init__.py",
+      "status": "new",
+      "sha256": "1f973f795f68b326ba1dfafe8b46a6f64b7ba4aedc28b2f281da9cd8b71b5ea8"
+    },
+    {
+      "path": "governance/controls.py",
+      "status": "new",
+      "sha256": "b99e4640ee46c99cef27584ee7a97ae245325336fa5671274bf8f6311f88836f"
+    },
+    {
+      "path": "governance/model_cards.json",
+      "status": "new",
+      "sha256": "41f280d8f0ab057fbb4c5e0a9d86016a9063184b8a343e566d086bb9c6ec2329"
+    },
+    {
+      "path": "governance/scope.py",
+      "status": "new",
+      "sha256": "fdb6091e9505e856908d808c9322c93f39fd0a6165a0f525bde47ee2122e1208"
+    },
+    {
+      "path": "governance/view.py",
+      "status": "new",
+      "sha256": "82e183e2903d171bb46338a0f3b1581b6461fb3f7962747b810dbfffe1f9209d"
+    },
+    {
+      "path": "scripts/collect_governance_evidence.py",
+      "status": "new",
+      "sha256": "3393fda86680fc57da3fc867f77be54e9b4e02dd631e8a6bcad4775a8ddcbf94"
+    },
+    {
+      "path": "scripts/reconcile_phase5_evidence.py",
+      "status": "new",
+      "sha256": "c8b11bb166d97448b8c2071ecb34e5d9af8166f172272a65eccdf76a816d1f8c"
+    },
+    {
+      "path": "src/model_lifecycle/csv_compat.py",
+      "status": "new",
+      "sha256": "56db60a5dabec0ebcf51338f75a58eafba9ff82438ed1121b965eae48bcb856b"
+    },
+    {
+      "path": "src/model_lifecycle/locking.py",
+      "status": "new",
+      "sha256": "e80b76af3e621f584184de287cbb924f2c6203c5a94b49451bc6b0fdd5558041"
+    },
+    {
+      "path": "tests/phase9/governance/test_archive_compat.py",
+      "status": "new",
+      "sha256": "757f7a1d4e5d53fe56744b1a2555df8fa282903d3313236674db1fbab9a76314"
+    },
+    {
+      "path": "tests/phase9/governance/test_controls.py",
+      "status": "new",
+      "sha256": "800c006ebd02bcf8891b1413931ef76791f0407b9fb0fabf45cd4c5650117c8d"
+    }
+  ],
+  "generated_evidence_directory": "reports/phase9/person4_governance/ (generated evidence, not source)",
+  "excluded_runtime": "Private .person4-local environment/logs/test copies/audit; caches excluded; original ZIP unchanged."
+}

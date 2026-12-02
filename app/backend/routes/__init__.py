@@ -74,6 +74,8 @@ def predict(body: PredictionRequest, request: Request, provider=Depends(optional
                        {"prediction_status": "PREDICTION_PENDING_LAG_POLICY",
                         "predicted_specific_yield_kwh_per_kwp_day": None})
     provider = require_provider(provider)
+    from governance.scope import enforce_geography
+    enforce_geography(request.app.state.settings.root, [body.features.model_dump()])
     request.state.model_variant = body.model_variant.value
     result = PredictionService(provider, request.app.state.limitations).predict([body], request.state.request_id)[0]
     record_success(request, [body])
@@ -81,6 +83,8 @@ def predict(body: PredictionRequest, request: Request, provider=Depends(optional
 
 @router.post("/predict/batch", response_model=BatchResult, tags=["prediction"])
 def predict_batch(body: BatchRequest, request: Request, provider=Depends(get_provider)):
+    from governance.scope import enforce_geography
+    enforce_geography(request.app.state.settings.root, [r.features.model_dump() for r in body.rows])
     request.state.model_variant = ",".join(sorted({r.model_variant.value for r in body.rows}))
     results = PredictionService(provider, request.app.state.limitations).predict(body.rows, request.state.request_id)
     record_success(request, body.rows)

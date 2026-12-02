@@ -1,0 +1,325 @@
+# HELP solarselect_api_errors_total Total API error responses partitioned by bounded error code.
+# TYPE solarselect_api_errors_total counter
+solarselect_api_errors_total{code="HTTP_ERROR"} 2.0
+solarselect_api_errors_total{code="PREDICTION_PENDING_LAG_POLICY"} 3.0
+solarselect_api_errors_total{code="UNSUPPORTED_GEOGRAPHY"} 4.0
+solarselect_api_errors_total{code="VALIDATION_ERROR"} 13.0
+# HELP solarselect_data_drift_drifted_features Number of inputs exceeding both drift decision thresholds in latest manual evaluation.
+# TYPE solarselect_data_drift_drifted_features gauge
+solarselect_data_drift_drifted_features 23.0
+# HELP solarselect_data_drift_evaluation_failures_total Failed manual drift evaluations; previous completed result is retained.
+# TYPE solarselect_data_drift_evaluation_failures_total counter
+solarselect_data_drift_evaluation_failures_total 0.0
+# HELP solarselect_data_drift_last_evaluation_timestamp_seconds Unix timestamp of last completed manual drift evaluation; quality failures remain explicit in status.
+# TYPE solarselect_data_drift_last_evaluation_timestamp_seconds gauge
+solarselect_data_drift_last_evaluation_timestamp_seconds 1796199531.597095
+# HELP solarselect_data_drift_mode Latest evaluation data mode, one-hot bounded labels; LIVE requires operator traffic classification.
+# TYPE solarselect_data_drift_mode gauge
+solarselect_data_drift_mode{mode="HISTORICAL_OFFLINE"} 1.0
+solarselect_data_drift_mode{mode="INSUFFICIENT_DATA"} 0.0
+solarselect_data_drift_mode{mode="LIVE"} 0.0
+solarselect_data_drift_mode{mode="SIMULATED"} 0.0
+# HELP solarselect_data_drift_status Latest manual drift evaluation status, one-hot bounded status labels; absent before evaluation.
+# TYPE solarselect_data_drift_status gauge
+solarselect_data_drift_status{status="DRIFTED"} 1.0
+solarselect_data_drift_status{status="INSUFFICIENT_DATA"} 0.0
+solarselect_data_drift_status{status="INVALID_DATA"} 0.0
+solarselect_data_drift_status{status="STABLE"} 0.0
+# HELP solarselect_data_drift_valid_observations Minimum valid observations over monitored inputs in latest manual evaluation.
+# TYPE solarselect_data_drift_valid_observations gauge
+solarselect_data_drift_valid_observations 1128.0
+# HELP solarselect_governance_audit_failures_total Governance audit persistence failures; not evidence of successful recording.
+# TYPE solarselect_governance_audit_failures_total counter
+solarselect_governance_audit_failures_total 0.0
+# HELP solarselect_governance_audit_intact Integrity of the local private governance hash chain at last summary read.
+# TYPE solarselect_governance_audit_intact gauge
+solarselect_governance_audit_intact 1.0
+# HELP solarselect_governance_rejections_total Total policy and governance rejections partitioned by error code.
+# TYPE solarselect_governance_rejections_total counter
+solarselect_governance_rejections_total{code="MODEL_VARIANT_NOT_ENABLED"} 0.0
+solarselect_governance_rejections_total{code="PREDICTION_PENDING_LAG_POLICY"} 3.0
+solarselect_governance_rejections_total{code="UNSUPPORTED_GEOGRAPHY"} 4.0
+# HELP solarselect_http_request_duration_ms HTTP request latency in milliseconds by route template.
+# TYPE solarselect_http_request_duration_ms histogram
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="5"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="10"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="25"} 1
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="50"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="100"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="250"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="500"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="1000"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="2500"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="5000"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/governance/summary",le="+Inf"} 10
+solarselect_http_request_duration_ms_sum{route="/api/v1/governance/summary"} 533.124899957329
+solarselect_http_request_duration_ms_count{route="/api/v1/governance/summary"} 10
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="5"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="10"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="250"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="1000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="2500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="5000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/live",le="+Inf"} 4
+solarselect_http_request_duration_ms_sum{route="/api/v1/health/live"} 4.639799939468503
+solarselect_http_request_duration_ms_count{route="/api/v1/health/live"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="5"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="10"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="25"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="50"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="100"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="250"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="500"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="1000"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="2500"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="5000"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/health/ready",le="+Inf"} 6
+solarselect_http_request_duration_ms_sum{route="/api/v1/health/ready"} 6.3550000777468085
+solarselect_http_request_duration_ms_count{route="/api/v1/health/ready"} 6
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="5"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="10"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="250"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="1000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="2500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="5000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/limitations",le="+Inf"} 4
+solarselect_http_request_duration_ms_sum{route="/api/v1/limitations"} 4.867600044235587
+solarselect_http_request_duration_ms_count{route="/api/v1/limitations"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="5"} 16
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="10"} 16
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="25"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="50"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="100"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="250"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="500"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="1000"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="2500"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="5000"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/info",le="+Inf"} 17
+solarselect_http_request_duration_ms_sum{route="/api/v1/model/info"} 38.848800235427916
+solarselect_http_request_duration_ms_count{route="/api/v1/model/info"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="5"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="10"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="25"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="50"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="100"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="250"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="500"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="1000"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="2500"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="5000"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/model/schema",le="+Inf"} 5
+solarselect_http_request_duration_ms_sum{route="/api/v1/model/schema"} 18.429199932143092
+solarselect_http_request_duration_ms_count{route="/api/v1/model/schema"} 5
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="5"} 1
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="10"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="25"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="50"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="100"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="250"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="500"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="1000"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="2500"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="5000"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift",le="+Inf"} 2
+solarselect_http_request_duration_ms_sum{route="/api/v1/monitoring/drift"} 11.794000049121678
+solarselect_http_request_duration_ms_count{route="/api/v1/monitoring/drift"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="5"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="10"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="25"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="50"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="100"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="250"} 3
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="500"} 12
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="1000"} 12
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="2500"} 12
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="5000"} 12
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/evaluate",le="+Inf"} 12
+solarselect_http_request_duration_ms_sum{route="/api/v1/monitoring/drift/evaluate"} 3496.4808999793604
+solarselect_http_request_duration_ms_count{route="/api/v1/monitoring/drift/evaluate"} 12
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="5"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="10"} 1
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="25"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="50"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="100"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="250"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="500"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="1000"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="2500"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="5000"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/monitoring/drift/sources",le="+Inf"} 2
+solarselect_http_request_duration_ms_sum{route="/api/v1/monitoring/drift/sources"} 24.7297000605613
+solarselect_http_request_duration_ms_count{route="/api/v1/monitoring/drift/sources"} 2
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="5"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="10"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="250"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="1000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="2500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="5000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels",le="+Inf"} 4
+solarselect_http_request_duration_ms_sum{route="/api/v1/panels"} 12.806400074623525
+solarselect_http_request_duration_ms_count{route="/api/v1/panels"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="5"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="10"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="250"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="1000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="2500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="5000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/panels/{panel_id}",le="+Inf"} 4
+solarselect_http_request_duration_ms_sum{route="/api/v1/panels/{panel_id}"} 6.612100056372583
+solarselect_http_request_duration_ms_count{route="/api/v1/panels/{panel_id}"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="5"} 14
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="10"} 16
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="25"} 16
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="50"} 17
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="100"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="250"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="500"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="1000"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="2500"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="5000"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict",le="+Inf"} 20
+solarselect_http_request_duration_ms_sum{route="/api/v1/predict"} 315.77729992568493
+solarselect_http_request_duration_ms_count{route="/api/v1/predict"} 20
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="5"} 3
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="10"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="250"} 8
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="500"} 8
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="1000"} 9
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="2500"} 9
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="5000"} 9
+solarselect_http_request_duration_ms_bucket{route="/api/v1/predict/batch",le="+Inf"} 9
+solarselect_http_request_duration_ms_sum{route="/api/v1/predict/batch"} 1178.0494000995532
+solarselect_http_request_duration_ms_count{route="/api/v1/predict/batch"} 9
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="5"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="10"} 0
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="25"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="50"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="100"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="250"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="1000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="2500"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="5000"} 4
+solarselect_http_request_duration_ms_bucket{route="/api/v1/roof-fit",le="+Inf"} 4
+solarselect_http_request_duration_ms_sum{route="/api/v1/roof-fit"} 52.35740006901324
+solarselect_http_request_duration_ms_count{route="/api/v1/roof-fit"} 4
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="5"} 7
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="10"} 7
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="25"} 7
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="50"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="100"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="250"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="500"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="1000"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="2500"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="5000"} 8
+solarselect_http_request_duration_ms_bucket{route="unmatched",le="+Inf"} 8
+solarselect_http_request_duration_ms_sum{route="unmatched"} 37.862799828872085
+solarselect_http_request_duration_ms_count{route="unmatched"} 8
+# HELP solarselect_http_requests_total Total HTTP requests handled by the SolarSelect API, partitioned by route template, method, and status class.
+# TYPE solarselect_http_requests_total counter
+solarselect_http_requests_total{method="GET",route="/api/v1/governance/summary",status="2xx"} 10.0
+solarselect_http_requests_total{method="GET",route="/api/v1/health/live",status="2xx"} 4.0
+solarselect_http_requests_total{method="GET",route="/api/v1/health/ready",status="2xx"} 6.0
+solarselect_http_requests_total{method="GET",route="/api/v1/limitations",status="2xx"} 4.0
+solarselect_http_requests_total{method="GET",route="/api/v1/model/info",status="2xx"} 17.0
+solarselect_http_requests_total{method="GET",route="/api/v1/model/schema",status="2xx"} 5.0
+solarselect_http_requests_total{method="GET",route="/api/v1/monitoring/drift",status="2xx"} 2.0
+solarselect_http_requests_total{method="GET",route="/api/v1/monitoring/drift/sources",status="2xx"} 2.0
+solarselect_http_requests_total{method="GET",route="/api/v1/panels",status="2xx"} 4.0
+solarselect_http_requests_total{method="GET",route="/api/v1/panels/{panel_id}",status="2xx"} 4.0
+solarselect_http_requests_total{method="GET",route="unmatched",status="2xx"} 6.0
+solarselect_http_requests_total{method="GET",route="unmatched",status="4xx"} 2.0
+solarselect_http_requests_total{method="POST",route="/api/v1/monitoring/drift/evaluate",status="2xx"} 12.0
+solarselect_http_requests_total{method="POST",route="/api/v1/predict",status="2xx"} 4.0
+solarselect_http_requests_total{method="POST",route="/api/v1/predict",status="4xx"} 16.0
+solarselect_http_requests_total{method="POST",route="/api/v1/predict/batch",status="2xx"} 5.0
+solarselect_http_requests_total{method="POST",route="/api/v1/predict/batch",status="4xx"} 4.0
+solarselect_http_requests_total{method="POST",route="/api/v1/roof-fit",status="2xx"} 4.0
+# HELP solarselect_inference_failures_total Total model inference exceptions raised by model variant.
+# TYPE solarselect_inference_failures_total counter
+solarselect_inference_failures_total{variant="primary_extra_trees"} 0.0
+# HELP solarselect_inference_latency_ms Model predict() execution latency in milliseconds by model variant.
+# TYPE solarselect_inference_latency_ms histogram
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="5"} 0
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="10"} 0
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="25"} 0
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="50"} 7
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="100"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="250"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="500"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="1000"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="2500"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="5000"} 9
+solarselect_inference_latency_ms_bucket{variant="primary_extra_trees",le="+Inf"} 9
+solarselect_inference_latency_ms_sum{variant="primary_extra_trees"} 356.4811999676749
+solarselect_inference_latency_ms_count{variant="primary_extra_trees"} 9
+# HELP solarselect_inferences_total Total individual row predictions completed by model variant.
+# TYPE solarselect_inferences_total counter
+solarselect_inferences_total{variant="primary_extra_trees"} 87.0
+# HELP solarselect_input_rejections_total Total client input validation rejections partitioned by error code.
+# TYPE solarselect_input_rejections_total counter
+solarselect_input_rejections_total{code="INVALID_MODEL_INPUT"} 0.0
+solarselect_input_rejections_total{code="INVALID_ROOF_INPUT"} 0.0
+solarselect_input_rejections_total{code="VALIDATION_ERROR"} 13.0
+# HELP solarselect_model_info Constant 1 info metric identifying the loaded model provenance and schema fingerprint.
+# TYPE solarselect_model_info gauge
+solarselect_model_info{feature_schema_fingerprint="904ad28862735584",model_name="Tuned ExtraTreesRegressor",model_variant="primary_extra_trees",primary_artifact_fingerprint="39b4a11beb5423df",registered_version="",source="local"} 1
+# HELP solarselect_model_loaded Model readiness state: 1 when the inference provider is loaded and ready, 0 otherwise.
+# TYPE solarselect_model_loaded gauge
+solarselect_model_loaded 1.0
+# HELP solarselect_negative_predictions_total Total negative predicted specific yield values flagged by model variant.
+# TYPE solarselect_negative_predictions_total counter
+solarselect_negative_predictions_total{variant="primary_extra_trees"} 0.0
+# HELP solarselect_nonfinite_predictions_total Total non-finite (NaN or Inf) prediction outputs detected by model variant.
+# TYPE solarselect_nonfinite_predictions_total counter
+solarselect_nonfinite_predictions_total{variant="primary_extra_trees"} 0.0
+# HELP solarselect_observations_recorded_total Successfully persisted validated inference rows by bounded traffic mode.
+# TYPE solarselect_observations_recorded_total counter
+solarselect_observations_recorded_total{mode="HISTORICAL_OFFLINE"} 87.0
+# HELP solarselect_prediction_value Distribution of finite predicted daily specific yields (kWh/kWp/day) by model variant.
+# TYPE solarselect_prediction_value histogram
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="-1"} 0
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="0"} 0
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="1"} 0
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="2"} 0
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="3"} 19
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="4"} 87
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="5"} 87
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="7.5"} 87
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="10"} 87
+solarselect_prediction_value_bucket{variant="primary_extra_trees",le="+Inf"} 87
+solarselect_prediction_value_sum{variant="primary_extra_trees"} 286.096049666361
+solarselect_prediction_value_count{variant="primary_extra_trees"} 87
+# HELP solarselect_release_authorization_configured Roster and policy review configured; does not imply any version is approved.
+# TYPE solarselect_release_authorization_configured gauge
+solarselect_release_authorization_configured 0.0
+# HELP solarselect_release_rejections_total Controlled release authorization failures by bounded code.
+# TYPE solarselect_release_rejections_total counter
+solarselect_release_rejections_total{code="APPROVAL_BINDING_MISMATCH"} 0.0
+solarselect_release_rejections_total{code="APPROVAL_EXPIRED"} 0.0
+solarselect_release_rejections_total{code="APPROVAL_REQUIRED"} 0.0
+solarselect_release_rejections_total{code="AUDIT_UNAVAILABLE"} 0.0
+solarselect_release_rejections_total{code="GOVERNANCE_CONFIG_INVALID"} 0.0
+solarselect_release_rejections_total{code="POLICY_REVIEW_REQUIRED"} 0.0
+solarselect_release_rejections_total{code="UNAUTHORIZED_APPROVER"} 0.0

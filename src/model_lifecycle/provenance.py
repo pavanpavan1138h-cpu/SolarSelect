@@ -33,6 +33,9 @@ def code_version(root):
     """Git commit if available, else the commit recorded in ARCHIVE_MANIFEST.json."""
     root = Path(root)
     try:
+        top = subprocess.run(["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=10)
+        if top.returncode != 0 or Path(top.stdout.strip()).resolve() != root.resolve():
+            raise OSError("Archive directory is not its own Git checkout")
         out = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
         if out.returncode == 0 and out.stdout.strip():
             dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], capture_output=True,

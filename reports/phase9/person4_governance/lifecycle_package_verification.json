@@ -1,0 +1,27 @@
+{
+  "copy": ".person4-local\\continuation_registry",
+  "original_references_preserved": true,
+  "original_store_sdk_opened": false,
+  "versions": [
+    {
+      "version": "1",
+      "stage": "production",
+      "model_skops_sha256": "77b1294e5c1d370a82e7beaf76961463885a6dfa756fa293048e95758a14b35f",
+      "smoke": {
+        "rows": 8,
+        "max_abs_diff": 8.881784197001252e-16
+      },
+      "strict_tree_equality_to_frozen": true
+    },
+    {
+      "version": "2",
+      "stage": "validated",
+      "model_skops_sha256": "e417944eb2104d0f3f69b2e634ffbc0352beecd027946f8f24039144350d02f5",
+      "smoke": {
+        "rows": 8,
+        "max_abs_diff": 8.881784197001252e-16
+      },
+      "strict_tree_equality_to_frozen": "Not expected: v2 uses a different training window"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+SolarSelect complete working project — 2026-12-02
+
+This archive contains the current integrated FINAL_MLOPs_PERSON4 source, all four members' work, datasets, frozen models, MLflow artifacts, authoritative registry snapshots, tests, documentation and execution evidence.
+Latest completed full regression: 710 passed, 0 failed, 4 skipped (Docker dependent).
+Original models/data/registry assets were preserved. No commit or production deployment was performed.
+
+Install Python and dependencies using the supplied requirements files. Virtual environments and borrowed machine-specific dependency libraries are NOT packaged. Install a clean environment before running on another computer.
+From the extracted project root:
+  python -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
+  python -m streamlit run app/frontend/main.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+See PERSON4_START_HERE.md and docs/governance/person4/GOVERNANCE_VERIFICATION_REPORT.md.
+See scripts/portable_mlflow.py for original tracking-artifact URI relocation; never overwrite the authoritative registry during exploratory verification. Lifecycle code resolves relocated package directories. Verification services on8010/5000 used disposable local copies, which are excluded.
+
+Excluded: environments, Git internals, caches, disposable test/registry copies, live process IDs and service logs, credentials/secrets, SQLite sidecars and temporary outputs. The .person4-local extraction manifest, genuine governance audit and selected verification/launcher scripts are retained. Launchers require dependencies installed in the interpreter that runs them; they do not include an environment.
+Prometheus/Grafana runtime binaries are not included; deployment/configuration files are included. No monitoring or legal certification is claimed. Financial scenarios are assumptions; prospective forecasts remain policy-restricted.
+
+ARCHIVE_MANIFEST.json describes CURRENT packaged bytes. ARCHIVE_MANIFEST_ORIGINAL_SOURCE.json and ARCHIVE_INFO_ORIGINAL_SOURCE.txt are inherited source-archive provenance, not checksums of the current changes. The manifest excludes itself. All source project files and running services were left untouched by packaging.

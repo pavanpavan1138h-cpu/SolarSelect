@@ -1,0 +1,1238 @@
+{
+  "project_root": "C:\\Users\\nithe\\SOLAR-MLOPS-3 FINAL\\FINAL_MLOPs_NITH",
+  "services": {
+    "frozen": {
+      "url": "http://127.0.0.1:19000",
+      "ready": {
+        "status": "READY",
+        "model_source": "local",
+        "services": {
+          "model": "READY",
+          "catalogue": "READY",
+          "roof_fit": "READY"
+        }
+      },
+      "model_info": {
+        "model_name": "Tuned ExtraTreesRegressor",
+        "model_variant": "primary_extra_trees",
+        "cohort": "peer_cohort",
+        "evaluation_timestamp": "2026-11-10T08:45:00Z",
+        "feature_count": 29,
+        "source": "local",
+        "prediction_target": "daily_specific_yield",
+        "units": "kWh/kWp/day",
+        "feature_schema_fingerprint": "904ad28862735584",
+        "primary_artifact_fingerprint": "39b4a11beb5423df",
+        "offline_test_metrics": {
+          "mae": 0.905,
+          "rmse": 1.07,
+          "r2": 0.258,
+          "bias": -0.1036,
+          "mae_pct_mean": 30.85
+        },
+        "evaluation_provenance": {
+          "calendar_range": "2022-03-01 to 2022-04-23",
+          "active_dates": 53,
+          "full_cohort_samples": 1232,
+          "peer_cohort_samples": 1128
+        },
+        "training_source": "UNISOLAR Campus 1, Melbourne, Australia"
+      },
+      "predictions": [
+        3.460109634928827,
+        3.1362662943773603,
+        3.3314843692313416,
+        3.3500506728703914,
+        3.707176771435264,
+        3.7219621916544128,
+        3.4802032218622037,
+        3.7443059959304135
+      ],
+      "negative_checks": [
+        {
+          "case": "prospective",
+          "http": 409,
+          "code": "PREDICTION_PENDING_LAG_POLICY"
+        },
+        {
+          "case": "geography",
+          "http": 409,
+          "code": "UNSUPPORTED_GEOGRAPHY"
+        },
+        {
+          "case": "missing_feature",
+          "http": 422,
+          "code": "VALIDATION_ERROR"
+        }
+      ],
+      "governance": {
+        "scope": "local academic demonstration",
+        "model_cards": {
+          "evidence": "reports/phase9/person4_governance/model_evidence.json",
+          "models": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "algorithm": "ExtraTrees",
+              "alias": "champion",
+              "status": "Frozen historical primary; lifecycle v1 imported, formal approver TBD",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+              "test_metrics": {
+                "rows": 1128,
+                "mae": 0.9049679701742344,
+                "rmse": 1.070044738663775,
+                "r2": 0.257957339502925,
+                "bias_actual_minus_predicted": -0.10356736476879873
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            },
+            {
+              "name": "SolarSelect-Yield-FullCohort",
+              "version": "1",
+              "algorithm": "ElasticNet",
+              "alias": "campus-tracking-conditional",
+              "status": "Conditional campus tracking; final notebook metrics reconciled; formal erratum acknowledgement TBD; excluded from default API",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+              "test_metrics": {
+                "rows": 1232,
+                "mae": 1.116020982276195,
+                "rmse": 1.9461600651800934,
+                "r2": 0.741614056199897,
+                "bias_actual_minus_predicted": -0.3274002544713195
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            }
+          ]
+        },
+        "lifecycle_registry": {
+          "available": true,
+          "ledger_intact": true,
+          "pointer_verified": true,
+          "production_version": "1",
+          "versions": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "stage": "production",
+              "evaluation_verdict": null
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "2",
+              "stage": "validated",
+              "evaluation_verdict": "ACCEPT"
+            }
+          ],
+          "aliases": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "production",
+              "version": "1"
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "validated",
+              "version": "2"
+            }
+          ],
+          "recent_decisions": [
+            {
+              "seq": 1,
+              "ts": "2026-12-01T19:29:33+00:00",
+              "event": "BOOTSTRAPPED",
+              "version": "1"
+            },
+            {
+              "seq": 2,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "CANDIDATE_REGISTERED",
+              "version": "2"
+            },
+            {
+              "seq": 3,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "EVALUATED",
+              "version": "2"
+            },
+            {
+              "seq": 4,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "VALIDATED",
+              "version": "2"
+            }
+          ],
+          "ledger_entries": 4,
+          "genuine_store_mutated": false
+        },
+        "approval": {
+          "configured": false,
+          "status": "REVIEW_REQUIRED",
+          "policy_review_owner": "TBD",
+          "automatic_promotion": false
+        },
+        "audit": {
+          "intact": true,
+          "entries": 2710,
+          "private_records_exposed": false
+        },
+        "gosl": {
+          "status": "UNDEFINED",
+          "acceptance_criteria": null
+        },
+        "documents": [
+          "AI_GOVERNANCE_FRAMEWORK.md",
+          "MODEL_CARDS.md",
+          "RESPONSIBLE_AI_FRAMEWORK.md",
+          "MODEL_RISK_ASSESSMENT.md",
+          "REGULATORY_COMPLIANCE_MAPPING.md",
+          "DATASET_PROVENANCE_REPORT.md",
+          "DRIFT_RESPONSE_POLICY.md",
+          "RETRAINING_APPROVAL_POLICY.md",
+          "DEPLOYMENT_ROLLBACK_POLICY.md",
+          "INCIDENT_MANAGEMENT_POLICY.md",
+          "GOVERNANCE_AUDIT_TRAIL.md",
+          "GOVERNANCE_VERIFICATION_REPORT.md"
+        ],
+        "limitations": [
+          "Known Melbourne campus historical inference only",
+          "Prospective roofs require an approved lag policy",
+          "No legal compliance or ISO/NIST certification claim",
+          "Local OS/filesystem control; production gateway/ACL review required"
+        ],
+        "active_serving": {
+          "source": "local",
+          "registered_name": null,
+          "registered_version": null,
+          "cohort": "peer_cohort",
+          "units": "kWh/kWp/day"
+        },
+        "drift": {
+          "status": "DRIFTED",
+          "mode": "SIMULATED"
+        }
+      }
+    },
+    "registered": {
+      "url": "http://127.0.0.1:19001",
+      "ready": {
+        "status": "READY",
+        "model_source": "mlflow",
+        "services": {
+          "model": "READY",
+          "catalogue": "READY",
+          "roof_fit": "READY"
+        }
+      },
+      "model_info": {
+        "model_name": "Tuned ExtraTreesRegressor",
+        "model_variant": "primary_extra_trees",
+        "cohort": "peer_cohort",
+        "evaluation_timestamp": "2026-11-10T08:45:00Z",
+        "feature_count": 29,
+        "source": "mlflow",
+        "prediction_target": "daily_specific_yield",
+        "units": "kWh/kWp/day",
+        "feature_schema_fingerprint": "904ad28862735584",
+        "primary_artifact_fingerprint": "39b4a11beb5423df",
+        "offline_test_metrics": {
+          "mae": 0.905,
+          "rmse": 1.07,
+          "r2": 0.258,
+          "bias": -0.1036,
+          "mae_pct_mean": 30.85
+        },
+        "evaluation_provenance": {
+          "calendar_range": "2022-03-01 to 2022-04-23",
+          "active_dates": 53,
+          "full_cohort_samples": 1232,
+          "peer_cohort_samples": 1128
+        },
+        "training_source": "UNISOLAR Campus 1, Melbourne, Australia",
+        "registered_version": "1",
+        "parity_checked_rows": 8,
+        "registered_name": "SolarSelect-Yield-PeerCohort",
+        "registered_alias": "champion",
+        "registered_run_id": "4b451f68e1c04de49875b095a4defd40",
+        "registered_model_id": "m-0fd6281417054bf385101d2a68c3f6a5",
+        "registered_artifact_fingerprint": "e190e9ba792cdb7b",
+        "registry_database_fingerprint": "ca6aef84795b5a26",
+        "signature_integer_features": [
+          "day_of_week",
+          "day_of_year",
+          "has_valid_lag1",
+          "is_weekend",
+          "month"
+        ],
+        "fitted_trees_equal_to_frozen": 100,
+        "registry_provenance_basis": {
+          "raw_run_cohort": "peer",
+          "normalized_cohort": "peer_cohort",
+          "role": "primary_candidate",
+          "dvc_model_md5": "420ea113a69405396faab910e25a04a5",
+          "units_evidence": "registered description + daily-yield target + frozen lineage and parity",
+          "model_variant_evidence": "primary_candidate run + verified ExtraTrees/frozen fitted trees",
+          "version_tags": {},
+          "artifact_path_resolution": "hash-verified local mapping; original records unchanged"
+        }
+      },
+      "predictions": [
+        3.460109634928827,
+        3.13626629437736,
+        3.3314843692313416,
+        3.350050672870392,
+        3.707176771435264,
+        3.721962191654414,
+        3.480203221862203,
+        3.7443059959304135
+      ],
+      "negative_checks": [
+        {
+          "case": "prospective",
+          "http": 409,
+          "code": "PREDICTION_PENDING_LAG_POLICY"
+        },
+        {
+          "case": "geography",
+          "http": 409,
+          "code": "UNSUPPORTED_GEOGRAPHY"
+        },
+        {
+          "case": "missing_feature",
+          "http": 422,
+          "code": "VALIDATION_ERROR"
+        }
+      ],
+      "governance": {
+        "scope": "local academic demonstration",
+        "model_cards": {
+          "evidence": "reports/phase9/person4_governance/model_evidence.json",
+          "models": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "algorithm": "ExtraTrees",
+              "alias": "champion",
+              "status": "Frozen historical primary; lifecycle v1 imported, formal approver TBD",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+              "test_metrics": {
+                "rows": 1128,
+                "mae": 0.9049679701742344,
+                "rmse": 1.070044738663775,
+                "r2": 0.257957339502925,
+                "bias_actual_minus_predicted": -0.10356736476879873
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            },
+            {
+              "name": "SolarSelect-Yield-FullCohort",
+              "version": "1",
+              "algorithm": "ElasticNet",
+              "alias": "campus-tracking-conditional",
+              "status": "Conditional campus tracking; final notebook metrics reconciled; formal erratum acknowledgement TBD; excluded from default API",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+              "test_metrics": {
+                "rows": 1232,
+                "mae": 1.116020982276195,
+                "rmse": 1.9461600651800934,
+                "r2": 0.741614056199897,
+                "bias_actual_minus_predicted": -0.3274002544713195
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            }
+          ]
+        },
+        "lifecycle_registry": {
+          "available": true,
+          "ledger_intact": true,
+          "pointer_verified": true,
+          "production_version": "1",
+          "versions": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "stage": "production",
+              "evaluation_verdict": null
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "2",
+              "stage": "validated",
+              "evaluation_verdict": "ACCEPT"
+            }
+          ],
+          "aliases": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "production",
+              "version": "1"
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "validated",
+              "version": "2"
+            }
+          ],
+          "recent_decisions": [
+            {
+              "seq": 1,
+              "ts": "2026-12-01T19:29:33+00:00",
+              "event": "BOOTSTRAPPED",
+              "version": "1"
+            },
+            {
+              "seq": 2,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "CANDIDATE_REGISTERED",
+              "version": "2"
+            },
+            {
+              "seq": 3,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "EVALUATED",
+              "version": "2"
+            },
+            {
+              "seq": 4,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "VALIDATED",
+              "version": "2"
+            }
+          ],
+          "ledger_entries": 4,
+          "genuine_store_mutated": false
+        },
+        "approval": {
+          "configured": false,
+          "status": "REVIEW_REQUIRED",
+          "policy_review_owner": "TBD",
+          "automatic_promotion": false
+        },
+        "audit": {
+          "intact": true,
+          "entries": 2713,
+          "private_records_exposed": false
+        },
+        "gosl": {
+          "status": "UNDEFINED",
+          "acceptance_criteria": null
+        },
+        "documents": [
+          "AI_GOVERNANCE_FRAMEWORK.md",
+          "MODEL_CARDS.md",
+          "RESPONSIBLE_AI_FRAMEWORK.md",
+          "MODEL_RISK_ASSESSMENT.md",
+          "REGULATORY_COMPLIANCE_MAPPING.md",
+          "DATASET_PROVENANCE_REPORT.md",
+          "DRIFT_RESPONSE_POLICY.md",
+          "RETRAINING_APPROVAL_POLICY.md",
+          "DEPLOYMENT_ROLLBACK_POLICY.md",
+          "INCIDENT_MANAGEMENT_POLICY.md",
+          "GOVERNANCE_AUDIT_TRAIL.md",
+          "GOVERNANCE_VERIFICATION_REPORT.md"
+        ],
+        "limitations": [
+          "Known Melbourne campus historical inference only",
+          "Prospective roofs require an approved lag policy",
+          "No legal compliance or ISO/NIST certification claim",
+          "Local OS/filesystem control; production gateway/ACL review required"
+        ],
+        "active_serving": {
+          "source": "mlflow",
+          "registered_name": "SolarSelect-Yield-PeerCohort",
+          "registered_version": "1",
+          "cohort": "peer_cohort",
+          "units": "kWh/kWp/day"
+        },
+        "drift": {
+          "status": "NOT_EVALUATED"
+        }
+      }
+    },
+    "versioned": {
+      "url": "http://127.0.0.1:19010",
+      "ready": {
+        "status": "READY",
+        "model_source": "lifecycle_registry",
+        "services": {
+          "model": "READY",
+          "catalogue": "READY",
+          "roof_fit": "READY"
+        }
+      },
+      "model_info": {
+        "model_name": "Tuned ExtraTreesRegressor",
+        "model_variant": "primary_extra_trees",
+        "cohort": "peer_cohort",
+        "evaluation_timestamp": "2026-12-01T19:29:33+00:00",
+        "feature_count": 29,
+        "source": "lifecycle_registry",
+        "prediction_target": "daily_specific_yield",
+        "units": "kWh/kWp/day",
+        "feature_schema_fingerprint": "904ad28862735584",
+        "registered_name": "SolarSelect-Yield-PeerCohort",
+        "registered_version": "1",
+        "registered_alias": "production",
+        "lifecycle_stage": "production",
+        "registered_run_id": "33d1308a2b384d3f816057accc8ec059",
+        "registered_artifact_fingerprint": "77b1294e5c1d370a",
+        "previous_version": null,
+        "activated_by": "phase9-person3 (bootstrap of frozen Phase 5 champion)",
+        "ledger_seq": 1,
+        "training_end": "2022-02-28",
+        "training_rows": 5328,
+        "training_dataset_fingerprint": "420ea113a6940539",
+        "git_commit": "frozen_phase5_import",
+        "offline_test_metrics": {
+          "mae": 0.905,
+          "rmse": 1.07,
+          "r2": 0.258,
+          "bias": -0.1036,
+          "mae_pct_mean": 30.85
+        },
+        "evaluation_provenance": {
+          "calendar_range": "2022-03-01 to 2022-04-23",
+          "active_dates": 53,
+          "full_cohort_samples": 1232,
+          "peer_cohort_samples": 1128
+        },
+        "serving_parity_max_abs_diff": 2.6645352591003757e-15,
+        "training_source": "UNISOLAR Campus 1, Melbourne, Australia"
+      },
+      "predictions": [
+        3.460109634928827,
+        3.1362662943773603,
+        3.3314843692313416,
+        3.35005067287039,
+        3.7071767714352637,
+        3.721962191654414,
+        3.4802032218622037,
+        3.7443059959304126
+      ],
+      "negative_checks": [
+        {
+          "case": "prospective",
+          "http": 409,
+          "code": "PREDICTION_PENDING_LAG_POLICY"
+        },
+        {
+          "case": "geography",
+          "http": 409,
+          "code": "UNSUPPORTED_GEOGRAPHY"
+        },
+        {
+          "case": "missing_feature",
+          "http": 422,
+          "code": "VALIDATION_ERROR"
+        }
+      ],
+      "governance": {
+        "scope": "local academic demonstration",
+        "model_cards": {
+          "evidence": "reports/phase9/person4_governance/model_evidence.json",
+          "models": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "algorithm": "ExtraTrees",
+              "alias": "champion",
+              "status": "Frozen historical primary; lifecycle v1 imported, formal approver TBD",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+              "test_metrics": {
+                "rows": 1128,
+                "mae": 0.9049679701742344,
+                "rmse": 1.070044738663775,
+                "r2": 0.257957339502925,
+                "bias_actual_minus_predicted": -0.10356736476879873
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            },
+            {
+              "name": "SolarSelect-Yield-FullCohort",
+              "version": "1",
+              "algorithm": "ElasticNet",
+              "alias": "campus-tracking-conditional",
+              "status": "Conditional campus tracking; final notebook metrics reconciled; formal erratum acknowledgement TBD; excluded from default API",
+              "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+              "units": "kWh/kWp/day",
+              "feature_count": 29,
+              "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+              "test_metrics": {
+                "rows": 1232,
+                "mae": 1.116020982276195,
+                "rmse": 1.9461600651800934,
+                "r2": 0.741614056199897,
+                "bias_actual_minus_predicted": -0.3274002544713195
+              },
+              "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+              "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+              "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+              "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+            }
+          ]
+        },
+        "lifecycle_registry": {
+          "available": true,
+          "ledger_intact": true,
+          "pointer_verified": true,
+          "production_version": "1",
+          "versions": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "1",
+              "stage": "production",
+              "evaluation_verdict": null
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "version": "2",
+              "stage": "validated",
+              "evaluation_verdict": "ACCEPT"
+            }
+          ],
+          "aliases": [
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "production",
+              "version": "1"
+            },
+            {
+              "name": "SolarSelect-Yield-PeerCohort",
+              "alias": "validated",
+              "version": "2"
+            }
+          ],
+          "recent_decisions": [
+            {
+              "seq": 1,
+              "ts": "2026-12-01T19:29:33+00:00",
+              "event": "BOOTSTRAPPED",
+              "version": "1"
+            },
+            {
+              "seq": 2,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "CANDIDATE_REGISTERED",
+              "version": "2"
+            },
+            {
+              "seq": 3,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "EVALUATED",
+              "version": "2"
+            },
+            {
+              "seq": 4,
+              "ts": "2026-12-01T19:29:53+00:00",
+              "event": "VALIDATED",
+              "version": "2"
+            }
+          ],
+          "ledger_entries": 4,
+          "genuine_store_mutated": false
+        },
+        "approval": {
+          "configured": false,
+          "status": "REVIEW_REQUIRED",
+          "policy_review_owner": "TBD",
+          "automatic_promotion": false
+        },
+        "audit": {
+          "intact": true,
+          "entries": 2716,
+          "private_records_exposed": false
+        },
+        "gosl": {
+          "status": "UNDEFINED",
+          "acceptance_criteria": null
+        },
+        "documents": [
+          "AI_GOVERNANCE_FRAMEWORK.md",
+          "MODEL_CARDS.md",
+          "RESPONSIBLE_AI_FRAMEWORK.md",
+          "MODEL_RISK_ASSESSMENT.md",
+          "REGULATORY_COMPLIANCE_MAPPING.md",
+          "DATASET_PROVENANCE_REPORT.md",
+          "DRIFT_RESPONSE_POLICY.md",
+          "RETRAINING_APPROVAL_POLICY.md",
+          "DEPLOYMENT_ROLLBACK_POLICY.md",
+          "INCIDENT_MANAGEMENT_POLICY.md",
+          "GOVERNANCE_AUDIT_TRAIL.md",
+          "GOVERNANCE_VERIFICATION_REPORT.md"
+        ],
+        "limitations": [
+          "Known Melbourne campus historical inference only",
+          "Prospective roofs require an approved lag policy",
+          "No legal compliance or ISO/NIST certification claim",
+          "Local OS/filesystem control; production gateway/ACL review required"
+        ],
+        "active_serving": {
+          "source": "lifecycle_registry",
+          "registered_name": "SolarSelect-Yield-PeerCohort",
+          "registered_version": "1",
+          "cohort": "peer_cohort",
+          "units": "kWh/kWp/day"
+        },
+        "drift": {
+          "status": "NOT_EVALUATED"
+        }
+      }
+    }
+  },
+  "checks": [],
+  "three_provider_prediction_parity": "PASS",
+  "drift": {
+    "recorded_live": {
+      "status": "INSUFFICIENT_DATA",
+      "drifted_features": 0,
+      "data_mode": "INSUFFICIENT_DATA"
+    },
+    "calibration_stable": {
+      "status": "STABLE",
+      "drifted_features": 0,
+      "data_mode": "SIMULATED"
+    },
+    "calibration_shifted": {
+      "status": "DRIFTED",
+      "drifted_features": 1,
+      "data_mode": "SIMULATED"
+    }
+  },
+  "streamlit": {
+    "url": "http://127.0.0.1:19501/_stcore/health",
+    "http": 200,
+    "body": "ok"
+  },
+  "grafana": {
+    "url": "http://127.0.0.1:13000/api/health",
+    "http": 200,
+    "body": "{\n  \"database\": \"ok\",\n  \"version\": \"11.3.0\",\n  \"commit\": \"d9455ff7db73b694db7d412e49a68bec767f2b5a\"\n}"
+  },
+  "prometheus": {
+    "url": "http://127.0.0.1:19090/-/ready",
+    "http": 200,
+    "body": "Prometheus Server is Ready.\n"
+  },
+  "prometheus_governance_query": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "solarselect_governance_audit_intact",
+            "instance": "127.0.0.1:19000",
+            "job": "solarselect-api"
+          },
+          "value": [
+            1796202470.513,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "grafana_prometheus_governance_query": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "solarselect_governance_audit_intact",
+            "instance": "127.0.0.1:19000",
+            "job": "solarselect-api"
+          },
+          "value": [
+            1796202470.519,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "prometheus_targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "127.0.0.1:19000",
+            "__metrics_path__": "/metrics",
+            "__scheme__": "http",
+            "__scrape_interval__": "15s",
+            "__scrape_timeout__": "10s",
+            "job": "solarselect-api"
+          },
+          "labels": {
+            "instance": "127.0.0.1:19000",
+            "job": "solarselect-api"
+          },
+          "scrapePool": "solarselect-api",
+          "scrapeUrl": "http://127.0.0.1:19000/metrics",
+          "globalUrl": "http://Nithesh:19000/metrics",
+          "lastError": "",
+          "lastScrape": "2026-12-02T14:37:48.6693173+05:30",
+          "lastScrapeDuration": 0.0033875,
+          "health": "up",
+          "scrapeInterval": "15s",
+          "scrapeTimeout": "10s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "solarselect-api": 0
+      }
+    }
+  },
+  "prometheus_rules": {
+    "status": "success",
+    "data": {
+      "groups": [
+        {
+          "name": "solarselect-api",
+          "file": "C:/Users/nithe/SOLAR-MLOPS-3 FINAL/FINAL_MLOPs_NITH/monitoring/configs/prometheus_alert_rules.yml",
+          "rules": [
+            {
+              "state": "inactive",
+              "name": "High5xxRate",
+              "query": "sum(rate(solarselect_http_requests_total{status=\"5xx\"}[5m])) / sum(rate(solarselect_http_requests_total[5m])) > 0.01 and sum(increase(solarselect_http_requests_total[5m])) >= 50",
+              "duration": 120,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "api",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "5xx ratio is {{ $value | humanizePercentage }} over the last 5m (minimum 50 requests).",
+                "runbook": "monitoring/RUNBOOK.md#high5xxrate",
+                "summary": "More than 1% of API requests are failing with 5xx"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:42.9916064+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "inactive",
+              "name": "PredictLatencyP95High",
+              "query": "histogram_quantile(0.95, sum by (le) (rate(solarselect_http_request_duration_ms_bucket{route=\"/api/v1/predict\"}[5m]))) > 500 and sum(increase(solarselect_http_request_duration_ms_count{route=\"/api/v1/predict\"}[5m])) >= 50",
+              "duration": 300,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "api",
+                "severity": "warning"
+              },
+              "annotations": {
+                "description": "p95 is {{ $value | printf \"%.0f\" }} ms over the last 5m (minimum 50 requests). Batch requests are not covered.",
+                "runbook": "monitoring/RUNBOOK.md#predictlatencyp95high",
+                "summary": "POST /api/v1/predict p95 latency above 500 ms"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0.0010175,
+              "lastEvaluation": "2026-12-02T14:37:42.9916064+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "inactive",
+              "name": "InputRejectionSpike",
+              "query": "sum(increase(solarselect_input_rejections_total[5m])) / sum(increase(solarselect_http_requests_total[5m])) > 0.2 and sum(increase(solarselect_http_requests_total[5m])) >= 50",
+              "duration": 300,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "api",
+                "severity": "warning"
+              },
+              "annotations": {
+                "description": "Rejection ratio is {{ $value | humanizePercentage }} over the last 5m (minimum 50 requests).",
+                "runbook": "monitoring/RUNBOOK.md#inputrejectionspike",
+                "summary": "More than 20% of requests are rejected by input validation"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:42.9926239+05:30",
+              "type": "alerting"
+            }
+          ],
+          "interval": 15,
+          "limit": 0,
+          "evaluationTime": 0.0010175,
+          "lastEvaluation": "2026-12-02T14:37:42.9916064+05:30"
+        },
+        {
+          "name": "solarselect-availability",
+          "file": "C:/Users/nithe/SOLAR-MLOPS-3 FINAL/FINAL_MLOPs_NITH/monitoring/configs/prometheus_alert_rules.yml",
+          "rules": [
+            {
+              "state": "inactive",
+              "name": "ApiDown",
+              "query": "up{job=\"solarselect-api\"} == 0",
+              "duration": 60,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "api",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "Scrape target {{ $labels.instance }} has been down for more than 1 minute; in-process metrics and alerts are unavailable.",
+                "runbook": "monitoring/RUNBOOK.md#apidown",
+                "summary": "SolarSelect API is not reachable by Prometheus"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:49.6693243+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "inactive",
+              "name": "ModelNotLoaded",
+              "query": "solarselect_model_loaded < 1",
+              "duration": 60,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "model",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "solarselect_model_loaded has been 0 for more than 1 minute; predictions return 503.",
+                "runbook": "monitoring/RUNBOOK.md#modelnotloaded",
+                "summary": "SolarSelect model is not loaded"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:49.6693243+05:30",
+              "type": "alerting"
+            }
+          ],
+          "interval": 15,
+          "limit": 0,
+          "evaluationTime": 0,
+          "lastEvaluation": "2026-12-02T14:37:49.6693243+05:30"
+        },
+        {
+          "name": "solarselect-data-drift",
+          "file": "C:/Users/nithe/SOLAR-MLOPS-3 FINAL/FINAL_MLOPs_NITH/monitoring/configs/prometheus_alert_rules.yml",
+          "rules": [
+            {
+              "state": "pending",
+              "name": "DataDriftSustained",
+              "query": "(max without (status) (solarselect_data_drift_status{status=\"DRIFTED\"}) == 1 and on (job, instance) solarselect_data_drift_valid_observations >= 100 and on (job, instance) (time() - solarselect_data_drift_last_evaluation_timestamp_seconds < 600)) * on (job, instance) group_left (mode) (solarselect_data_drift_mode == 1)",
+              "duration": 300,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "monitoring",
+                "severity": "warning"
+              },
+              "annotations": {
+                "description": "Significant ECDF/DKW drift persisted for 5 minutes with at least 100 valid observations and an evaluation less than 10 minutes old. Mode={{ $labels.mode }}; simulations and offline data do not establish production drift.",
+                "runbook": "monitoring/RUNBOOK.md#datadriftsustained",
+                "summary": "Sustained input drift in {{ $labels.mode }} evaluation"
+              },
+              "alerts": [
+                {
+                  "labels": {
+                    "alertname": "DataDriftSustained",
+                    "component": "monitoring",
+                    "instance": "127.0.0.1:19000",
+                    "job": "solarselect-api",
+                    "mode": "SIMULATED",
+                    "severity": "warning"
+                  },
+                  "annotations": {
+                    "description": "Significant ECDF/DKW drift persisted for 5 minutes with at least 100 valid observations and an evaluation less than 10 minutes old. Mode=SIMULATED; simulations and offline data do not establish production drift.",
+                    "runbook": "monitoring/RUNBOOK.md#datadriftsustained",
+                    "summary": "Sustained input drift in SIMULATED evaluation"
+                  },
+                  "state": "pending",
+                  "activeAt": "2026-12-02T09:05:39.054705678Z",
+                  "value": "1e+00"
+                }
+              ],
+              "health": "ok",
+              "evaluationTime": 0.0005423,
+              "lastEvaluation": "2026-12-02T14:37:39.055608+05:30",
+              "type": "alerting"
+            }
+          ],
+          "interval": 15,
+          "limit": 0,
+          "evaluationTime": 0.0005423,
+          "lastEvaluation": "2026-12-02T14:37:39.055608+05:30"
+        },
+        {
+          "name": "solarselect-governance",
+          "file": "C:/Users/nithe/SOLAR-MLOPS-3 FINAL/FINAL_MLOPs_NITH/monitoring/configs/prometheus_alert_rules.yml",
+          "rules": [
+            {
+              "state": "inactive",
+              "name": "GovernanceAuditPersistenceFailure",
+              "query": "increase(solarselect_governance_audit_failures_total[5m]) > 0",
+              "duration": 0,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "governance",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "Freeze releases, preserve evidence and investigate local audit storage. No notification delivery is configured.",
+                "runbook": "monitoring/RUNBOOK.md#governanceauditpersistencefailure",
+                "summary": "Governance decisions could not be recorded"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:47.6517422+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "inactive",
+              "name": "GovernanceAuditIntegrityFailure",
+              "query": "solarselect_governance_audit_intact == 0",
+              "duration": 0,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "governance",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "Freeze releases and compare with independently protected backups. This gauge updates when the summary is read.",
+                "runbook": "monitoring/RUNBOOK.md#governanceauditintegrityfailure",
+                "summary": "Governance audit chain failed verification at last summary read"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:47.6517422+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "firing",
+              "name": "GovernanceRejections",
+              "query": "sum(increase(solarselect_governance_rejections_total[5m])) > 0",
+              "duration": 0,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "governance",
+                "severity": "info"
+              },
+              "annotations": {
+                "description": "{{ $value | printf \"%.0f\" }} governance rejection(s) in the last 5m. Expected until the lag policy is decided.",
+                "runbook": "monitoring/RUNBOOK.md#governancerejections",
+                "summary": "Requests blocked by the prospective-roof lag policy (HTTP 409)"
+              },
+              "alerts": [
+                {
+                  "labels": {
+                    "alertname": "GovernanceRejections",
+                    "component": "governance",
+                    "severity": "info"
+                  },
+                  "annotations": {
+                    "description": "2 governance rejection(s) in the last 5m. Expected until the lag policy is decided.",
+                    "runbook": "monitoring/RUNBOOK.md#governancerejections",
+                    "summary": "Requests blocked by the prospective-roof lag policy (HTTP 409)"
+                  },
+                  "state": "firing",
+                  "activeAt": "2026-12-02T09:07:47.650936247Z",
+                  "value": "2.0981122807017543e+00"
+                }
+              ],
+              "health": "ok",
+              "evaluationTime": 0.003875,
+              "lastEvaluation": "2026-12-02T14:37:47.6517422+05:30",
+              "type": "alerting"
+            }
+          ],
+          "interval": 15,
+          "limit": 0,
+          "evaluationTime": 0.003875,
+          "lastEvaluation": "2026-12-02T14:37:47.6517422+05:30"
+        },
+        {
+          "name": "solarselect-model",
+          "file": "C:/Users/nithe/SOLAR-MLOPS-3 FINAL/FINAL_MLOPs_NITH/monitoring/configs/prometheus_alert_rules.yml",
+          "rules": [
+            {
+              "state": "inactive",
+              "name": "InferenceFailures",
+              "query": "sum(increase(solarselect_inference_failures_total[5m])) > 0",
+              "duration": 0,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "model",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "{{ $value | printf \"%.0f\" }} inference failure(s) in the last 5m; the frozen model should never fail on validated input.",
+                "runbook": "monitoring/RUNBOOK.md#inferencefailures",
+                "summary": "Model inference raised an exception"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:46.2526263+05:30",
+              "type": "alerting"
+            },
+            {
+              "state": "inactive",
+              "name": "NonFinitePrediction",
+              "query": "sum(increase(solarselect_nonfinite_predictions_total[5m])) > 0",
+              "duration": 0,
+              "keepFiringFor": 0,
+              "labels": {
+                "component": "model",
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "{{ $value | printf \"%.0f\" }} non-finite prediction(s) in the last 5m.",
+                "runbook": "monitoring/RUNBOOK.md#nonfiniteprediction",
+                "summary": "Model produced a NaN/Inf prediction"
+              },
+              "alerts": [],
+              "health": "ok",
+              "evaluationTime": 0,
+              "lastEvaluation": "2026-12-02T14:37:46.2526263+05:30",
+              "type": "alerting"
+            }
+          ],
+          "interval": 15,
+          "limit": 0,
+          "evaluationTime": 0,
+          "lastEvaluation": "2026-12-02T14:37:46.2526263+05:30"
+        }
+      ]
+    }
+  },
+  "prometheus_alerts": {
+    "status": "success",
+    "data": {
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "DataDriftSustained",
+            "component": "monitoring",
+            "instance": "127.0.0.1:19000",
+            "job": "solarselect-api",
+            "mode": "SIMULATED",
+            "severity": "warning"
+          },
+          "annotations": {
+            "description": "Significant ECDF/DKW drift persisted for 5 minutes with at least 100 valid observations and an evaluation less than 10 minutes old. Mode=SIMULATED; simulations and offline data do not establish production drift.",
+            "runbook": "monitoring/RUNBOOK.md#datadriftsustained",
+            "summary": "Sustained input drift in SIMULATED evaluation"
+          },
+          "state": "pending",
+          "activeAt": "2026-12-02T09:05:39.054705678Z",
+          "value": "1e+00"
+        },
+        {
+          "labels": {
+            "alertname": "GovernanceRejections",
+            "component": "governance",
+            "severity": "info"
+          },
+          "annotations": {
+            "description": "2 governance rejection(s) in the last 5m. Expected until the lag policy is decided.",
+            "runbook": "monitoring/RUNBOOK.md#governancerejections",
+            "summary": "Requests blocked by the prospective-roof lag policy (HTTP 409)"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-02T09:07:47.650936247Z",
+          "value": "2.0981122807017543e+00"
+        }
+      ]
+    }
+  },
+  "evaluated_alert_rules": [
+    {
+      "name": "High5xxRate",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "PredictLatencyP95High",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "InputRejectionSpike",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "ApiDown",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "ModelNotLoaded",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "DataDriftSustained",
+      "health": "ok",
+      "state": "pending"
+    },
+    {
+      "name": "GovernanceAuditPersistenceFailure",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "GovernanceAuditIntegrityFailure",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "GovernanceRejections",
+      "health": "ok",
+      "state": "firing"
+    },
+    {
+      "name": "InferenceFailures",
+      "health": "ok",
+      "state": "inactive"
+    },
+    {
+      "name": "NonFinitePrediction",
+      "health": "ok",
+      "state": "inactive"
+    }
+  ],
+  "status": "PASS"
+}

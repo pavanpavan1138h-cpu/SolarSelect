@@ -1,0 +1,10 @@
+SolarSelect complete project archive
+Git commit: b5fd39b7c9377e4be7691bd44031e04f7472288d
+
+Includes source, tests, dependencies, datasets, models, MLflow tracking artifacts,
+the local registry snapshot, documentation, reports, and genuine screenshots.
+Excluded: Git internals, virtual environments, caches, machine credentials,
+local service/observation files, rollback copies, and disposable test fixtures.
+Install dependencies using the supplied requirements files; see README.md.
+Machine-specific MLflow file URIs may require relocation using scripts/portable_mlflow.py.
+ARCHIVE_MANIFEST.json records SHA-256 for every included project file.

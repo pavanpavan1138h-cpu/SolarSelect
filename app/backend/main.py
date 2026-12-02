@@ -126,6 +126,8 @@ def create_app(settings=None, provider_factory=None, roof_factory=None):
     from monitoring.drift_routes import install_drift
     install_drift(app)
     install_http_monitoring(app)
+    from governance.view import install_governance
+    install_governance(app)
     return app
 
 app = create_app()

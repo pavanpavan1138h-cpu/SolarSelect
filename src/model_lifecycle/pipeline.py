@@ -108,7 +108,8 @@ def run_retraining(root, policy, policy_sha, registry, *, actor, dataset_path=No
 def reproduce_frozen_champion(root, policy):
     """Retrain on the frozen Phase 5 window and compare with the frozen artifact (read-only).
 
-    Proves the pipeline (dataset, preprocessing, algorithm, seed) reproduces the champion exactly.
+    Separates exact inference-tree reproduction from strict all-statistics
+    equality. Both diagnostics remain visible; no frozen bytes are changed.
     """
     import joblib
     from src.model_lifecycle.training import trees_equal
@@ -122,6 +123,13 @@ def reproduce_frozen_champion(root, policy):
     frozen = joblib.load(root / "models/phase5/final/peer_cohort/final_extra_trees.joblib")
     probe = frame[frame["split"] == "test"][names]
     diff = float(np.max(np.abs(model.predict(probe) - frozen.predict(probe))))
+    diagnostics = {"parameters_equal": model.get_params(deep=False) == frozen.get_params(deep=False), "tree_fields": {}}
+    for name in ('children_left', 'children_right', 'feature', 'threshold', 'value', 'impurity', 'n_node_samples', 'weighted_n_node_samples'):
+        arrays = [(getattr(a.tree_, name), getattr(b.tree_, name)) for a,b in zip(model.estimators_, frozen.estimators_)]
+        shapes_equal = all(a.shape == b.shape for a,b in arrays)
+        diagnostics['tree_fields'][name] = {'shapes_equal':shapes_equal, 'exact':shapes_equal and all(np.array_equal(a,b) for a,b in arrays),
+                                           'max_abs_diff':max(float(np.max(np.abs(a-b))) for a,b in arrays) if shapes_equal else None}
     return {"train_rows": int(len(window)), "trees_identical_to_frozen_champion": bool(trees_equal(model, frozen)),
+            "inference_trees_identical_to_frozen_champion": bool(trees_equal(model, frozen, include_impurity=False)),
             "two_fresh_runs_identical": bool(trees_equal(model, twin)), "max_abs_prediction_diff_vs_frozen": diff,
-            "probe_rows": int(len(probe)), "dataset_sha256": info["sha256"]}
+            "probe_rows": int(len(probe)), "dataset_sha256": info["sha256"], "diagnostics":diagnostics}

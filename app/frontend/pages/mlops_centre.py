@@ -119,3 +119,5 @@ def render_mlops_page(service: SolarSelectPlatformService) -> None:
     live_mlops_workflow(service)
     from app.frontend.components.data_drift import render_data_drift
     render_data_drift(service)
+    from app.frontend.components.governance import render_governance
+    render_governance()

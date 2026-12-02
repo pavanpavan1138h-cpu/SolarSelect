@@ -92,6 +92,20 @@ groups:
           runbook: "monitoring/RUNBOOK.md#nonfiniteprediction"
   - name: solarselect-governance
     rules:
+      - alert: GovernanceAuditPersistenceFailure
+        expr: increase(solarselect_governance_audit_failures_total[5m]) > 0
+        labels: {severity: critical, component: governance}
+        annotations:
+          summary: "Governance decisions could not be recorded"
+          description: "Freeze releases, preserve evidence and investigate local audit storage. No notification delivery is configured."
+          runbook: "monitoring/RUNBOOK.md#governanceauditpersistencefailure"
+      - alert: GovernanceAuditIntegrityFailure
+        expr: solarselect_governance_audit_intact == 0
+        labels: {severity: critical, component: governance}
+        annotations:
+          summary: "Governance audit chain failed verification at last summary read"
+          description: "Freeze releases and compare with independently protected backups. This gauge updates when the summary is read."
+          runbook: "monitoring/RUNBOOK.md#governanceauditintegrityfailure"
       - alert: GovernanceRejections
         expr: sum(increase(solarselect_governance_rejections_total[5m])) > 0
         labels: {severity: info, component: governance}

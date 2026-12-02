@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "source": "data/processed/unisolar/peer_cohort/train.csv",
+  "source_sha256": "3e7eb50993b5b71a44212615b3f32dcb1231e2e4fd1546673110ca907dc06641",
+  "lat_min": -37.71828652,
+  "lat_max": -37.71828652,
+  "lon_min": 145.0509752,
+  "lon_max": 145.0509752,
+  "basis": "Observed training coordinate extent only; a coarse rejection boundary, not proof of generalization to all locations inside it."
+}

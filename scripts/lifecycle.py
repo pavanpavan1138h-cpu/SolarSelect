@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.model_lifecycle.policy import load_policy                 # noqa: E402
 from src.model_lifecycle.registry import LifecycleError, LifecycleRegistry  # noqa: E402
+from governance.controls import GovernanceError
 
 
 def _registry(args):
@@ -86,7 +87,7 @@ def main(argv=None):
             out = write_reports(reg, args.version, Path(args.out))
         print(json.dumps(out, indent=2, default=str))
         return 0 if out.get("ok", True) is not False else 1
-    except LifecycleError as exc:
+    except (LifecycleError, GovernanceError) as exc:
         print(json.dumps({"error": "LIFECYCLE_RULE_VIOLATION", "message": str(exc)}, indent=2))
         return 2
 

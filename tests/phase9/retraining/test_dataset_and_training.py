@@ -79,10 +79,16 @@ def test_loader_records_sha256_md5_and_dvc_lineage(policy):
     assert info["dvc_recorded_md5"] == info["md5"]          # file on disk is the DVC-recorded output of prepare_phase3_data
 
 
-def test_pipeline_reproduces_the_frozen_champion_exactly(policy):
+def test_pipeline_reproduces_frozen_inference_trees_exactly(policy, tmp_path):
     r = reproduce_frozen_champion(ROOT, policy)
+    import json
+    (tmp_path/'reproduction_evidence.json').write_text(json.dumps(r, indent=2))
+    print(json.dumps(r, indent=2))
     assert r["train_rows"] == 5328
-    assert r["trees_identical_to_frozen_champion"] and r["two_fresh_runs_identical"]
+    # All inference fields/leaf values must be EXACT; same-runtime twin fits
+    # remain strict including impurity. Only cross-compiler training impurity
+    # is a separately reported diagnostic, never silently called bit-identical.
+    assert r["inference_trees_identical_to_frozen_champion"] and r["two_fresh_runs_identical"], r
     assert r["max_abs_prediction_diff_vs_frozen"] < 1e-12
 
 

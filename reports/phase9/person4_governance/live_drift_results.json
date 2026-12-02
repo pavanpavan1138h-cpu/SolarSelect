@@ -1,0 +1,4060 @@
+[
+  {
+    "source": "heldout",
+    "status_code": 200,
+    "report": {
+      "status": "DRIFTED",
+      "evaluated_at": "2026-12-02T08:00:23.939719+00:00",
+      "monitored_features": 29,
+      "drifted_features": 23,
+      "valid_observations": 1128,
+      "reference_rows": 5328,
+      "current_rows": 1128,
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": false,
+        "reordered": false
+      },
+      "reference_provenance": {
+        "label": "Approved Phase 5 Peer Cohort combined pretest fit reference",
+        "kind": "training_reference",
+        "rows": 5328,
+        "date_range": "2021-05-01 to 2022-02-28",
+        "files": [
+          {
+            "path": "data/processed/unisolar/peer_cohort/train.csv",
+            "sha256": "3e7eb50993b5b71a44212615b3f32dcb1231e2e4fd1546673110ca907dc06641"
+          },
+          {
+            "path": "data/processed/unisolar/peer_cohort/validation.csv",
+            "sha256": "14d94ae94d0dc8d493e7a26a1b6df411f56cf094b1df6ec91f3f3ba8e08219a5"
+          }
+        ]
+      },
+      "current_provenance": {
+        "label": "Offline approved held-out test (March\u2013April 2022)",
+        "kind": "offline_evaluation",
+        "files": [
+          {
+            "path": "data/processed/unisolar/peer_cohort/test.csv",
+            "sha256": "64a404afcd3ad819cf6d3d69611c87ff3ab5880d2809a33900e00946f7b8b018"
+          }
+        ],
+        "overlaps_reference": false
+      },
+      "policy": {
+        "minimum_samples_per_feature": 100,
+        "family_alpha": 0.05,
+        "minimum_cdf_effect": 0.1,
+        "missing_policy": "No imputation; any missing or invalid input makes status INVALID_DATA",
+        "decision": "Any feature above both statistical and practical thresholds; quality/insufficiency takes priority",
+        "caution": "Manual evaluation. Nominal statistical bound assumes independent observations; temporal/site correlation limits interpretation. Drift is not an accuracy verdict."
+      },
+      "features": {
+        "kWp": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.011656603411922567,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "21.39 to 30",
+              "30 to 38.94",
+              "38.94 to 42.16",
+              "42.16 to 47.74",
+              "47.74 to 56.76",
+              "56.76 to 72.27",
+              "72.27 to 77.22",
+              "77.22 to 87.78",
+              "87.78 to 167.97",
+              "167.97 to 539.8",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09515765765765766,
+              0.0884009009009009,
+              0.09215465465465465,
+              0.08858858858858859,
+              0.13513513513513514,
+              0.09421921921921922,
+              0.09027777777777778,
+              0.09046546546546547,
+              0.08821321321321321,
+              0.08858858858858859,
+              0.048798798798798795
+            ],
+            "current": [
+              0.0,
+              0.08953900709219859,
+              0.08421985815602837,
+              0.09131205673758866,
+              0.09131205673758866,
+              0.13829787234042554,
+              0.09308510638297872,
+              0.09308510638297872,
+              0.09308510638297872,
+              0.08865248226950355,
+              0.09219858156028368,
+              0.04521276595744681
+            ]
+          }
+        },
+        "lat": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.0,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference value",
+              "reference value",
+              "above reference value"
+            ],
+            "reference": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "current": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "Lon": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.0,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference value",
+              "reference value",
+              "above reference value"
+            ],
+            "reference": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "current": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "day_of_year": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.8226351351351351,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 4.002715429182e-311,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "1 to 37",
+              "37 to 127",
+              "127 to 155",
+              "155 to 180.8",
+              "180.8 to 208",
+              "208 to 235",
+              "235 to 260",
+              "260 to 287.6",
+              "287.6 to 319.3",
+              "319.3 to 365",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09816066066066066,
+              0.10041291291291292,
+              0.09947447447447448,
+              0.10191441441441441,
+              0.09834834834834835,
+              0.09816066066066066,
+              0.09947447447447448,
+              0.10397897897897898,
+              0.10003753753753754,
+              0.0990990990990991,
+              0.0009384384384384384
+            ],
+            "current": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "month": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.8226351351351351,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 4.002715429182e-311,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "1 to 2",
+              "2 to 5",
+              "5 to 6",
+              "6 to 7",
+              "7 to 8",
+              "8 to 9",
+              "9 to 10",
+              "10 to 11",
+              "11 to 12",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.08464714714714715,
+              0.09271771771771772,
+              0.10867117117117117,
+              0.11805555555555555,
+              0.11467717717717718,
+              0.11486486486486487,
+              0.11918168168168168,
+              0.09740990990990991,
+              0.08277027027027027,
+              0.0670045045045045
+            ],
+            "current": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "day_of_week": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.01164462334675101,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "1 to 2",
+              "2 to 3",
+              "3 to 4",
+              "4 to 5",
+              "5 to 6",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.1463963963963964,
+              0.13588588588588588,
+              0.1420795795795796,
+              0.1387012012012012,
+              0.14733483483483484,
+              0.1478978978978979,
+              0.1417042042042042
+            ],
+            "current": [
+              0.0,
+              0.1347517730496454,
+              0.15336879432624115,
+              0.1347517730496454,
+              0.149822695035461,
+              0.14627659574468085,
+              0.14716312056737588,
+              0.13386524822695037
+            ]
+          }
+        },
+        "is_weekend": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.008573733307775888,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.7103978978978979,
+              0.2896021021021021
+            ],
+            "current": [
+              0.0,
+              0.7189716312056738,
+              0.28102836879432624
+            ]
+          }
+        },
+        "sin_doy": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.9947447447447447,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 0.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.999999 to -0.971395",
+              "-0.971395 to -0.886721",
+              "-0.886721 to -0.749442",
+              "-0.749442 to -0.543105",
+              "-0.543105 to -0.294462",
+              "-0.294462 to 0.0279503",
+              "0.0279503 to 0.282108",
+              "0.282108 to 0.517586",
+              "0.517586 to 0.730644",
+              "0.730644 to 0.872404",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09966216216216216,
+              0.10003753753753754,
+              0.09759759759759759,
+              0.09947447447447448,
+              0.10322822822822823,
+              0.09834834834834835,
+              0.10041291291291292,
+              0.0990990990990991,
+              0.10097597597597598,
+              0.001313813813813814
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.03900709219858156,
+              0.9609929078014184
+            ]
+          }
+        },
+        "cos_doy": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.49324324324324326,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 6.242785051440623e-112,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.999979 to -0.972658",
+              "-0.972658 to -0.898825",
+              "-0.898825 to -0.765584",
+              "-0.765584 to -0.593511",
+              "-0.593511 to -0.336289",
+              "-0.336289 to 0.121193",
+              "0.121193 to 0.570784",
+              "0.570784 to 0.750154",
+              "0.750154 to 0.92764",
+              "0.92764 to 0.999991",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.09759759759759759,
+              0.10247747747747747,
+              0.09984984984984985,
+              0.09891141141141141,
+              0.10116366366366367,
+              0.10041291291291292,
+              0.09834834834834835,
+              0.10191441441441441,
+              0.09984984984984985,
+              0.0009384384384384384
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.03900709219858156,
+              0.5115248226950354,
+              0.449468085106383,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sin_month": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 1.0,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 0.0,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-1 to -0.866025",
+              "-0.866025 to -0.866025",
+              "-0.866025 to -0.5",
+              "-0.5 to -0.5",
+              "-0.5 to 1.22465e-16",
+              "1.22465e-16 to 0.5",
+              "0.5 to 0.866025",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.11918168168168168,
+              0.09740990990990991,
+              0.11486486486486487,
+              0.08277027027027027,
+              0.1816816816816817,
+              0.11805555555555555,
+              0.1933183183183183,
+              0.09271771771771772
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "cos_month": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.45626876876876876,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 8.503489178654572e-96,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-1 to -0.866025",
+              "-0.866025 to -0.866025",
+              "-0.866025 to -0.5",
+              "-0.5 to -1.83697e-16",
+              "-1.83697e-16 to 0.5",
+              "0.5 to 0.866025",
+              "0.866025 to 0.866025",
+              "0.866025 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.11805555555555555,
+              0.11467717717717718,
+              0.10867117117117117,
+              0.11486486486486487,
+              0.11918168168168168,
+              0.19012762762762764,
+              0.08277027027027027,
+              0.08464714714714715,
+              0.0670045045045045
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4370567375886525,
+              0.5629432624113475,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_declination_deg": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4149774774774775,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 2.8995981706541504e-79,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-23.4255 to -21.4486",
+              "-21.4486 to -17.4411",
+              "-17.4411 to -11.7607",
+              "-11.7607 to -5.49618",
+              "-5.49618 to 4.93365",
+              "4.93365 to 13.4061",
+              "13.4061 to 18.1592",
+              "18.1592 to 21.0271",
+              "21.0271 to 22.9499",
+              "22.9499 to 23.4555",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09703453453453453,
+              0.10116366366366367,
+              0.10022522522522523,
+              0.10022522522522523,
+              0.09816066066066066,
+              0.10191441441441441,
+              0.09966216216216216,
+              0.09947447447447448,
+              0.09816066066066066,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.12854609929078015,
+              0.4698581560283688,
+              0.4015957446808511,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_noon_elevation_deg": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4149774774774775,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 2.8995981706541504e-79,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "28.8262 to 29.3318",
+              "29.3318 to 31.2546",
+              "31.2546 to 34.1225",
+              "34.1225 to 38.8756",
+              "38.8756 to 47.3481",
+              "47.3481 to 57.7779",
+              "57.7779 to 64.0424",
+              "64.0424 to 69.7228",
+              "69.7228 to 73.7303",
+              "73.7303 to 75.7072",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10078828828828829,
+              0.09966216216216216,
+              0.09759759759759759,
+              0.10304054054054054,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4015957446808511,
+              0.4698581560283688,
+              0.12854609929078015,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_noon_zenith_deg": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4149774774774775,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 2.8995981706541504e-79,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "14.2928 to 16.2697",
+              "16.2697 to 20.2772",
+              "20.2772 to 25.9576",
+              "25.9576 to 32.2221",
+              "32.2221 to 42.6519",
+              "42.6519 to 51.1244",
+              "51.1244 to 55.8775",
+              "55.8775 to 58.7454",
+              "58.7454 to 60.6682",
+              "60.6682 to 61.1738",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09703453453453453,
+              0.10116366366366367,
+              0.10022522522522523,
+              0.10022522522522523,
+              0.09816066066066066,
+              0.10191441441441441,
+              0.09966216216216216,
+              0.09947447447447448,
+              0.09816066066066066,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.12854609929078015,
+              0.4698581560283688,
+              0.4015957446808511,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "daylight_hours": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4149774774774775,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 2.8995981706541504e-79,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "9.38571 to 9.45114",
+              "9.45114 to 9.69394",
+              "9.69394 to 10.0407",
+              "10.0407 to 10.5837",
+              "10.5837 to 11.4896",
+              "11.4896 to 12.569",
+              "12.569 to 13.2355",
+              "13.2355 to 13.875",
+              "13.875 to 14.3585",
+              "14.3585 to 14.6104",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10078828828828829,
+              0.09966216216216216,
+              0.09759759759759759,
+              0.10304054054054054,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4015957446808511,
+              0.4698581560283688,
+              0.12854609929078015,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "extraterrestrial_radiation_h0": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4191066066066066,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 7.578487710985128e-81,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "3.88381 to 3.97925",
+              "3.97925 to 4.31274",
+              "4.31274 to 4.86133",
+              "4.86133 to 5.71352",
+              "5.71352 to 7.30349",
+              "7.30349 to 9.24363",
+              "9.24363 to 10.4273",
+              "10.4273 to 11.4127",
+              "11.4127 to 12.0916",
+              "12.0916 to 12.3913",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10041291291291292,
+              0.10022522522522523,
+              0.09947447447447448,
+              0.10097597597597598,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.3820921985815603,
+              0.47074468085106386,
+              0.14716312056737588,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "has_valid_lag1": {
+          "status": "STABLE",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.08991038911251678,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 0.0007709127061425885,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.14132882882882883,
+              0.8586711711711712
+            ],
+            "current": [
+              0.0,
+              0.051418439716312055,
+              0.9485815602836879
+            ]
+          }
+        },
+        "lag1_daily_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.17918184141588395,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 7.034860610903283e-15,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.16097",
+              "1.16097 to 1.46863",
+              "1.46863 to 1.8896",
+              "1.8896 to 2.14779",
+              "2.14779 to 2.63281",
+              "2.63281 to 3.34946",
+              "3.34946 to 4.00327",
+              "4.00327 to 4.78313",
+              "4.78313 to 6.91288",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.0670045045045045,
+              0.2329204204204204,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0017730496453900709,
+              0.06648936170212766,
+              0.03723404255319149,
+              0.10460992907801418,
+              0.0726950354609929,
+              0.18971631205673758,
+              0.12854609929078015,
+              0.19148936170212766,
+              0.13652482269503546,
+              0.07092198581560284,
+              0.0
+            ]
+          }
+        },
+        "lag2_daily_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.18366238579004535,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.2592877858203059e-15,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.17182",
+              "1.17182 to 1.48108",
+              "1.48108 to 1.9106",
+              "1.9106 to 2.13181",
+              "2.13181 to 2.54486",
+              "2.54486 to 3.21152",
+              "3.21152 to 3.96052",
+              "3.96052 to 4.81518",
+              "4.81518 to 6.91669",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.05518018018018018,
+              0.24474474474474475,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0017730496453900709,
+              0.07092198581560284,
+              0.034574468085106384,
+              0.10195035460992907,
+              0.07446808510638298,
+              0.17375886524822695,
+              0.12943262411347517,
+              0.20567375886524822,
+              0.1400709219858156,
+              0.0673758865248227,
+              0.0
+            ]
+          }
+        },
+        "lag7_daily_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.2813957574595872,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.6299916154675012e-36,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.15251",
+              "1.15251 to 1.47083",
+              "1.47083 to 1.8978",
+              "1.8978 to 2.12605",
+              "2.12605 to 2.4749",
+              "2.4749 to 3.09332",
+              "3.09332 to 3.8648",
+              "3.8648 to 4.64726",
+              "4.64726 to 6.91288",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.054992492492492495,
+              0.24493243243243243,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0274822695035461,
+              0.03634751773049645,
+              0.06560283687943262,
+              0.07180851063829788,
+              0.14893617021276595,
+              0.1427304964539007,
+              0.21897163120567376,
+              0.1453900709219858,
+              0.1427304964539007,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_7d_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.2526715545332567,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.8289035833134305e-29,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.487668 to 1.31661",
+              "1.31661 to 1.60659",
+              "1.60659 to 1.89327",
+              "1.89327 to 2.34777",
+              "2.34777 to 2.77832",
+              "2.77832 to 3.18685",
+              "3.18685 to 3.64293",
+              "3.64293 to 4.12202",
+              "4.12202 to 4.60798",
+              "4.60798 to 6.37488",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.004432624113475178,
+              0.01773049645390071,
+              0.031914893617021274,
+              0.15691489361702127,
+              0.14893617021276595,
+              0.17819148936170212,
+              0.2553191489361702,
+              0.15070921985815602,
+              0.05230496453900709,
+              0.0035460992907801418,
+              0.0
+            ]
+          }
+        },
+        "rolling_std_7d_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.34093268800715615,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 1.5298857790319357e-53,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 0.333926",
+              "0.333926 to 0.433624",
+              "0.433624 to 0.543166",
+              "0.543166 to 0.656109",
+              "0.656109 to 0.78531",
+              "0.78531 to 0.900984",
+              "0.900984 to 1.01852",
+              "1.01852 to 1.16108",
+              "1.16108 to 1.39618",
+              "1.39618 to 3.2189",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.004432624113475178,
+              0.0070921985815602835,
+              0.025709219858156027,
+              0.0398936170212766,
+              0.08687943262411348,
+              0.12854609929078015,
+              0.16489361702127658,
+              0.2225177304964539,
+              0.22606382978723405,
+              0.09397163120567376,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_14d_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.338380934125615,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 9.578228423542298e-53,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.595188 to 1.36746",
+              "1.36746 to 1.60307",
+              "1.60307 to 1.89234",
+              "1.89234 to 2.19776",
+              "2.19776 to 2.73",
+              "2.73 to 3.36494",
+              "3.36494 to 3.67619",
+              "3.67619 to 3.96065",
+              "3.96065 to 4.50472",
+              "4.50472 to 5.6217",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0017730496453900709,
+              0.0070921985815602835,
+              0.023936170212765957,
+              0.038120567375886524,
+              0.23404255319148937,
+              0.23404255319148937,
+              0.20035460992907803,
+              0.18262411347517732,
+              0.07801418439716312,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_30d_yield": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4058087342661811,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 8.333324791414795e-76,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.669859 to 1.43884",
+              "1.43884 to 1.60796",
+              "1.60796 to 1.84164",
+              "1.84164 to 2.14162",
+              "2.14162 to 2.56355",
+              "2.56355 to 3.24022",
+              "3.24022 to 3.63359",
+              "3.63359 to 3.86773",
+              "3.86773 to 4.36364",
+              "4.36364 to 5.22488",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0026595744680851063,
+              0.0070921985815602835,
+              0.0274822695035461,
+              0.05851063829787234,
+              0.2641843971631206,
+              0.2296099290780142,
+              0.1427304964539007,
+              0.20035460992907803,
+              0.0673758865248227,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_mean": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.5592014887227654,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 7.828450397107818e-144,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "5.44382 to 9.01667",
+              "9.01667 to 9.94583",
+              "9.94583 to 11.1125",
+              "11.1125 to 11.65",
+              "11.65 to 12.5096",
+              "12.5096 to 13.8542",
+              "13.8542 to 15.8978",
+              "15.8978 to 18.7708",
+              "18.7708 to 21.4163",
+              "21.4163 to 28.0125",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09553303303303304,
+              0.10341591591591591,
+              0.09928678678678679,
+              0.10041291291291292,
+              0.09853603603603604,
+              0.09947447447447448,
+              0.10304054054054054,
+              0.09834834834834835,
+              0.09984984984984985,
+              0.09816066066066066,
+              0.003941441441441441
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.01950354609929078,
+              0.07801418439716312,
+              0.2296099290780142,
+              0.28368794326241137,
+              0.25975177304964536,
+              0.12943262411347517,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_max": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.44807041083636834,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 2.1719245415791758e-92,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "9.9 to 13",
+              "13 to 14.0133",
+              "14.0133 to 15.0267",
+              "15.0267 to 16",
+              "16 to 17.1",
+              "17.1 to 19.0133",
+              "19.0133 to 21.9",
+              "21.9 to 25.1",
+              "25.1 to 29.8",
+              "29.8 to 38.6",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09928678678678679,
+              0.09816066066066066,
+              0.0959084084084084,
+              0.1021021021021021,
+              0.0990990990990991,
+              0.10379129129129129,
+              0.10097597597597598,
+              0.09722222222222222,
+              0.10322822822822823,
+              0.09722222222222222,
+              0.003003003003003003
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.01950354609929078,
+              0.05851063829787234,
+              0.11524822695035461,
+              0.18882978723404256,
+              0.2916666666666667,
+              0.23581560283687944,
+              0.09042553191489362,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_min": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.4514607692799183,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 8.615865163169367e-94,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.2 to 4.6",
+              "4.6 to 5.5",
+              "5.5 to 7.00667",
+              "7.00667 to 7.9",
+              "7.9 to 8.76",
+              "8.76 to 9.9",
+              "9.9 to 11.2",
+              "11.2 to 12.8",
+              "12.8 to 15.9",
+              "15.9 to 20.1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.0914039039039039,
+              0.10604354354354355,
+              0.07995495495495496,
+              0.12274774774774774,
+              0.08502252252252253,
+              0.10341591591591591,
+              0.10529279279279279,
+              0.10510510510510511,
+              0.10078828828828829,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.01950354609929078,
+              0.03900709219858156,
+              0.07624113475177305,
+              0.01950354609929078,
+              0.15602836879432624,
+              0.18262411347517732,
+              0.35815602836879434,
+              0.14893617021276595,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_range": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.1858667177816114,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 5.318397342510881e-16,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "2.48 to 5",
+              "5 to 6.15333",
+              "6.15333 to 7.2",
+              "7.2 to 7.9",
+              "7.9 to 9",
+              "9 to 10",
+              "10 to 11.7067",
+              "11.7067 to 14",
+              "14 to 17.1",
+              "17.1 to 23.4",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.0929054054054054,
+              0.1036036036036036,
+              0.09834834834834835,
+              0.09891141141141141,
+              0.10341591591591591,
+              0.1022897897897898,
+              0.09891141141141141,
+              0.09947447447447448,
+              0.09947447447447448,
+              0.09891141141141141,
+              0.0037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.09663120567375887,
+              0.07712765957446809,
+              0.05851063829787234,
+              0.07712765957446809,
+              0.0726950354609929,
+              0.03900709219858156,
+              0.14893617021276595,
+              0.16578014184397163,
+              0.1879432624113475,
+              0.07624113475177305,
+              0.0
+            ]
+          }
+        },
+        "lag1_rh_mean": {
+          "status": "DRIFTED",
+          "drift_detected": true,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": 0.13900469618554726,
+          "threshold": 0.1,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": 5.275150361656164e-09,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 1128,
+            "valid": 1128,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "37.6327 to 60.0875",
+              "60.0875 to 65.9694",
+              "65.9694 to 69.8958",
+              "69.8958 to 72.7083",
+              "72.7083 to 76.3156",
+              "76.3156 to 80.4792",
+              "80.4792 to 84.0292",
+              "84.0292 to 86.8146",
+              "86.8146 to 90.2917",
+              "90.2917 to 99.9958",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.09834834834834835,
+              0.09984984984984985,
+              0.10116366366366367,
+              0.1006006006006006,
+              0.0960960960960961,
+              0.10304054054054054,
+              0.09872372372372372,
+              0.10078828828828829,
+              0.09722222222222222,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.01773049645390071,
+              0.11702127659574468,
+              0.12854609929078015,
+              0.09663120567375887,
+              0.18882978723404256,
+              0.125,
+              0.13297872340425532,
+              0.03900709219858156,
+              0.05851063829787234,
+              0.07624113475177305,
+              0.01950354609929078
+            ]
+          }
+        }
+      },
+      "data_mode": "HISTORICAL_OFFLINE"
+    }
+  },
+  {
+    "source": "recorded_live",
+    "status_code": 200,
+    "report": {
+      "status": "INSUFFICIENT_DATA",
+      "evaluated_at": "2026-12-02T08:00:24.150198+00:00",
+      "monitored_features": 29,
+      "drifted_features": 0,
+      "valid_observations": 0,
+      "reference_rows": 5328,
+      "current_rows": 0,
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "duplicate_columns": false,
+        "reordered": false
+      },
+      "reference_provenance": {
+        "label": "Approved Phase 5 Peer Cohort combined pretest fit reference",
+        "kind": "training_reference",
+        "rows": 5328,
+        "date_range": "2021-05-01 to 2022-02-28",
+        "files": [
+          {
+            "path": "data/processed/unisolar/peer_cohort/train.csv",
+            "sha256": "3e7eb50993b5b71a44212615b3f32dcb1231e2e4fd1546673110ca907dc06641"
+          },
+          {
+            "path": "data/processed/unisolar/peer_cohort/validation.csv",
+            "sha256": "14d94ae94d0dc8d493e7a26a1b6df411f56cf094b1df6ec91f3f3ba8e08219a5"
+          }
+        ]
+      },
+      "current_provenance": {
+        "label": "Persisted LIVE successful inference inputs",
+        "kind": "recorded_inference",
+        "mode": "LIVE",
+        "storage": "local SQLite",
+        "window_days": 7,
+        "maximum_window_rows": 2000,
+        "retention_days": 30,
+        "maximum_stored_rows": 20000,
+        "rows": 0,
+        "first_receipt_timestamp": null,
+        "last_receipt_timestamp": null,
+        "production_verified": false,
+        "note": "LIVE is operator-declared traffic classification, not independent certification of production origin. Simulated and historical rows are never pooled with LIVE."
+      },
+      "policy": {
+        "minimum_samples_per_feature": 100,
+        "family_alpha": 0.05,
+        "minimum_cdf_effect": 0.1,
+        "missing_policy": "No imputation; any missing or invalid input makes status INVALID_DATA",
+        "decision": "Any feature above both statistical and practical thresholds; quality/insufficiency takes priority",
+        "caution": "Manual evaluation. Nominal statistical bound assumes independent observations; temporal/site correlation limits interpretation. Drift is not an accuracy verdict."
+      },
+      "features": {
+        "kWp": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "21.39 to 30",
+              "30 to 38.94",
+              "38.94 to 42.16",
+              "42.16 to 47.74",
+              "47.74 to 56.76",
+              "56.76 to 72.27",
+              "72.27 to 77.22",
+              "77.22 to 87.78",
+              "87.78 to 167.97",
+              "167.97 to 539.8",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09515765765765766,
+              0.0884009009009009,
+              0.09215465465465465,
+              0.08858858858858859,
+              0.13513513513513514,
+              0.09421921921921922,
+              0.09027777777777778,
+              0.09046546546546547,
+              0.08821321321321321,
+              0.08858858858858859,
+              0.048798798798798795
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lat": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference value",
+              "reference value",
+              "above reference value"
+            ],
+            "reference": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Lon": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference value",
+              "reference value",
+              "above reference value"
+            ],
+            "reference": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "day_of_year": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "1 to 37",
+              "37 to 127",
+              "127 to 155",
+              "155 to 180.8",
+              "180.8 to 208",
+              "208 to 235",
+              "235 to 260",
+              "260 to 287.6",
+              "287.6 to 319.3",
+              "319.3 to 365",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09816066066066066,
+              0.10041291291291292,
+              0.09947447447447448,
+              0.10191441441441441,
+              0.09834834834834835,
+              0.09816066066066066,
+              0.09947447447447448,
+              0.10397897897897898,
+              0.10003753753753754,
+              0.0990990990990991,
+              0.0009384384384384384
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "month": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "1 to 2",
+              "2 to 5",
+              "5 to 6",
+              "6 to 7",
+              "7 to 8",
+              "8 to 9",
+              "9 to 10",
+              "10 to 11",
+              "11 to 12",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.08464714714714715,
+              0.09271771771771772,
+              0.10867117117117117,
+              0.11805555555555555,
+              0.11467717717717718,
+              0.11486486486486487,
+              0.11918168168168168,
+              0.09740990990990991,
+              0.08277027027027027,
+              0.0670045045045045
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "day_of_week": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "1 to 2",
+              "2 to 3",
+              "3 to 4",
+              "4 to 5",
+              "5 to 6",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.1463963963963964,
+              0.13588588588588588,
+              0.1420795795795796,
+              0.1387012012012012,
+              0.14733483483483484,
+              0.1478978978978979,
+              0.1417042042042042
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "is_weekend": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.7103978978978979,
+              0.2896021021021021
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sin_doy": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.999999 to -0.971395",
+              "-0.971395 to -0.886721",
+              "-0.886721 to -0.749442",
+              "-0.749442 to -0.543105",
+              "-0.543105 to -0.294462",
+              "-0.294462 to 0.0279503",
+              "0.0279503 to 0.282108",
+              "0.282108 to 0.517586",
+              "0.517586 to 0.730644",
+              "0.730644 to 0.872404",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09966216216216216,
+              0.10003753753753754,
+              0.09759759759759759,
+              0.09947447447447448,
+              0.10322822822822823,
+              0.09834834834834835,
+              0.10041291291291292,
+              0.0990990990990991,
+              0.10097597597597598,
+              0.001313813813813814
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cos_doy": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.999979 to -0.972658",
+              "-0.972658 to -0.898825",
+              "-0.898825 to -0.765584",
+              "-0.765584 to -0.593511",
+              "-0.593511 to -0.336289",
+              "-0.336289 to 0.121193",
+              "0.121193 to 0.570784",
+              "0.570784 to 0.750154",
+              "0.750154 to 0.92764",
+              "0.92764 to 0.999991",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.09759759759759759,
+              0.10247747747747747,
+              0.09984984984984985,
+              0.09891141141141141,
+              0.10116366366366367,
+              0.10041291291291292,
+              0.09834834834834835,
+              0.10191441441441441,
+              0.09984984984984985,
+              0.0009384384384384384
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "sin_month": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-1 to -0.866025",
+              "-0.866025 to -0.866025",
+              "-0.866025 to -0.5",
+              "-0.5 to -0.5",
+              "-0.5 to 1.22465e-16",
+              "1.22465e-16 to 0.5",
+              "0.5 to 0.866025",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.11918168168168168,
+              0.09740990990990991,
+              0.11486486486486487,
+              0.08277027027027027,
+              0.1816816816816817,
+              0.11805555555555555,
+              0.1933183183183183,
+              0.09271771771771772
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "cos_month": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-1 to -0.866025",
+              "-0.866025 to -0.866025",
+              "-0.866025 to -0.5",
+              "-0.5 to -1.83697e-16",
+              "-1.83697e-16 to 0.5",
+              "0.5 to 0.866025",
+              "0.866025 to 0.866025",
+              "0.866025 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.11805555555555555,
+              0.11467717717717718,
+              0.10867117117117117,
+              0.11486486486486487,
+              0.11918168168168168,
+              0.19012762762762764,
+              0.08277027027027027,
+              0.08464714714714715,
+              0.0670045045045045
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_declination_deg": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-23.4255 to -21.4486",
+              "-21.4486 to -17.4411",
+              "-17.4411 to -11.7607",
+              "-11.7607 to -5.49618",
+              "-5.49618 to 4.93365",
+              "4.93365 to 13.4061",
+              "13.4061 to 18.1592",
+              "18.1592 to 21.0271",
+              "21.0271 to 22.9499",
+              "22.9499 to 23.4555",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09703453453453453,
+              0.10116366366366367,
+              0.10022522522522523,
+              0.10022522522522523,
+              0.09816066066066066,
+              0.10191441441441441,
+              0.09966216216216216,
+              0.09947447447447448,
+              0.09816066066066066,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_noon_elevation_deg": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "28.8262 to 29.3318",
+              "29.3318 to 31.2546",
+              "31.2546 to 34.1225",
+              "34.1225 to 38.8756",
+              "38.8756 to 47.3481",
+              "47.3481 to 57.7779",
+              "57.7779 to 64.0424",
+              "64.0424 to 69.7228",
+              "69.7228 to 73.7303",
+              "73.7303 to 75.7072",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10078828828828829,
+              0.09966216216216216,
+              0.09759759759759759,
+              0.10304054054054054,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "solar_noon_zenith_deg": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "14.2928 to 16.2697",
+              "16.2697 to 20.2772",
+              "20.2772 to 25.9576",
+              "25.9576 to 32.2221",
+              "32.2221 to 42.6519",
+              "42.6519 to 51.1244",
+              "51.1244 to 55.8775",
+              "55.8775 to 58.7454",
+              "58.7454 to 60.6682",
+              "60.6682 to 61.1738",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.09703453453453453,
+              0.10116366366366367,
+              0.10022522522522523,
+              0.10022522522522523,
+              0.09816066066066066,
+              0.10191441441441441,
+              0.09966216216216216,
+              0.09947447447447448,
+              0.09816066066066066,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "daylight_hours": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "9.38571 to 9.45114",
+              "9.45114 to 9.69394",
+              "9.69394 to 10.0407",
+              "10.0407 to 10.5837",
+              "10.5837 to 11.4896",
+              "11.4896 to 12.569",
+              "12.569 to 13.2355",
+              "13.2355 to 13.875",
+              "13.875 to 14.3585",
+              "14.3585 to 14.6104",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10078828828828829,
+              0.09966216216216216,
+              0.09759759759759759,
+              0.10304054054054054,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "extraterrestrial_radiation_h0": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "3.88381 to 3.97925",
+              "3.97925 to 4.31274",
+              "4.31274 to 4.86133",
+              "4.86133 to 5.71352",
+              "5.71352 to 7.30349",
+              "7.30349 to 9.24363",
+              "9.24363 to 10.4273",
+              "10.4273 to 11.4127",
+              "11.4127 to 12.0916",
+              "12.0916 to 12.3913",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09853603603603604,
+              0.0990990990990991,
+              0.10022522522522523,
+              0.10135135135135136,
+              0.09816066066066066,
+              0.10116366366366367,
+              0.10041291291291292,
+              0.10022522522522523,
+              0.09947447447447448,
+              0.10097597597597598,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "has_valid_lag1": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "int64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.14132882882882883,
+              0.8586711711711712
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_daily_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.16097",
+              "1.16097 to 1.46863",
+              "1.46863 to 1.8896",
+              "1.8896 to 2.14779",
+              "2.14779 to 2.63281",
+              "2.63281 to 3.34946",
+              "3.34946 to 4.00327",
+              "4.00327 to 4.78313",
+              "4.78313 to 6.91288",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.0670045045045045,
+              0.2329204204204204,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag2_daily_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.17182",
+              "1.17182 to 1.48108",
+              "1.48108 to 1.9106",
+              "1.9106 to 2.13181",
+              "2.13181 to 2.54486",
+              "2.54486 to 3.21152",
+              "3.21152 to 3.96052",
+              "3.96052 to 4.81518",
+              "4.81518 to 6.91669",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.05518018018018018,
+              0.24474474474474475,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag7_daily_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.304547 to 1.15251",
+              "1.15251 to 1.47083",
+              "1.47083 to 1.8978",
+              "1.8978 to 2.12605",
+              "2.12605 to 2.4749",
+              "2.4749 to 3.09332",
+              "3.09332 to 3.8648",
+              "3.8648 to 4.64726",
+              "4.64726 to 6.91288",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.054992492492492495,
+              0.24493243243243243,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_7d_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.487668 to 1.31661",
+              "1.31661 to 1.60659",
+              "1.60659 to 1.89327",
+              "1.89327 to 2.34777",
+              "2.34777 to 2.77832",
+              "2.77832 to 3.18685",
+              "3.18685 to 3.64293",
+              "3.64293 to 4.12202",
+              "4.12202 to 4.60798",
+              "4.60798 to 6.37488",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rolling_std_7d_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0 to 0.333926",
+              "0.333926 to 0.433624",
+              "0.433624 to 0.543166",
+              "0.543166 to 0.656109",
+              "0.656109 to 0.78531",
+              "0.78531 to 0.900984",
+              "0.900984 to 1.01852",
+              "1.01852 to 1.16108",
+              "1.16108 to 1.39618",
+              "1.39618 to 3.2189",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_14d_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.595188 to 1.36746",
+              "1.36746 to 1.60307",
+              "1.60307 to 1.89234",
+              "1.89234 to 2.19776",
+              "2.19776 to 2.73",
+              "2.73 to 3.36494",
+              "3.36494 to 3.67619",
+              "3.67619 to 3.96065",
+              "3.96065 to 4.50472",
+              "4.50472 to 5.6217",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rolling_mean_30d_yield": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "0.669859 to 1.43884",
+              "1.43884 to 1.60796",
+              "1.60796 to 1.84164",
+              "1.84164 to 2.14162",
+              "2.14162 to 2.56355",
+              "2.56355 to 3.24022",
+              "3.24022 to 3.63359",
+              "3.63359 to 3.86773",
+              "3.86773 to 4.36364",
+              "4.36364 to 5.22488",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.10003753753753754,
+              0.10003753753753754,
+              0.09984984984984985,
+              0.00018768768768768769
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_mean": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "5.44382 to 9.01667",
+              "9.01667 to 9.94583",
+              "9.94583 to 11.1125",
+              "11.1125 to 11.65",
+              "11.65 to 12.5096",
+              "12.5096 to 13.8542",
+              "13.8542 to 15.8978",
+              "15.8978 to 18.7708",
+              "18.7708 to 21.4163",
+              "21.4163 to 28.0125",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09553303303303304,
+              0.10341591591591591,
+              0.09928678678678679,
+              0.10041291291291292,
+              0.09853603603603604,
+              0.09947447447447448,
+              0.10304054054054054,
+              0.09834834834834835,
+              0.09984984984984985,
+              0.09816066066066066,
+              0.003941441441441441
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_max": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "9.9 to 13",
+              "13 to 14.0133",
+              "14.0133 to 15.0267",
+              "15.0267 to 16",
+              "16 to 17.1",
+              "17.1 to 19.0133",
+              "19.0133 to 21.9",
+              "21.9 to 25.1",
+              "25.1 to 29.8",
+              "29.8 to 38.6",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09928678678678679,
+              0.09816066066066066,
+              0.0959084084084084,
+              0.1021021021021021,
+              0.0990990990990991,
+              0.10379129129129129,
+              0.10097597597597598,
+              0.09722222222222222,
+              0.10322822822822823,
+              0.09722222222222222,
+              0.003003003003003003
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_min": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "-0.2 to 4.6",
+              "4.6 to 5.5",
+              "5.5 to 7.00667",
+              "7.00667 to 7.9",
+              "7.9 to 8.76",
+              "8.76 to 9.9",
+              "9.9 to 11.2",
+              "11.2 to 12.8",
+              "12.8 to 15.9",
+              "15.9 to 20.1",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.09984984984984985,
+              0.0914039039039039,
+              0.10604354354354355,
+              0.07995495495495496,
+              0.12274774774774774,
+              0.08502252252252253,
+              0.10341591591591591,
+              0.10529279279279279,
+              0.10510510510510511,
+              0.10078828828828829,
+              0.00037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_temp_range": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "2.48 to 5",
+              "5 to 6.15333",
+              "6.15333 to 7.2",
+              "7.2 to 7.9",
+              "7.9 to 9",
+              "9 to 10",
+              "10 to 11.7067",
+              "11.7067 to 14",
+              "14 to 17.1",
+              "17.1 to 23.4",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.0929054054054054,
+              0.1036036036036036,
+              0.09834834834834835,
+              0.09891141141141141,
+              0.10341591591591591,
+              0.1022897897897898,
+              0.09891141141141141,
+              0.09947447447447448,
+              0.09947447447447448,
+              0.09891141141141141,
+              0.0037537537537537537
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "lag1_rh_mean": {
+          "status": "INSUFFICIENT_DATA",
+          "drift_detected": false,
+          "type": "float64",
+          "method": "two-sample ECDF / DKW + Bonferroni",
+          "score": null,
+          "threshold": null,
+          "minimum_cdf_effect": 0.1,
+          "p_value_upper_bound": null,
+          "alpha_per_feature": 0.001724137931034483,
+          "reference": {
+            "rows": 5328,
+            "valid": 5328,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "current": {
+            "rows": 0,
+            "valid": 0,
+            "missing": 0,
+            "invalid": 0,
+            "missing_rate": 0.0,
+            "invalid_rate": 0.0,
+            "column_missing": false
+          },
+          "distribution": {
+            "bins": [
+              "below reference min",
+              "37.6327 to 60.0875",
+              "60.0875 to 65.9694",
+              "65.9694 to 69.8958",
+              "69.8958 to 72.7083",
+              "72.7083 to 76.3156",
+              "76.3156 to 80.4792",
+              "80.4792 to 84.0292",
+              "84.0292 to 86.8146",
+              "86.8146 to 90.2917",
+              "90.2917 to 99.9958",
+              "at/above reference max"
+            ],
+            "reference": [
+              0.0,
+              0.10003753753753754,
+              0.09834834834834835,
+              0.09984984984984985,
+              0.10116366366366367,
+              0.1006006006006006,
+              0.0960960960960961,
+              0.10304054054054054,
+              0.09872372372372372,
+              0.10078828828828829,
+              0.09722222222222222,
+              0.004129129129129129
+            ],
+            "current": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "data_mode": "INSUFFICIENT_DATA"
+    }
+  }
+]

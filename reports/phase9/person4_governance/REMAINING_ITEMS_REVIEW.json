@@ -1,0 +1,122 @@
+[
+  {
+    "id": "T1.02",
+    "requirement": "Data governance policy",
+    "previous": "DOCUMENTED",
+    "current": "DOCUMENTED",
+    "evidence": "DATASET_PROVENANCE_REPORT",
+    "remaining": "Data policy is present. Formal source-rights review and accountable data-owner sign-off are human requirements."
+  },
+  {
+    "id": "T1.03",
+    "requirement": "Provenance and licensing",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "DATASET_PROVENANCE_REPORT; model hashes",
+    "remaining": "No verified UNISOLAR/Kaggle redistribution/commercial-use grant; Person1 must provide authoritative license or permission."
+  },
+  {
+    "id": "T1.05",
+    "requirement": "Retention/storage/access",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "ObservationStore; privacy/control boundary",
+    "remaining": "Existing bounded observation retention verified. Production ACLs, independently retained audit heads and legally selected retention still need operational/legal approval."
+  },
+  {
+    "id": "T1.06",
+    "requirement": "Ownership/accountability",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "Framework role table; empty roster",
+    "remaining": "Person1\u20134 role responsibilities exist; actual accountable/reviewer/release appointments remain TBD."
+  },
+  {
+    "id": "T1.07",
+    "requirement": "Versioning and lineage",
+    "previous": "PARTIAL",
+    "current": "COMPLETE",
+    "evidence": "Original hash/signature/pointer plus unchanged smoke references pass; copied-store v1/v2 loading verified.",
+    "remaining": "Production owner appointments remain separate human controls."
+  },
+  {
+    "id": "T2.06",
+    "requirement": "Performance/uncertainty",
+    "previous": "PARTIAL",
+    "current": "COMPLETE",
+    "evidence": "Final executed notebook, frozen artifact and registered Full coefficients/predictions agree; reporting inconsistency documented.",
+    "remaining": "Person1 must acknowledge the historical reporting erratum; no source metric was overwritten."
+  },
+  {
+    "id": "T2.09",
+    "requirement": "Human review and ownership",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "Cards and responsible checklist",
+    "remaining": "Model cards/human-review checklist complete; named model, engineering and financial reviewers cannot be invented."
+  },
+  {
+    "id": "T4.08",
+    "requirement": "Personal data/local/commercial scope",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "Actual data/log inventory and conditional analysis",
+    "remaining": "Actual data/scope analysis exists; qualified legal applicability, later-text verification and exact deadlines remain external."
+  },
+  {
+    "id": "T5.01",
+    "requirement": "Drift response/escalation",
+    "previous": "DOCUMENTED",
+    "current": "DOCUMENTED",
+    "evidence": "DRIFT_RESPONSE_POLICY",
+    "remaining": "Drift detection and insufficient-evidence guards verified; actual escalation contacts and delivered notifications remain unconfigured."
+  },
+  {
+    "id": "T5.06",
+    "requirement": "Champion/candidate responsibilities",
+    "previous": "DOCUMENTED",
+    "current": "DOCUMENTED",
+    "evidence": "Policy role and stage tables",
+    "remaining": "Champion/candidate technical stages verified; named operating appointments and responsibility acceptance remain human decisions."
+  },
+  {
+    "id": "T5.08",
+    "requirement": "Deployment and rollback",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "Disposable copy promotion/API/rollback passes",
+    "remaining": "Original-reference copy promotion, HTTPservev2, rollback and HTTPservev1 pass. Real production authorization and deployment infrastructure are intentionally not exercised."
+  },
+  {
+    "id": "T5.09",
+    "requirement": "Incident escalation",
+    "previous": "DOCUMENTED",
+    "current": "DOCUMENTED",
+    "evidence": "INCIDENT_MANAGEMENT_POLICY",
+    "remaining": "Incident procedure exists; no appointed commander/security/legal contacts or notification rehearsal may be fabricated."
+  },
+  {
+    "id": "T6.02",
+    "requirement": "Champion identity and parity",
+    "previous": "PARTIAL",
+    "current": "COMPLETE",
+    "evidence": "Registered version1 live readiness/identity and genuine-record parity pass on8010; frozen API preserved on8000.",
+    "remaining": "No formal human production-release approval is invented."
+  },
+  {
+    "id": "T6.06",
+    "requirement": "Governance metrics/monitoring",
+    "previous": "PARTIAL",
+    "current": "PARTIAL",
+    "evidence": "Live /metrics and configured rules/panels",
+    "remaining": "Live bounded governance metrics and static rule/panel validation pass; Docker/Prometheus/Grafana runtimes and external notifications are unavailable."
+  },
+  {
+    "id": "T6.07",
+    "requirement": "Regression and preservation",
+    "previous": "PARTIAL",
+    "current": "COMPLETE",
+    "evidence": "Full714-test run:710passed,0failed,4Docker skips,0errors;438protected files unchanged.",
+    "remaining": "Docker-specific checks remain unverified under monitoring/deployment gaps."
+  }
+]

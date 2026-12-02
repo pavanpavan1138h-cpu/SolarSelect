@@ -153,3 +153,6 @@ data/NASA/
 # Disposable pytest databases and generated fixtures
 /reports/phase9/person2/final_verification/tmp_*/
 
+# Person 4 local environments, private audit, disposable registries and UI captures
+/.person4-local/
+

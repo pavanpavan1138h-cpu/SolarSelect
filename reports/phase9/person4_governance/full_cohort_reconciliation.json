@@ -1,0 +1,68 @@
+{
+  "status": "RECONCILED_WITH_EXISTING_EXECUTED_FINAL_NOTEBOOK",
+  "interpretation": "Archived CSV/metadata and tracking metrics copied from that CSV are inconsistent with the saved final notebook and the actual frozen/registered fitted model. The final notebook agrees with current read-only scoring. The precise origin of the inconsistent export is not established. Historical records are preserved; this addendum does not create an approval.",
+  "notebook": "notebooks/phase5/final_model_evaluation_and_generalization.ipynb",
+  "notebook_sha256": "96a778a3388a70f1a9f50d2f2738886067e326edb96b228396af610f4908f3fd",
+  "cell_index": 8,
+  "cached_final_table_row": [
+    "6",
+    "Full Cohort (24 Sites)",
+    "Tuned ElasticNet (Primary)",
+    "1.1160",
+    "1.9462",
+    "+0.7416",
+    "-0.3274",
+    "3.715",
+    "4.042",
+    "30.0%"
+  ],
+  "frozen_file": "models/phase5/final/full_cohort/final_elastic_net.joblib",
+  "frozen_sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+  "dataset": "data/processed/unisolar/test.csv",
+  "dataset_sha256": "0e0c208ea9173352b3f8ff32857ce9a38ddbd8d0d73c0c65eb0837375b0a4e25",
+  "rows": 1232,
+  "actual_metrics": {
+    "rows": 1232,
+    "mae": 1.116020982276195,
+    "rmse": 1.9461600651800934,
+    "r2": 0.741614056199897,
+    "bias_actual_minus_predicted": -0.3274002544713195
+  },
+  "cached_notebook_metrics": {
+    "mae": 1.116,
+    "rmse": 1.9462,
+    "r2": 0.7416,
+    "bias_actual_minus_predicted": -0.3274
+  },
+  "historical_metadata_metrics": {
+    "mae": 1.1463,
+    "rmse": 1.9494,
+    "r2": 0.7407,
+    "bias": -0.3144,
+    "mae_pct_mean": 30.86
+  },
+  "historical_tracking_metrics": {
+    "mae": 1.146331857004473,
+    "rmse": 1.9494326482207625,
+    "r2": 0.7407443431407656,
+    "bias": -0.3144411367772579,
+    "mae_pct_mean": 30.857836664553503,
+    "target_mean": 3.7148808241676514,
+    "target_std": 3.828636316355781,
+    "pred_mean": 4.02932196094491,
+    "pred_std": 3.913191744905664
+  },
+  "registered_name": "SolarSelect-Yield-FullCohort",
+  "version": "1",
+  "alias": "campus-tracking-conditional",
+  "run_id": "9aad1c6a87414b9ca4277d777d9ea8f1",
+  "registered_source": "models:/m-e43cb55171ca47238eeb66f47dab0b2d",
+  "registered_package": "mlruns/models/m-e43cb55171ca47238eeb66f47dab0b2d/artifacts",
+  "registered_skops_sha256": "2474cd92c7a02b16b18b7dac7b8be297e15167b39d4867b99e5c018a098a6875",
+  "registered_coefficients_exactly_match_frozen": true,
+  "registered_vs_frozen_max_abs_prediction_diff": 0.0,
+  "artifact_or_dataset_modified": false,
+  "training_performed": false,
+  "historical_metrics_overwritten": false,
+  "remaining": "Person 1 must acknowledge the reporting erratum in the authoritative model handoff before a new release. Full model remains conditional and disabled in the default API."
+}

@@ -1,0 +1,49 @@
+{
+  "evidence": "reports/phase9/person4_governance/model_evidence.json",
+  "models": [
+    {
+      "name": "SolarSelect-Yield-PeerCohort",
+      "version": "1",
+      "algorithm": "ExtraTrees",
+      "alias": "champion",
+      "status": "Frozen historical primary; lifecycle v1 imported, formal approver TBD",
+      "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+      "units": "kWh/kWp/day",
+      "feature_count": 29,
+      "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+      "test_metrics": {
+        "rows": 1128,
+        "mae": 0.9049679701742344,
+        "rmse": 1.070044738663775,
+        "r2": 0.257957339502925,
+        "bias_actual_minus_predicted": -0.10356736476879873
+      },
+      "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+      "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+      "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+      "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+    },
+    {
+      "name": "SolarSelect-Yield-FullCohort",
+      "version": "1",
+      "algorithm": "ElasticNet",
+      "alias": "campus-tracking-conditional",
+      "status": "Conditional campus tracking; final notebook metrics reconciled; formal erratum acknowledgement TBD; excluded from default API",
+      "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+      "units": "kWh/kWp/day",
+      "feature_count": 29,
+      "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+      "test_metrics": {
+        "rows": 1232,
+        "mae": 1.116020982276195,
+        "rmse": 1.9461600651800934,
+        "r2": 0.741614056199897,
+        "bias_actual_minus_predicted": -0.3274002544713195
+      },
+      "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+      "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+      "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+      "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+    }
+  ]
+}

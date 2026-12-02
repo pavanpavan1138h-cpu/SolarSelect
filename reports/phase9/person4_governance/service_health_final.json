@@ -1,0 +1,20 @@
+[
+  {
+    "url": "http://127.0.0.1:8000/api/v1/health/ready",
+    "status": 200,
+    "response": "{\"status\":\"READY\",\"model_source\":\"local\",\"services\":{\"model\":\"READY\",\"catalogue\":\"READY\",\"roof_fit\":\"READY\"}}",
+    "pass": true
+  },
+  {
+    "url": "http://127.0.0.1:8010/api/v1/health/ready",
+    "status": 200,
+    "response": "{\"status\":\"READY\",\"model_source\":\"lifecycle_registry\",\"services\":{\"model\":\"READY\",\"catalogue\":\"READY\",\"roof_fit\":\"READY\"}}",
+    "pass": true
+  },
+  {
+    "url": "http://127.0.0.1:8501/_stcore/health",
+    "status": 200,
+    "response": "ok",
+    "pass": true
+  }
+]

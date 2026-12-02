@@ -14,6 +14,7 @@ import pandas as pd
 from app.backend.contracts import HistoricalFeatures
 from app.backend.model_loaders.verified_registry import INTEGER_FEATURES
 from src.model_lifecycle.provenance import dvc_md5_for, md5_file, sha256_file, sha256_json
+from src.model_lifecycle.csv_compat import read_phase5_csv
 
 
 class DatasetError(ValueError):
@@ -40,7 +41,7 @@ def load_features_frame(root, policy, path=None):
         p = Path(root) / p
     if not p.exists():
         raise DatasetError(f"dataset not found: {p}")
-    frame = pd.read_csv(p)
+    frame = read_phase5_csv(p)
     frame[ds["date_column"]] = pd.to_datetime(frame[ds["date_column"]], errors="raise")
     relative = p.resolve().relative_to(Path(root).resolve()).as_posix() if p.resolve().is_relative_to(Path(root).resolve()) else None
     info = {"path": relative or str(p), "sha256": sha256_file(p), "md5": md5_file(p), "rows": int(len(frame)),
@@ -120,4 +121,4 @@ def frozen_phase5_window(root, policy):
     instead of filtering features.csv (whose rows are ordered differently).
     """
     base = (Path(root) / policy["dataset"]["features_file"]).parent
-    return pd.concat([pd.read_csv(base / "train.csv"), pd.read_csv(base / "validation.csv")], ignore_index=True)
+    return pd.concat([read_phase5_csv(base / "train.csv"), read_phase5_csv(base / "validation.csv")], ignore_index=True)

@@ -1,0 +1,570 @@
+{
+  "interpretation": "56 operational rows from user task counts9+9+10+9+10+9; not a substituted external checklist",
+  "counts": {
+    "COMPLETE": 45,
+    "DOCUMENTED": 4,
+    "PARTIAL": 7
+  },
+  "items": [
+    {
+      "id": "T1.01",
+      "group": "Task1 Data and model governance",
+      "requirement": "Review existing governance",
+      "status": "COMPLETE",
+      "evidence": "AI_GOVERNANCE_FRAMEWORK; source review",
+      "remaining": "Consolidated inherited controls; no platform rewrite",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.02",
+      "group": "Task1 Data and model governance",
+      "requirement": "Data governance policy",
+      "status": "DOCUMENTED",
+      "evidence": "DATASET_PROVENANCE_REPORT",
+      "remaining": "Data policy is present. Formal source-rights review and accountable data-owner sign-off are human requirements.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.03",
+      "group": "Task1 Data and model governance",
+      "requirement": "Provenance and licensing",
+      "status": "PARTIAL",
+      "evidence": "DATASET_PROVENANCE_REPORT; model hashes",
+      "remaining": "No verified UNISOLAR/Kaggle redistribution/commercial-use grant; Person1 must provide authoritative license or permission.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.04",
+      "group": "Task1 Data and model governance",
+      "requirement": "Quality and validation",
+      "status": "COMPLETE",
+      "evidence": "Dataset/API regression tests; feature dictionary",
+      "remaining": "Upstream fold-imputation assurance remains a declared residual risk",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.05",
+      "group": "Task1 Data and model governance",
+      "requirement": "Retention/storage/access",
+      "status": "PARTIAL",
+      "evidence": "ObservationStore; privacy/control boundary",
+      "remaining": "Existing bounded observation retention verified. Production ACLs, independently retained audit heads and legally selected retention still need operational/legal approval.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.06",
+      "group": "Task1 Data and model governance",
+      "requirement": "Ownership/accountability",
+      "status": "PARTIAL",
+      "evidence": "Framework role table; empty roster",
+      "remaining": "Person1\u20134 role responsibilities exist; actual accountable/reviewer/release appointments remain TBD.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.07",
+      "group": "Task1 Data and model governance",
+      "requirement": "Versioning and lineage",
+      "status": "COMPLETE",
+      "evidence": "Original hash/signature/pointer plus unchanged smoke references pass; copied-store v1/v2 loading verified.",
+      "remaining": "Production owner appointments remain separate human controls.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.08",
+      "group": "Task1 Data and model governance",
+      "requirement": "Approval/release policy",
+      "status": "COMPLETE",
+      "evidence": "controls.py; 38 governance tests",
+      "remaining": "Local OS/file boundary; deployment appointments pending",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T1.09",
+      "group": "Task1 Data and model governance",
+      "requirement": "Consolidated framework",
+      "status": "COMPLETE",
+      "evidence": "AI_GOVERNANCE_FRAMEWORK",
+      "remaining": "Scope and enforcement gaps explicit",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.01",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Two model identities/statuses",
+      "status": "COMPLETE",
+      "evidence": "MODEL_CARDS; SQLite aliases",
+      "remaining": "Technical bootstrap distinguished from formal approval",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.02",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Intended/prohibited uses",
+      "status": "COMPLETE",
+      "evidence": "MODEL_CARDS; live prospective rejection",
+      "remaining": "Financial/engineering review remains human process",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.03",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Data and evaluation methodology",
+      "status": "COMPLETE",
+      "evidence": "MODEL_CARDS; hashed held-out files",
+      "remaining": "Historical lockbox reuse explicitly disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.04",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Ordered feature types/units",
+      "status": "COMPLETE",
+      "evidence": "29 actual estimator names; MLmodel and dictionary",
+      "remaining": "No invented scaler/signature",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.05",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Output units/meaning",
+      "status": "COMPLETE",
+      "evidence": "model tags, metadata, API output",
+      "remaining": "No calibrated individual uncertainty interval",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.06",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Performance/uncertainty",
+      "status": "COMPLETE",
+      "evidence": "Final executed notebook, frozen artifact and registered Full coefficients/predictions agree; reporting inconsistency documented.",
+      "remaining": "Person1 must acknowledge the historical reporting erratum; no source metric was overwritten.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.07",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Anomalies/generalization slices",
+      "status": "COMPLETE",
+      "evidence": "Actual per-site/capacity JSON; Sites19/24 assessment",
+      "remaining": "No protected-group or cross-climate fairness claim",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.08",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Correct-model explainability",
+      "status": "COMPLETE",
+      "evidence": "Frozen impurity rankings and ElasticNet coefficients",
+      "remaining": "Global, noncausal; correlated/scale biases disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T2.09",
+      "group": "Task2 Model cards and explainability",
+      "requirement": "Human review and ownership",
+      "status": "PARTIAL",
+      "evidence": "Cards and responsible checklist",
+      "remaining": "Model cards/human-review checklist complete; named model, engineering and financial reviewers cannot be invented.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.01",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R01 Prediction error",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; model_evidence.json; test_heldout_quality",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.02",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R02 Site/capacity disparity",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; MODEL_CARDS; per_site and capacity_groups JSON",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.03",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R03 Geographic/climatic extrapolation",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; governance/scope.py; live geography test",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.04",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R04 Missing/stale historical features",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; API validation tests; upstream feature availability dictionary",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.05",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R05 Drift/operating change",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; monitoring/data_drift.py; test_policy_and_triggers",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.06",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R06 Lineage/registry mismatch",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; authentic_smoke JSON; current blocked copy test",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.07",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R07 Leakage/privacy exposure",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; feature dictionary; dataset validation tests; observation source",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.08",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R08 Inaccurate financial recommendation",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; existing energy economics tests and limitations",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.09",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R09 Unsafe roof/layout assumption",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; roof-fit tests; /api/v1/limitations",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T3.10",
+      "group": "Task3 Responsible AI risk assessment",
+      "requirement": "R10 Incorrect promotion/deployment",
+      "status": "COMPLETE",
+      "evidence": "MODEL_RISK_ASSESSMENT; governance tests; original lifecycle tests; DEPLOYMENT_ROLLBACK_POLICY",
+      "remaining": "Assessment complete; residual mitigation/acceptance disclosed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.01",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "India AI Governance Guidelines",
+      "status": "COMPLETE",
+      "evidence": "Official2025 PDF; regulatory map",
+      "remaining": "Voluntary/policy nature distinguished",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.02",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "DPDP Act",
+      "status": "COMPLETE",
+      "evidence": "Official Act and commencement map",
+      "remaining": "Conditional applicability; no compliance assertion",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.03",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "DPDP Rules/phases",
+      "status": "COMPLETE",
+      "evidence": "Official final Rules2025 Rule1",
+      "remaining": "Phased dates and data/log retention distinguished",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.04",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "CERT-In/cybersecurity",
+      "status": "COMPLETE",
+      "evidence": "Official2022 directions; incident map",
+      "remaining": "Covered-entity determination and operational reporting pending",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.05",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "NIST AI RMF",
+      "status": "COMPLETE",
+      "evidence": "Official NIST page; four-function map",
+      "remaining": "Voluntary, not certified",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.06",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "ISO/IEC42001",
+      "status": "COMPLETE",
+      "evidence": "Official ISO public scope",
+      "remaining": "No full licensed-text clause assessment or certification",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.07",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "ISO/IEC23894",
+      "status": "COMPLETE",
+      "evidence": "Official ISO public scope",
+      "remaining": "High-level voluntary risk guidance only",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.08",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "Personal data/local/commercial scope",
+      "status": "PARTIAL",
+      "evidence": "Actual data/log inventory and conditional analysis",
+      "remaining": "Actual data/scope analysis exists; qualified legal applicability, later-text verification and exact deadlines remain external.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T4.09",
+      "group": "Task4 Regulatory mapping",
+      "requirement": "Citations/gaps/actions",
+      "status": "COMPLETE",
+      "evidence": "Dated official references; owner/action map",
+      "remaining": "Legal appointments and subsequent changes remain external",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.01",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Drift response/escalation",
+      "status": "DOCUMENTED",
+      "evidence": "DRIFT_RESPONSE_POLICY",
+      "remaining": "Drift detection and insufficient-evidence guards verified; actual escalation contacts and delivered notifications remain unconfigured.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.02",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Seasonal vs unexpected drift",
+      "status": "COMPLETE",
+      "evidence": "Observed-input exclusions and trigger tests",
+      "remaining": "Offline evidence not production change proof",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.03",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Retraining justification",
+      "status": "COMPLETE",
+      "evidence": "Multi-signal/cooldown tests",
+      "remaining": "No automatic production retrain executed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.04",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Candidate evaluation review",
+      "status": "COMPLETE",
+      "evidence": "Inherited gate tests; statistical limitation review",
+      "remaining": "Threshold approval remains TBD",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.05",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Human promotion approval",
+      "status": "COMPLETE",
+      "evidence": "Missing/unauthorized/expired/mismatched approval tests",
+      "remaining": "Authentic roster intentionally empty",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.06",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Champion/candidate responsibilities",
+      "status": "DOCUMENTED",
+      "evidence": "Policy role and stage tables",
+      "remaining": "Champion/candidate technical stages verified; named operating appointments and responsibility acceptance remain human decisions.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.07",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Candidate rejection",
+      "status": "COMPLETE",
+      "evidence": "Inherited failing-gate/stage tests",
+      "remaining": "Champion preserved in isolated scenarios",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.08",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Deployment and rollback",
+      "status": "PARTIAL",
+      "evidence": "Disposable copy promotion/API/rollback passes",
+      "remaining": "Original-reference copy promotion, HTTPservev2, rollback and HTTPservev1 pass. Real production authorization and deployment infrastructure are intentionally not exercised.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.09",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Incident escalation",
+      "status": "DOCUMENTED",
+      "evidence": "INCIDENT_MANAGEMENT_POLICY",
+      "remaining": "Incident procedure exists; no appointed commander/security/legal contacts or notification rehearsal may be fabricated.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T5.10",
+      "group": "Task5 Drift/retraining/deployment",
+      "requirement": "Auditable decisions",
+      "status": "COMPLETE",
+      "evidence": "Hash-chain/required-field/redaction/concurrency tests",
+      "remaining": "Independent anchor/ACL retention remains a production duty",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.01",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Prediction/input negative paths",
+      "status": "COMPLETE",
+      "evidence": "Actual live17 HTTP checks; API tests",
+      "remaining": "Historical restrictions preserved plus geography guard",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.02",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Champion identity and parity",
+      "status": "COMPLETE",
+      "evidence": "Registered version1 live readiness/identity and genuine-record parity pass on8010; frozen API preserved on8000.",
+      "remaining": "No formal human production-release approval is invented.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.03",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Gates/rejection/approval tests",
+      "status": "COMPLETE",
+      "evidence": "Governance and inherited lifecycle suites",
+      "remaining": "Synthetic approvals isolated and labelled",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.04",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Lineage/audit negative tests",
+      "status": "COMPLETE",
+      "evidence": "Missing model/lineage and invalid audit tests",
+      "remaining": "Real production bytes never changed",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.05",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Drift insufficient-evidence tests",
+      "status": "COMPLETE",
+      "evidence": "Existing trigger/drift tests",
+      "remaining": "No drift-alone retraining or promotion",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.06",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Governance metrics/monitoring",
+      "status": "PARTIAL",
+      "evidence": "Live /metrics and configured rules/panels",
+      "remaining": "Live bounded governance metrics and static rule/panel validation pass; Docker/Prometheus/Grafana runtimes and external notifications are unavailable.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.07",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Regression and preservation",
+      "status": "COMPLETE",
+      "evidence": "Full714-test run:710passed,0failed,4Docker skips,0errors;438protected files unchanged.",
+      "remaining": "Docker-specific checks remain unverified under monitoring/deployment gaps.",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.08",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "Dashboard/model-card accessibility",
+      "status": "COMPLETE",
+      "evidence": "Six-page Streamlit test; governance summary",
+      "remaining": "Read-only cards/docs; no unapproved actions",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    },
+    {
+      "id": "T6.09",
+      "group": "Task6 Verification and application evidence",
+      "requirement": "12 deliverables and traceability",
+      "status": "COMPLETE",
+      "evidence": "This directory plus56-row matrix",
+      "remaining": "Completion does not imply full legal or operational enforcement",
+      "initial_gap": "Existing code/policies reviewed; no consolidated verified Person4 evidence/56-row mapping in archive",
+      "person4_work": "Consolidated policy, tested minimal controls and recorded actual evidence; see changed_files.json"
+    }
+  ]
+}

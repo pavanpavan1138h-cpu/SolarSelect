@@ -1,0 +1,27 @@
+{
+  "recovered": "dvc.lock",
+  "source": "C:\\Users\\nithe\\OneDrive\\Documents\\ChatGPT\\MLOPs SOLAR\\FINAL_MLOPs_PERSON4\\dvc.lock",
+  "sha256": "07273abd0a3005293ece2ccd9cfc38127416676db2af98835c29efa141170b87",
+  "matches_earlier_project": true,
+  "matching_packaged_outputs": [
+    "data/processed/kaggle_benchmark/plant1_prepared.csv",
+    "data/processed/kaggle_benchmark/plant2_prepared.csv",
+    "data/processed/kaggle_benchmark/test.csv",
+    "data/processed/kaggle_benchmark/train.csv",
+    "data/processed/kaggle_benchmark/validation.csv",
+    "data/processed/unisolar/diagnostic_metadata.csv",
+    "data/processed/unisolar/excluded_site_days.csv",
+    "data/processed/unisolar/feature_dictionary.csv",
+    "data/processed/unisolar/features.csv",
+    "data/processed/unisolar/peer_cohort/diagnostic_metadata.csv",
+    "data/processed/unisolar/peer_cohort/features.csv",
+    "data/processed/unisolar/peer_cohort/test.csv",
+    "data/processed/unisolar/peer_cohort/train.csv",
+    "data/processed/unisolar/peer_cohort/validation.csv",
+    "data/processed/unisolar/target_dataset.csv",
+    "data/processed/unisolar/test.csv",
+    "data/processed/unisolar/train.csv",
+    "data/processed/unisolar/validation.csv"
+  ],
+  "dataset_model_registry_bytes_modified": false
+}

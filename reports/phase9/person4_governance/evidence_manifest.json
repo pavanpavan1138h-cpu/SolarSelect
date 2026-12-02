@@ -1,0 +1,266 @@
+{
+  "review_date": "2026-12-02",
+  "scope": "Current continuation; earlier logs/screenshots retained as historical evidence where named",
+  "files": [
+    {
+      "path": "docs/governance/person4/AI_GOVERNANCE_FRAMEWORK.md",
+      "bytes": 5477,
+      "sha256": "402be5ca4f5226b6444842b025a293f7cd92bb2269eedfd2306e2b3a10e3d09e"
+    },
+    {
+      "path": "docs/governance/person4/DATASET_PROVENANCE_REPORT.md",
+      "bytes": 4490,
+      "sha256": "822b3c32ebea8b42f69855e274fd99e774a00a535f5774dcc6221a2cbc3e4899"
+    },
+    {
+      "path": "docs/governance/person4/DEPLOYMENT_ROLLBACK_POLICY.md",
+      "bytes": 2807,
+      "sha256": "18ceea3c340a0daa8dd0c5c68c50558a8d70356ef5d5942b84291f89d46a5072"
+    },
+    {
+      "path": "docs/governance/person4/DRIFT_RESPONSE_POLICY.md",
+      "bytes": 2438,
+      "sha256": "cac0a3f396f2c82f4af2665a31eb8ba7b30da317c17400f6ba90a7893a294abd"
+    },
+    {
+      "path": "docs/governance/person4/GOVERNANCE_AUDIT_TRAIL.md",
+      "bytes": 4333,
+      "sha256": "f157393392e5b4a6cda6abf59f9b1a311c363e59e839d58b8636ce86f725e3ff"
+    },
+    {
+      "path": "docs/governance/person4/GOVERNANCE_VERIFICATION_REPORT.md",
+      "bytes": 5022,
+      "sha256": "0d23dea85d9dbc62145f6a964cc353baa2c65c811feaea949bfa66ca15a62742"
+    },
+    {
+      "path": "docs/governance/person4/INCIDENT_MANAGEMENT_POLICY.md",
+      "bytes": 3257,
+      "sha256": "0a6457c13654c52ab6b3a30628df6e2a776f82c2578f9c08d78716c522164978"
+    },
+    {
+      "path": "docs/governance/person4/MODEL_CARDS.md",
+      "bytes": 14194,
+      "sha256": "45e48751d21a9814d124cf87578b2986bef65c6cb101da5473fb1f2aee102bf2"
+    },
+    {
+      "path": "docs/governance/person4/MODEL_RISK_ASSESSMENT.md",
+      "bytes": 6645,
+      "sha256": "9a7eb83044b19bcc7bdb1a19c3ad6c535bf432346fa5130671e02d56ed48471f"
+    },
+    {
+      "path": "docs/governance/person4/REGULATORY_COMPLIANCE_MAPPING.md",
+      "bytes": 8278,
+      "sha256": "7d6032bf1b2394923c4016e3770cbb980cb020ccbb9b42d1b88f296fc1e8c018"
+    },
+    {
+      "path": "docs/governance/person4/RESPONSIBLE_AI_FRAMEWORK.md",
+      "bytes": 3461,
+      "sha256": "601ec7f7f87e8a436ed8b8645207b96e65fcf5bc7e9d87ad64664b05ccd1428c"
+    },
+    {
+      "path": "docs/governance/person4/RETRAINING_APPROVAL_POLICY.md",
+      "bytes": 4060,
+      "sha256": "936ccac86bb4f352621e71197a0958fc5a8d67c8b46fab68facc2bfb6d98eaec"
+    },
+    {
+      "path": "reports/phase9/person4_governance/additional_http_results.json",
+      "bytes": 247547,
+      "sha256": "23074113f75dda0bfb67d44f8d860263b18229c4cde86351f893551962aa5672"
+    },
+    {
+      "path": "reports/phase9/person4_governance/changed_files.json",
+      "bytes": 10213,
+      "sha256": "64a83c148823c69c2a42035e5ac1c669f96fd8941be7476549f51bcfee4f3ecb"
+    },
+    {
+      "path": "reports/phase9/person4_governance/CHECKLIST_TRACEABILITY.json",
+      "bytes": 32898,
+      "sha256": "20eccd868a000c27dda6e0580d23a038268f3a4d844dc637c4d727f7240b0283"
+    },
+    {
+      "path": "reports/phase9/person4_governance/CHECKLIST_TRACEABILITY.md",
+      "bytes": 10118,
+      "sha256": "374ec8db9fed5150e41f185de62bc77b08c66af8619d04b6d3dc53bdc467563a"
+    },
+    {
+      "path": "reports/phase9/person4_governance/full_cohort_reconciliation.json",
+      "bytes": 2874,
+      "sha256": "ab7820eb60288ce1803122b8aff95002ffd91573ded0d3565c2b7725a4f163b4"
+    },
+    {
+      "path": "reports/phase9/person4_governance/lifecycle_package_verification.json",
+      "bytes": 818,
+      "sha256": "e2ed532536898f011c3052fc563073e7c88b000fb4421ca35817effdc5fdafc1"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_drift_results.json",
+      "bytes": 122943,
+      "sha256": "49fd435f9b9b112510e87b7041c740be8e5565efd0c635c1826a1a75e9982029"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_frozen_parity.json",
+      "bytes": 596,
+      "sha256": "6cedbeeeb2b8a2b8aa1b924b2209b7acf4eafc1cfdf9ff8e426a9b835df095c0"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_governance_summary.json",
+      "bytes": 5374,
+      "sha256": "4cb3ce9a71ff91c49ddd7df78ea0687f4c4f82a6b90cba1a10bf512c3bc2307e"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_http_results.json",
+      "bytes": 295451,
+      "sha256": "9cb1a9974a2dd3b2a5052f534aa3630cf857f5e192e2ca3c3a05382ddc7e604f"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_metrics.prom",
+      "bytes": 24598,
+      "sha256": "dbb58d6cef10dfb6f05a492cdf82af079d8000d98ccf2046ae73ee867e83fd81"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_metrics_8000.prom",
+      "bytes": 27313,
+      "sha256": "0fb98a00c71b3f2bc7f0a8baa3028373c05c2143e13a01533368300a4cba28d9"
+    },
+    {
+      "path": "reports/phase9/person4_governance/live_metrics_8010.prom",
+      "bytes": 27070,
+      "sha256": "4901bfc904ab15e09c3781783aa3f9dca7139fd554ce01f9716567d68aa02b7d"
+    },
+    {
+      "path": "reports/phase9/person4_governance/model_evidence.json",
+      "bytes": 140145,
+      "sha256": "db544088bc006dcfdd80461028b388eb9ba1f76e74ba9a721ffd7f3ebf28cd5d"
+    },
+    {
+      "path": "reports/phase9/person4_governance/protected_artifact_verification.json",
+      "bytes": 133680,
+      "sha256": "fc6e1d14ba9919019f8f3a493f6a805bcef86167a8e0afcea549a1c81063126d"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_baseline.log",
+      "bytes": 5868,
+      "sha256": "a41656fbf3bd9c133f0c16506236f6aaf4deed32d329751529c85860aa3cf4f2"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_baseline.xml",
+      "bytes": 88698,
+      "sha256": "8e80203ae3d3b6a1485e63cba0e86f91787c92fe71e26a64fa5990f2e1fd3c62"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_dedicated_api.log",
+      "bytes": 760,
+      "sha256": "8103825d1720e3e4bb4edb67e5f3b4b5b634463a8bcef4d774eb7f86c2756f70"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_dedicated_api.xml",
+      "bytes": 15017,
+      "sha256": "c4f901dbed9f55f2f6ca7dfd8da3b52078b68865823cb748e876ebdfd4cabb0b"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_governance.log",
+      "bytes": 1183,
+      "sha256": "34d4ae61529107907f93fb331e3d0924f7a08ef10531e8bcfd8f99b8132ae621"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_governance.xml",
+      "bytes": 5439,
+      "sha256": "f45d336a948700ab812c2e5a5af1e27f5a7c5b325b01cd465a31690a701f83c9"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_governance_and_reproduction.log",
+      "bytes": 1183,
+      "sha256": "f5322d4459400c541b99519013214740fc9986034661f5c2a86525882e40714f"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_governance_and_reproduction.xml",
+      "bytes": 7512,
+      "sha256": "cd23881b6c148da7c66c17bf4150431a1e217d2d1b9713bf86135766f18d50f3"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_regression.log",
+      "bytes": 3661,
+      "sha256": "2c8232af24c6a1ae13848a883e5c31c8bf2e45473293d7544ef6dff9b02c9ec8"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_regression.xml",
+      "bytes": 95156,
+      "sha256": "9feac5f3893f8c0331af0a2c1b0981f25b148208ce9cf0c52961b117c6001917"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_regression_initial_person4.log",
+      "bytes": 4637,
+      "sha256": "71c7b5934d7f669c0015ba44c193d258fcf9961e39492dad5b08f04380c3c009"
+    },
+    {
+      "path": "reports/phase9/person4_governance/pytest_regression_initial_person4.xml",
+      "bytes": 93891,
+      "sha256": "2142fad1e80bb2d660f5876dcbb280363cad9f6e0f9e22fd916ec30aaf1da012"
+    },
+    {
+      "path": "reports/phase9/person4_governance/registered_live_http_results.json",
+      "bytes": 297318,
+      "sha256": "d49a921c96d015a1e4e12b91cd57f43b6891b651b3f84938e454d6317eef3cef"
+    },
+    {
+      "path": "reports/phase9/person4_governance/registered_live_parity.json",
+      "bytes": 660,
+      "sha256": "c24c3b51139f3ab44e5dfc496ec80e946e84614ef716a28be1148f2b0d404ab8"
+    },
+    {
+      "path": "reports/phase9/person4_governance/REMAINING_ITEMS_REVIEW.json",
+      "bytes": 5242,
+      "sha256": "16f6341a36ec15bce33c27fce44211e2719277e2c578715b3b38001a54a89b20"
+    },
+    {
+      "path": "reports/phase9/person4_governance/REMAINING_ITEMS_REVIEW.md",
+      "bytes": 3905,
+      "sha256": "f7f852116830c9de466c25d94cc99a87617ee15e580ac0a8fcae050338f55117"
+    },
+    {
+      "path": "reports/phase9/person4_governance/reproduction_evidence.json",
+      "bytes": 1397,
+      "sha256": "9295a38901aeb538c61dcd19b00b0201ee3a43fff352829c9085bca96facfa5b"
+    },
+    {
+      "path": "reports/phase9/person4_governance/service_health_final.json",
+      "bytes": 658,
+      "sha256": "3613edb1d6ed561aae5f952eb46493f06348d8308f57eac594c70640ad2da1f3"
+    },
+    {
+      "path": "reports/phase9/person4_governance/TECHNICAL_RESOLUTION_REPORT.md",
+      "bytes": 6179,
+      "sha256": "d44a4a8c8d8b787ef228ac294d8003958ddf9551ae165c239087a2a6150d3957"
+    },
+    {
+      "path": "reports/phase9/person4_governance/test_counts.json",
+      "bytes": 944,
+      "sha256": "8146a728d674174b4c759af9bf5361e950f3f8f77203e8003ff899e46daed36e"
+    },
+    {
+      "path": "reports/phase9/person4_governance/ui_verification.json",
+      "bytes": 552,
+      "sha256": "dd3f23bcbbb213c0a28b90dfabeda75597ffdafbabcd02124efc5515f5e366fb"
+    },
+    {
+      "path": "reports/phase9/person4_governance/screenshots/01_governance_model_card.png",
+      "bytes": 75202,
+      "sha256": "2830f5b6fd7b32bee4051aee365da2c18d5f03c14f085fded7cad063380ffb5f"
+    },
+    {
+      "path": "reports/phase9/person4_governance/screenshots/02_live_metrics.png",
+      "bytes": 190248,
+      "sha256": "f6f44f07d0ceb97f6e73d0684e5223daf82c03cb3b431e9ba7d13e19b309e83b"
+    },
+    {
+      "path": "reports/phase9/person4_governance/screenshots/03_lifecycle_and_approval.png",
+      "bytes": 75733,
+      "sha256": "c09fcda277b9015e0db06da9ef737c6ca676fde2f654407d087f098aa42ed95a"
+    },
+    {
+      "path": "reports/phase9/person4_governance/screenshots/04_governance_document.png",
+      "bytes": 60981,
+      "sha256": "84b3e08947f5a1b2db4455d3e72c18b8f0f5081809beba24f850105e4e97c476"
+    }
+  ]
+}

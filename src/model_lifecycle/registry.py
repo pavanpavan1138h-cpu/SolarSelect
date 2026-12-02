@@ -180,8 +180,9 @@ class LifecycleRegistry:
 
     # ------------------------------------------------------------------ smoke reference
     def _smoke_frame(self):
+        from src.model_lifecycle.csv_compat import read_phase5_csv
         n = self.policy["promotion"]["serving_smoke_rows"]
-        return pd.read_csv(self.root / SMOKE_FILE, nrows=n)[self.names]
+        return read_phase5_csv(self.root / SMOKE_FILE, nrows=n)[self.names]
 
     def _write_smoke(self, version, raw):
         frame = self._smoke_frame()
@@ -322,6 +323,8 @@ class LifecycleRegistry:
     # ------------------------------------------------------------------ promotion, rollback
     def promote(self, version, approved_by):
         version = str(version)
+        from governance.controls import protected_guard
+        protected_guard(self, 'promote', version, approved_by)
         if self.policy["promotion"]["require_named_approver"] and not (approved_by or "").strip():
             raise LifecycleError("promotion requires a named approver")
         info = self.version_info(version)
@@ -345,6 +348,8 @@ class LifecycleRegistry:
         return {"promoted": version, "previous": current, "ledger_seq": event["seq"]}
 
     def rollback(self, approved_by, reason, to_version=None):
+        from governance.controls import protected_guard
+        protected_guard(self, 'rollback', str(to_version or self.ledger.desired_production()[1] or 'none'), approved_by)
         if not (approved_by or "").strip() or not (reason or "").strip():
             raise LifecycleError("rollback requires an approver and a reason")
         current, previous, _ = self.ledger.desired_production()

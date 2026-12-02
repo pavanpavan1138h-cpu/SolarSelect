@@ -1,0 +1,1801 @@
+{
+  "generated_at_utc": "2026-12-02T07:57:19.847080+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "libraries": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "mlflow": "3.18.0",
+      "skops": "0.16.0",
+      "joblib": "1.5.2"
+    }
+  },
+  "method": "Read-only scoring of original held-out files; impurity importance and pipeline coefficients; no fitting.",
+  "bias_convention": "actual minus predicted; negative means overprediction",
+  "features": [
+    {
+      "position": 1,
+      "name": "kWp",
+      "type": "double",
+      "unit": "kWp",
+      "availability": "Static Metadata"
+    },
+    {
+      "position": 2,
+      "name": "lat",
+      "type": "double",
+      "unit": "Degrees South",
+      "availability": "Static Metadata"
+    },
+    {
+      "position": 3,
+      "name": "Lon",
+      "type": "double",
+      "unit": "Degrees East",
+      "availability": "Static Metadata"
+    },
+    {
+      "position": 4,
+      "name": "day_of_year",
+      "type": "long",
+      "unit": "1-366",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 5,
+      "name": "month",
+      "type": "long",
+      "unit": "1-12",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 6,
+      "name": "day_of_week",
+      "type": "long",
+      "unit": "0-6",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 7,
+      "name": "is_weekend",
+      "type": "long",
+      "unit": "Binary (0/1)",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 8,
+      "name": "sin_doy",
+      "type": "double",
+      "unit": "[-1, 1]",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 9,
+      "name": "cos_doy",
+      "type": "double",
+      "unit": "[-1, 1]",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 10,
+      "name": "sin_month",
+      "type": "double",
+      "unit": "[-1, 1]",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 11,
+      "name": "cos_month",
+      "type": "double",
+      "unit": "[-1, 1]",
+      "availability": "Deterministic Calendar"
+    },
+    {
+      "position": 12,
+      "name": "solar_declination_deg",
+      "type": "double",
+      "unit": "Degrees",
+      "availability": "Deterministic Astronomical"
+    },
+    {
+      "position": 13,
+      "name": "solar_noon_elevation_deg",
+      "type": "double",
+      "unit": "Degrees",
+      "availability": "Deterministic Astronomical"
+    },
+    {
+      "position": 14,
+      "name": "solar_noon_zenith_deg",
+      "type": "double",
+      "unit": "Degrees",
+      "availability": "Deterministic Astronomical"
+    },
+    {
+      "position": 15,
+      "name": "daylight_hours",
+      "type": "double",
+      "unit": "Hours",
+      "availability": "Deterministic Astronomical"
+    },
+    {
+      "position": 16,
+      "name": "extraterrestrial_radiation_h0",
+      "type": "double",
+      "unit": "kWh / m2 / day",
+      "availability": "Deterministic Astronomical"
+    },
+    {
+      "position": 17,
+      "name": "has_valid_lag1",
+      "type": "long",
+      "unit": "Binary (0/1)",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 18,
+      "name": "lag1_daily_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 19,
+      "name": "lag2_daily_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 48h)"
+    },
+    {
+      "position": 20,
+      "name": "lag7_daily_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 168h)"
+    },
+    {
+      "position": 21,
+      "name": "rolling_mean_7d_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 22,
+      "name": "rolling_std_7d_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 23,
+      "name": "rolling_mean_14d_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 24,
+      "name": "rolling_mean_30d_yield",
+      "type": "double",
+      "unit": "kWh / kWp / day",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 25,
+      "name": "lag1_temp_mean",
+      "type": "double",
+      "unit": "\u00b0C",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 26,
+      "name": "lag1_temp_max",
+      "type": "double",
+      "unit": "\u00b0C",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 27,
+      "name": "lag1_temp_min",
+      "type": "double",
+      "unit": "\u00b0C",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 28,
+      "name": "lag1_temp_range",
+      "type": "double",
+      "unit": "\u00b0C",
+      "availability": "Historical (tau >= 24h)"
+    },
+    {
+      "position": 29,
+      "name": "lag1_rh_mean",
+      "type": "double",
+      "unit": "%",
+      "availability": "Historical (tau >= 24h)"
+    }
+  ],
+  "models": [
+    {
+      "cohort": "peer_cohort",
+      "algorithm": "ExtraTrees",
+      "frozen_artifact": "models/phase5/final/peer_cohort/final_extra_trees.joblib",
+      "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+      "dvc_md5": "420ea113a69405396faab910e25a04a5",
+      "reference_file": "data/processed/unisolar/peer_cohort/test.csv",
+      "reference_sha256": "64a404afcd3ad819cf6d3d69611c87ff3ab5880d2809a33900e00946f7b8b018",
+      "feature_count": 29,
+      "features_match": true,
+      "preprocessing": "Direct numeric DataFrame to ExtraTrees; no internal scaler. Historical features are prepared upstream.",
+      "units": "kWh/kWp/day",
+      "measured_metrics": {
+        "rows": 1128,
+        "mae": 0.9049679701742344,
+        "rmse": 1.070044738663775,
+        "r2": 0.257957339502925,
+        "bias_actual_minus_predicted": -0.10356736476879873
+      },
+      "recorded_metrics": {
+        "mae": 0.905,
+        "rmse": 1.07,
+        "r2": 0.258,
+        "bias": -0.1036,
+        "mae_pct_mean": 30.85
+      },
+      "per_site": [
+        {
+          "site": "15",
+          "capacity_kwp": 94.24,
+          "rows": 51,
+          "mae": 0.8446018480122482,
+          "rmse": 1.0059587857744312,
+          "r2": 0.22852207477282005,
+          "bias_actual_minus_predicted": -0.11902641244044414
+        },
+        {
+          "site": "16",
+          "capacity_kwp": 30.0,
+          "rows": 44,
+          "mae": 0.5203943686514785,
+          "rmse": 0.6300474466708136,
+          "r2": 0.10586622527494405,
+          "bias_actual_minus_predicted": -0.2651296232665109
+        },
+        {
+          "site": "17",
+          "capacity_kwp": 45.26,
+          "rows": 53,
+          "mae": 0.9807651744721332,
+          "rmse": 1.1383235663967175,
+          "r2": 0.16563246637539164,
+          "bias_actual_minus_predicted": -0.050299983123441555
+        },
+        {
+          "site": "18",
+          "capacity_kwp": 167.97,
+          "rows": 53,
+          "mae": 1.0825185245196374,
+          "rmse": 1.2420585506321573,
+          "r2": 0.17044136444602687,
+          "bias_actual_minus_predicted": 0.021425695063514483
+        },
+        {
+          "site": "20",
+          "capacity_kwp": 77.22,
+          "rows": 53,
+          "mae": 1.0937376452930017,
+          "rmse": 1.2480288920282918,
+          "r2": 0.1597133787481254,
+          "bias_actual_minus_predicted": 0.010049240269878294
+        },
+        {
+          "site": "21",
+          "capacity_kwp": 39.27,
+          "rows": 51,
+          "mae": 0.9855484617333294,
+          "rmse": 1.1524347567613134,
+          "r2": 0.20548799664071826,
+          "bias_actual_minus_predicted": -0.09509978142166191
+        },
+        {
+          "site": "22",
+          "capacity_kwp": 72.27,
+          "rows": 52,
+          "mae": 0.9334966894307997,
+          "rmse": 1.103533886978889,
+          "r2": 0.23551476056968035,
+          "bias_actual_minus_predicted": -0.08412993805833326
+        },
+        {
+          "site": "23",
+          "capacity_kwp": 58.9,
+          "rows": 52,
+          "mae": 0.9321432112538269,
+          "rmse": 1.0972107042257184,
+          "r2": 0.19303864597910125,
+          "bias_actual_minus_predicted": -0.0831868348705167
+        },
+        {
+          "site": "25",
+          "capacity_kwp": 384.12,
+          "rows": 51,
+          "mae": 1.043266672915462,
+          "rmse": 1.1850762421489174,
+          "r2": 0.16973422787743353,
+          "bias_actual_minus_predicted": 0.03877996279793801
+        },
+        {
+          "site": "26",
+          "capacity_kwp": 38.94,
+          "rows": 52,
+          "mae": 0.9047916846526849,
+          "rmse": 1.059291970340885,
+          "r2": 0.23905095021553968,
+          "bias_actual_minus_predicted": -0.09316820608775604
+        },
+        {
+          "site": "27",
+          "capacity_kwp": 539.8,
+          "rows": 51,
+          "mae": 0.6184849747153462,
+          "rmse": 0.7774862009827317,
+          "r2": 0.08869051327516964,
+          "bias_actual_minus_predicted": -0.36087578115485913
+        },
+        {
+          "site": "30",
+          "capacity_kwp": 42.16,
+          "rows": 50,
+          "mae": 0.9460288326882749,
+          "rmse": 1.103836036785156,
+          "r2": 0.12334195148199412,
+          "bias_actual_minus_predicted": -0.13597551581893022
+        },
+        {
+          "site": "31",
+          "capacity_kwp": 76.23,
+          "rows": 53,
+          "mae": 1.0330764972993423,
+          "rmse": 1.1813055105297279,
+          "r2": 0.13129132431349344,
+          "bias_actual_minus_predicted": -0.016044187496841816
+        },
+        {
+          "site": "32",
+          "capacity_kwp": 35.64,
+          "rows": 51,
+          "mae": 0.7914851845150046,
+          "rmse": 0.9346431063976559,
+          "r2": 0.17852658773865626,
+          "bias_actual_minus_predicted": -0.16074963433835274
+        },
+        {
+          "site": "33",
+          "capacity_kwp": 87.78,
+          "rows": 49,
+          "mae": 0.9179279711532489,
+          "rmse": 1.0855536676755688,
+          "r2": 0.20272233906064852,
+          "bias_actual_minus_predicted": -0.0857477576576986
+        },
+        {
+          "site": "34",
+          "capacity_kwp": 21.39,
+          "rows": 49,
+          "mae": 0.9247579674318473,
+          "rmse": 1.0834464336446035,
+          "r2": 0.15491060289493164,
+          "bias_actual_minus_predicted": -0.05934649869325549
+        },
+        {
+          "site": "35",
+          "capacity_kwp": 29.45,
+          "rows": 52,
+          "mae": 0.9694777997035824,
+          "rmse": 1.1278345528398586,
+          "r2": 0.17317448477046893,
+          "bias_actual_minus_predicted": -0.05714991739785936
+        },
+        {
+          "site": "36",
+          "capacity_kwp": 49.83,
+          "rows": 51,
+          "mae": 0.9654176675761006,
+          "rmse": 1.1318787837162188,
+          "r2": 0.20869494455552473,
+          "bias_actual_minus_predicted": -0.09415359483899308
+        },
+        {
+          "site": "37",
+          "capacity_kwp": 51.15,
+          "rows": 53,
+          "mae": 0.8762292058796725,
+          "rmse": 1.0392767793982691,
+          "r2": 0.17279124938765256,
+          "bias_actual_minus_predicted": -0.1220147262863689
+        },
+        {
+          "site": "38",
+          "capacity_kwp": 56.76,
+          "rows": 53,
+          "mae": 0.9622161299476,
+          "rmse": 1.1208716741277442,
+          "r2": 0.19119635086851283,
+          "bias_actual_minus_predicted": -0.06896210760756692
+        },
+        {
+          "site": "39",
+          "capacity_kwp": 47.74,
+          "rows": 52,
+          "mae": 0.698568093721467,
+          "rmse": 0.8409943439844404,
+          "r2": 0.11502625334190553,
+          "bias_actual_minus_predicted": -0.22811567262959576
+        },
+        {
+          "site": "40",
+          "capacity_kwp": 84.81,
+          "rows": 52,
+          "mae": 0.8136692871057603,
+          "rmse": 0.9631270257207771,
+          "r2": 0.1562005481750689,
+          "bias_actual_minus_predicted": -0.20295444452394648
+        }
+      ],
+      "capacity_groups": [
+        {
+          "bucket": "medium_21.39_to_100",
+          "rows": 973,
+          "mae": 0.9030637764931392,
+          "rmse": 1.0668017450382692,
+          "r2": 0.24477993744258641,
+          "bias_actual_minus_predicted": -0.10435011568485943
+        },
+        {
+          "bucket": "large_gt_100",
+          "rows": 155,
+          "mae": 0.9169213924433034,
+          "rmse": 1.0901820374869051,
+          "r2": 0.3282533141299795,
+          "bias_actual_minus_predicted": -0.0986537090183014
+        }
+      ],
+      "explainability": {
+        "method": "Mean decrease in impurity; biased by correlated/continuous predictors; not causal.",
+        "ranking": [
+          {
+            "feature": "rolling_mean_14d_yield",
+            "importance": 0.10077296598724889
+          },
+          {
+            "feature": "rolling_mean_30d_yield",
+            "importance": 0.10014542680053246
+          },
+          {
+            "feature": "cos_month",
+            "importance": 0.08756208586038117
+          },
+          {
+            "feature": "solar_noon_zenith_deg",
+            "importance": 0.0839972464772603
+          },
+          {
+            "feature": "daylight_hours",
+            "importance": 0.07341037322921905
+          },
+          {
+            "feature": "solar_noon_elevation_deg",
+            "importance": 0.06531728219024432
+          },
+          {
+            "feature": "solar_declination_deg",
+            "importance": 0.053179367823973894
+          },
+          {
+            "feature": "extraterrestrial_radiation_h0",
+            "importance": 0.05094264383470691
+          },
+          {
+            "feature": "cos_doy",
+            "importance": 0.04697081062560762
+          },
+          {
+            "feature": "lag1_rh_mean",
+            "importance": 0.03398998920559064
+          },
+          {
+            "feature": "lag1_temp_min",
+            "importance": 0.033631669550411226
+          },
+          {
+            "feature": "lag1_temp_max",
+            "importance": 0.028273016758782188
+          },
+          {
+            "feature": "lag1_temp_mean",
+            "importance": 0.027067360665976755
+          },
+          {
+            "feature": "rolling_mean_7d_yield",
+            "importance": 0.025671295543620673
+          },
+          {
+            "feature": "day_of_week",
+            "importance": 0.02394712710193882
+          },
+          {
+            "feature": "sin_doy",
+            "importance": 0.022686771714241074
+          },
+          {
+            "feature": "lag1_temp_range",
+            "importance": 0.022167968750770553
+          },
+          {
+            "feature": "lag7_daily_yield",
+            "importance": 0.022080571583533454
+          },
+          {
+            "feature": "lag1_daily_yield",
+            "importance": 0.01829568626956196
+          },
+          {
+            "feature": "day_of_year",
+            "importance": 0.017854870293380797
+          },
+          {
+            "feature": "is_weekend",
+            "importance": 0.013460738696151121
+          },
+          {
+            "feature": "lag2_daily_yield",
+            "importance": 0.012866768588703097
+          },
+          {
+            "feature": "sin_month",
+            "importance": 0.010351460146867381
+          },
+          {
+            "feature": "month",
+            "importance": 0.008566423208964325
+          },
+          {
+            "feature": "rolling_std_7d_yield",
+            "importance": 0.007868394180102151
+          },
+          {
+            "feature": "has_valid_lag1",
+            "importance": 0.006154584055196813
+          },
+          {
+            "feature": "kWp",
+            "importance": 0.002767100857032594
+          },
+          {
+            "feature": "lat",
+            "importance": 0.0
+          },
+          {
+            "feature": "Lon",
+            "importance": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "full_cohort",
+      "algorithm": "ElasticNet",
+      "frozen_artifact": "models/phase5/final/full_cohort/final_elastic_net.joblib",
+      "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+      "dvc_md5": "2ea38e4cca315095f76e07d63c4c2064",
+      "reference_file": "data/processed/unisolar/test.csv",
+      "reference_sha256": "0e0c208ea9173352b3f8ff32857ce9a38ddbd8d0d73c0c65eb0837375b0a4e25",
+      "feature_count": 29,
+      "features_match": true,
+      "preprocessing": "ElasticNet",
+      "units": "kWh/kWp/day",
+      "measured_metrics": {
+        "rows": 1232,
+        "mae": 1.116020982276195,
+        "rmse": 1.9461600651800934,
+        "r2": 0.741614056199897,
+        "bias_actual_minus_predicted": -0.3274002544713195
+      },
+      "recorded_metrics": {
+        "mae": 1.1463,
+        "rmse": 1.9494,
+        "r2": 0.7407,
+        "bias": -0.3144,
+        "mae_pct_mean": 30.86
+      },
+      "per_site": [
+        {
+          "site": "15",
+          "capacity_kwp": 94.24,
+          "rows": 51,
+          "mae": 0.8029021978684001,
+          "rmse": 1.0183707077966622,
+          "r2": 0.20936702128864626,
+          "bias_actual_minus_predicted": -0.3006195824195322
+        },
+        {
+          "site": "16",
+          "capacity_kwp": 30.0,
+          "rows": 44,
+          "mae": 0.49204544186338345,
+          "rmse": 0.5904501766059177,
+          "r2": 0.21472367910240464,
+          "bias_actual_minus_predicted": -0.035327588903753544
+        },
+        {
+          "site": "17",
+          "capacity_kwp": 45.26,
+          "rows": 53,
+          "mae": 0.9126196127246474,
+          "rmse": 1.125404963893498,
+          "r2": 0.18446313854336427,
+          "bias_actual_minus_predicted": -0.21594886513870012
+        },
+        {
+          "site": "18",
+          "capacity_kwp": 167.97,
+          "rows": 53,
+          "mae": 1.0043848270159106,
+          "rmse": 1.2264110340456529,
+          "r2": 0.19121134795356176,
+          "bias_actual_minus_predicted": -0.27758687661372233
+        },
+        {
+          "site": "19",
+          "capacity_kwp": 34.32,
+          "rows": 52,
+          "mae": 6.359770393828492,
+          "rmse": 7.811189925085035,
+          "r2": -0.03962194923433526,
+          "bias_actual_minus_predicted": -3.4009451665774084
+        },
+        {
+          "site": "20",
+          "capacity_kwp": 77.22,
+          "rows": 53,
+          "mae": 1.0118375296100481,
+          "rmse": 1.224634117088934,
+          "r2": 0.19092109391357914,
+          "bias_actual_minus_predicted": -0.23243394872755502
+        },
+        {
+          "site": "21",
+          "capacity_kwp": 39.27,
+          "rows": 51,
+          "mae": 0.9373269781747318,
+          "rmse": 1.158677366837768,
+          "r2": 0.19685711835953668,
+          "bias_actual_minus_predicted": -0.2803955723872436
+        },
+        {
+          "site": "22",
+          "capacity_kwp": 72.27,
+          "rows": 52,
+          "mae": 0.8778728829054502,
+          "rmse": 1.1001044802727484,
+          "r2": 0.24025889596132322,
+          "bias_actual_minus_predicted": -0.2601004878152001
+        },
+        {
+          "site": "23",
+          "capacity_kwp": 58.9,
+          "rows": 52,
+          "mae": 0.8969321927103565,
+          "rmse": 1.0933626295268855,
+          "r2": 0.1986889778323513,
+          "bias_actual_minus_predicted": -0.2621732073449049
+        },
+        {
+          "site": "24",
+          "capacity_kwp": 40.26,
+          "rows": 52,
+          "mae": 1.8126888924430655,
+          "rmse": 2.233433185616358,
+          "r2": 0.08834518093660815,
+          "bias_actual_minus_predicted": 0.009174270649522706
+        },
+        {
+          "site": "25",
+          "capacity_kwp": 384.12,
+          "rows": 51,
+          "mae": 0.9440642853063154,
+          "rmse": 1.1463339425501957,
+          "r2": 0.22313267599986242,
+          "bias_actual_minus_predicted": -0.19117429892847873
+        },
+        {
+          "site": "26",
+          "capacity_kwp": 38.94,
+          "rows": 52,
+          "mae": 0.8451331782694699,
+          "rmse": 1.0605549253999336,
+          "r2": 0.23723536511134435,
+          "bias_actual_minus_predicted": -0.2689354781214051
+        },
+        {
+          "site": "27",
+          "capacity_kwp": 539.8,
+          "rows": 51,
+          "mae": 0.5440212934369819,
+          "rmse": 0.6806714793323787,
+          "r2": 0.3015173560965657,
+          "bias_actual_minus_predicted": -0.046176216817235785
+        },
+        {
+          "site": "30",
+          "capacity_kwp": 42.16,
+          "rows": 50,
+          "mae": 0.876830461488771,
+          "rmse": 1.0612577105058274,
+          "r2": 0.18966834437785374,
+          "bias_actual_minus_predicted": -0.1575351639924527
+        },
+        {
+          "site": "31",
+          "capacity_kwp": 76.23,
+          "rows": 53,
+          "mae": 0.951371627573797,
+          "rmse": 1.1467539722124043,
+          "r2": 0.18136519454832267,
+          "bias_actual_minus_predicted": -0.16062926937109737
+        },
+        {
+          "site": "32",
+          "capacity_kwp": 35.64,
+          "rows": 51,
+          "mae": 0.7161160302920067,
+          "rmse": 0.875076080833299,
+          "r2": 0.27989881833851427,
+          "bias_actual_minus_predicted": -0.17440663500605913
+        },
+        {
+          "site": "33",
+          "capacity_kwp": 87.78,
+          "rows": 49,
+          "mae": 0.8600559101807388,
+          "rmse": 1.0651273847506568,
+          "r2": 0.23244395032861276,
+          "bias_actual_minus_predicted": -0.22785754711629466
+        },
+        {
+          "site": "34",
+          "capacity_kwp": 21.39,
+          "rows": 49,
+          "mae": 0.859903534590377,
+          "rmse": 1.0277220206229993,
+          "r2": 0.23960528739393117,
+          "bias_actual_minus_predicted": -0.19007192511278856
+        },
+        {
+          "site": "35",
+          "capacity_kwp": 29.45,
+          "rows": 52,
+          "mae": 0.9188660114700069,
+          "rmse": 1.1058859791941587,
+          "r2": 0.2050427349076488,
+          "bias_actual_minus_predicted": -0.17663805153550896
+        },
+        {
+          "site": "36",
+          "capacity_kwp": 49.83,
+          "rows": 51,
+          "mae": 0.9136367734853389,
+          "rmse": 1.1339119645869593,
+          "r2": 0.20584956690757417,
+          "bias_actual_minus_predicted": -0.2784239439212999
+        },
+        {
+          "site": "37",
+          "capacity_kwp": 51.15,
+          "rows": 53,
+          "mae": 0.8142817268073623,
+          "rmse": 1.0045333797910634,
+          "r2": 0.22717454687264038,
+          "bias_actual_minus_predicted": -0.21181755981183675
+        },
+        {
+          "site": "38",
+          "capacity_kwp": 56.76,
+          "rows": 53,
+          "mae": 0.9041801449374433,
+          "rmse": 1.1101419762431843,
+          "r2": 0.2066070036352673,
+          "bias_actual_minus_predicted": -0.2485829351559712
+        },
+        {
+          "site": "39",
+          "capacity_kwp": 47.74,
+          "rows": 52,
+          "mae": 0.6438535039786359,
+          "rmse": 0.7937418104370394,
+          "r2": 0.2116796240047315,
+          "bias_actual_minus_predicted": -0.025075499121385847
+        },
+        {
+          "site": "40",
+          "capacity_kwp": 84.81,
+          "rows": 52,
+          "mae": 0.7348265891606699,
+          "rmse": 0.9167120425034646,
+          "r2": 0.2355695592039222,
+          "bias_actual_minus_predicted": -0.1773336383871647
+        }
+      ],
+      "capacity_groups": [
+        {
+          "bucket": "medium_21.39_to_100",
+          "rows": 1077,
+          "mae": 1.1567438159856274,
+          "rmse": 2.0431474890857415,
+          "r2": 0.745587876371239,
+          "bias_actual_minus_predicted": -0.34961943616073066
+        },
+        {
+          "bucket": "large_gt_100",
+          "rows": 155,
+          "mae": 0.833062969985493,
+          "rmse": 1.0483892622196684,
+          "r2": 0.3787697188669892,
+          "bias_actual_minus_predicted": -0.1730127791197337
+        }
+      ],
+      "explainability": {
+        "method": "Signed coefficients in the actual estimator feature space; magnitude depends on scale and correlations. Not causal.",
+        "ranking": [
+          {
+            "feature": "rolling_mean_30d_yield",
+            "coefficient": 0.8476426862907935
+          },
+          {
+            "feature": "lag1_daily_yield",
+            "coefficient": 0.1242105558901837
+          },
+          {
+            "feature": "rolling_std_7d_yield",
+            "coefficient": 0.09991873863400276
+          },
+          {
+            "feature": "lag1_temp_max",
+            "coefficient": -0.046000317904449396
+          },
+          {
+            "feature": "rolling_mean_14d_yield",
+            "coefficient": 0.04343349532305478
+          },
+          {
+            "feature": "lag1_temp_min",
+            "coefficient": -0.04155787941248826
+          },
+          {
+            "feature": "lag1_rh_mean",
+            "coefficient": -0.026901032617146464
+          },
+          {
+            "feature": "lag1_temp_mean",
+            "coefficient": -0.018742270346100567
+          },
+          {
+            "feature": "day_of_week",
+            "coefficient": 0.01819184010705938
+          },
+          {
+            "feature": "solar_declination_deg",
+            "coefficient": -0.015054107239434148
+          },
+          {
+            "feature": "lag7_daily_yield",
+            "coefficient": -0.008073959167050499
+          },
+          {
+            "feature": "day_of_year",
+            "coefficient": -0.0005875282509299525
+          },
+          {
+            "feature": "solar_noon_elevation_deg",
+            "coefficient": 9.005557898893609e-05
+          },
+          {
+            "feature": "kWp",
+            "coefficient": -6.591551961802285e-05
+          },
+          {
+            "feature": "solar_noon_zenith_deg",
+            "coefficient": -2.731063712632278e-07
+          },
+          {
+            "feature": "lat",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "Lon",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "month",
+            "coefficient": -0.0
+          },
+          {
+            "feature": "is_weekend",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "sin_doy",
+            "coefficient": -0.0
+          },
+          {
+            "feature": "cos_doy",
+            "coefficient": -0.0
+          },
+          {
+            "feature": "sin_month",
+            "coefficient": -0.0
+          },
+          {
+            "feature": "cos_month",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "daylight_hours",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "extraterrestrial_radiation_h0",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "has_valid_lag1",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "lag2_daily_yield",
+            "coefficient": 0.0
+          },
+          {
+            "feature": "rolling_mean_7d_yield",
+            "coefficient": -0.0
+          },
+          {
+            "feature": "lag1_temp_range",
+            "coefficient": 0.0
+          }
+        ],
+        "pipeline_steps": [
+          {
+            "name": "estimator",
+            "class": "ElasticNet"
+          }
+        ]
+      }
+    }
+  ],
+  "databases": [
+    {
+      "file": "mlflow.db",
+      "sha256": "ca6aef84795b5a262b4df1733e8149e390e18811aab2e80a430a66756a21d67d",
+      "models": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "version": "1",
+          "run_id": "4b451f68e1c04de49875b095a4defd40",
+          "source": "models:/m-0fd6281417054bf385101d2a68c3f6a5",
+          "status": "READY"
+        },
+        {
+          "name": "SolarSelect-Yield-FullCohort",
+          "version": "1",
+          "run_id": "9aad1c6a87414b9ca4277d777d9ea8f1",
+          "source": "models:/m-e43cb55171ca47238eeb66f47dab0b2d",
+          "status": "READY"
+        }
+      ],
+      "aliases": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "alias": "champion",
+          "version": "1"
+        },
+        {
+          "name": "SolarSelect-Yield-FullCohort",
+          "alias": "campus-tracking-conditional",
+          "version": "1"
+        }
+      ],
+      "access": "sqlite mode=ro immutable=1"
+    },
+    {
+      "file": ".person2-local/registry/mlflow.db",
+      "sha256": "ca6aef84795b5a262b4df1733e8149e390e18811aab2e80a430a66756a21d67d",
+      "models": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "version": "1",
+          "run_id": "4b451f68e1c04de49875b095a4defd40",
+          "source": "models:/m-0fd6281417054bf385101d2a68c3f6a5",
+          "status": "READY"
+        },
+        {
+          "name": "SolarSelect-Yield-FullCohort",
+          "version": "1",
+          "run_id": "9aad1c6a87414b9ca4277d777d9ea8f1",
+          "source": "models:/m-e43cb55171ca47238eeb66f47dab0b2d",
+          "status": "READY"
+        }
+      ],
+      "aliases": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "alias": "champion",
+          "version": "1"
+        },
+        {
+          "name": "SolarSelect-Yield-FullCohort",
+          "alias": "campus-tracking-conditional",
+          "version": "1"
+        }
+      ],
+      "access": "sqlite mode=ro immutable=1"
+    },
+    {
+      "file": "model_registry/lifecycle.db",
+      "sha256": "cabf591fc5acb5ce1c169d69f388bf3c18442af92faaf806bdbc9fe1c0c00bbb",
+      "models": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "version": "1",
+          "run_id": "33d1308a2b384d3f816057accc8ec059",
+          "source": "models:/m-39611cc16b604491a7096956b4751bb4",
+          "status": "READY"
+        },
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "version": "2",
+          "run_id": "3030cd0683ae4ddaa1a21a7db18d5f14",
+          "source": "models:/m-32d69c7f47924db9842adb740e470b0e",
+          "status": "READY"
+        }
+      ],
+      "aliases": [
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "alias": "production",
+          "version": "1"
+        },
+        {
+          "name": "SolarSelect-Yield-PeerCohort",
+          "alias": "validated",
+          "version": "2"
+        }
+      ],
+      "access": "sqlite mode=ro immutable=1"
+    }
+  ],
+  "lifecycle": {
+    "available": true,
+    "ledger_intact": true,
+    "pointer_verified": true,
+    "production_version": "1",
+    "versions": [
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "version": "1",
+        "stage": "production",
+        "evaluation_verdict": null
+      },
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "version": "2",
+        "stage": "validated",
+        "evaluation_verdict": "ACCEPT"
+      }
+    ],
+    "aliases": [
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "alias": "production",
+        "version": "1"
+      },
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "alias": "validated",
+        "version": "2"
+      }
+    ],
+    "recent_decisions": [
+      {
+        "seq": 1,
+        "ts": "2026-12-01T19:29:33+00:00",
+        "event": "BOOTSTRAPPED",
+        "version": "1"
+      },
+      {
+        "seq": 2,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "CANDIDATE_REGISTERED",
+        "version": "2"
+      },
+      {
+        "seq": 3,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "EVALUATED",
+        "version": "2"
+      },
+      {
+        "seq": 4,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "VALIDATED",
+        "version": "2"
+      }
+    ],
+    "ledger_entries": 4,
+    "genuine_store_mutated": false
+  },
+  "registered_signatures": [
+    {
+      "file": "model_registry/artifacts/models/m-32d69c7f47924db9842adb740e470b0e/artifacts/MLmodel",
+      "sha256": "329223bb4bd37f9b3bb55080afe1ade3038a589467531581644022c31a1b091b",
+      "run_id": "3030cd0683ae4ddaa1a21a7db18d5f14",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "model_registry/artifacts/models/m-39611cc16b604491a7096956b4751bb4/artifacts/MLmodel",
+      "sha256": "d6892a6c04c9832abae36cf5ddad64f76ab08be1435794b3783a591dc3a39acd",
+      "run_id": "33d1308a2b384d3f816057accc8ec059",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/1/models/m-55f57a15e99f4eca95f5cf5fe605f8ff/artifacts/MLmodel",
+      "sha256": "b9c6f00a349d77d8d34ddb0e601126b88b53583e5ba434e88c227698f6570878",
+      "run_id": "32dfb9e65d234fb29e4aee4b8c3eeb40",
+      "signature": {},
+      "feature_names_match": false,
+      "integer_feature_count": 0,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/1/models/m-a54988910ce742858c381682be71b3c6/artifacts/MLmodel",
+      "sha256": "daba0df19345ca3d68b5e40ebc21bac92f9a4a8ccedd69b4d488deb9a5a3f978",
+      "run_id": "20ca41fae1f842e69690f29814de9c2f",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/1/models/m-b21fc10a717041efb3b5c4c381694f40/artifacts/MLmodel",
+      "sha256": "451e0a6826fb50cb702352c896ffb88fb88a8dc3d1eba8f79d67e8786b2f6d97",
+      "run_id": "e994dfccfb4c46a6a4b03a49bd8ab382",
+      "signature": {},
+      "feature_names_match": false,
+      "integer_feature_count": 0,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/1/models/m-c3f2cef05d5c4e9ea5f12396ecaf5cf8/artifacts/MLmodel",
+      "sha256": "9be49f3453cd7101a36c5481c5ebc0778f6ca84e2e0681fc54284f488f9b2a88",
+      "run_id": "b8647afece6c46d88e842c0ab3a78a93",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-0671dd71fa2e4c37903f31d07b8a529f/artifacts/MLmodel",
+      "sha256": "92be2b2d1bc32d0d4e0248a817f8d5fef64a016909c26b480929195f450b2d70",
+      "run_id": "e1d880d78a89443b8035f80fb27311ef",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-0a582be6e1564ac89926cb45266a6df8/artifacts/MLmodel",
+      "sha256": "8b208017e7ddddd009ceb536903d0dacca10acf63326093706a2208826981608",
+      "run_id": "8091e4c3702f4063b8815eb1d75c0967",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-0fd6281417054bf385101d2a68c3f6a5/artifacts/MLmodel",
+      "sha256": "a1c1a4727a89118b4688c3456883992870e65b82ef573c4d658ee49b2affd97c",
+      "run_id": "4b451f68e1c04de49875b095a4defd40",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-12892bcd3ca34416a705fa72414bee45/artifacts/MLmodel",
+      "sha256": "87c09d4f29a7b2f868ee065af5263bcf450422bc84556aa8589c9cd421cecd80",
+      "run_id": "31e4acf7b342498f99dada2efa820236",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-13d80e767e264be695afd34aa23985c5/artifacts/MLmodel",
+      "sha256": "67f41f538f040d93f47c3227221c7f9a64802a641716cfe84697a86ab5459639",
+      "run_id": "78fb8d3c7c2e4040b59c7d88ff18f4cb",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-14a7955b05514b3ab650e672d48c2229/artifacts/MLmodel",
+      "sha256": "2cbf7e4228d4f87724072e9e043e50afba5b0011026829ca982c7b3060cdfcd0",
+      "run_id": "c89168bee8564437950c5edec832bbf4",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-159a1bb2e2e54c34b6b7e58ae730f0c7/artifacts/MLmodel",
+      "sha256": "63fd4bec3029fbb699f0d13e1a3ac4dd1ff16035ef16445f687e856db20eba7a",
+      "run_id": "d4dfff68110448c2bfe51e3a6f2b3c97",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-18c1a2b4da3849eda7fd82d6244f3404/artifacts/MLmodel",
+      "sha256": "1d46de00336f38e5b770d62020ceaadc95f69b43c2d51928e6afa302e9ce8002",
+      "run_id": "f713485663c44da2a002598f21c54e08",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-278e3517095b48e39cd7d37c7ad57c2b/artifacts/MLmodel",
+      "sha256": "33b2ea94480530ee827439f994c0faf5944fe65b99b0c8685c5665297704fc33",
+      "run_id": "cddca7d8968c4ba8873cfdbcecb9a935",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-278e4c0b987d445788c3ac36da568d87/artifacts/MLmodel",
+      "sha256": "49a2cfacc2173a6334fda4be5f3527956b6a571789ce77a33d97342b18583665",
+      "run_id": "7293328952a34a9bacec9300386cdf93",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-292ac6e08ac2403fa33f1493fd393a61/artifacts/MLmodel",
+      "sha256": "d626236d040f3b570dfebe1b02c4b14d669e1b67544683a9e57e46dbe5b82261",
+      "run_id": "e4701ba2981f402e8dc201365fcc7d08",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-348e565b24cc4065be202429c85c0f2e/artifacts/MLmodel",
+      "sha256": "831b39439cbdc8d3b1de739348438906f40e3f0a56e0755c7356082c5d011d11",
+      "run_id": "df84c4eb0eb745988e86b2d3cc748703",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-44e5a12abe194a3ebaa804d02d7dd856/artifacts/MLmodel",
+      "sha256": "f3ff141c1e6385fffd8c169dfff091718f75a03bf14a3df76c28544f8d4413c2",
+      "run_id": "0142eed1805f4779ac456f7c57ad41f4",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-59e7525851ca4213887daf500f8bd207/artifacts/MLmodel",
+      "sha256": "1b5f311ea4c11ca9ff0c9d305657fe0a98a4f41fa9012a9f2413a0c32fefa224",
+      "run_id": "d19e1103673b4fe385d152b6442f048e",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-63652cadd6b145259383767d6fb07a91/artifacts/MLmodel",
+      "sha256": "29e2c445efe12713651179baca2732c983ce4ebdeb653b0a1205d44e34063cc1",
+      "run_id": "8f4821c1d2744cb18667dc37ed4fd8a2",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-6c02485c27a8433f86faf00e52319e88/artifacts/MLmodel",
+      "sha256": "f795a04a74f8791082ddf360ee296c92f9b136b8e0cc41b11edece97d95fda29",
+      "run_id": "d4ee8c6d7ba04272a269da361be6d58f",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-6f5e0fbc427447a79a49a15ac0b99038/artifacts/MLmodel",
+      "sha256": "0dc0b8e8f31d6eec0faf0dda3a863d4347c80a68d124e6bd3420abb4ce650540",
+      "run_id": "03a7656067bb47edbe80efcf41c90560",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-7b66761594604e45bbc5f001958fc278/artifacts/MLmodel",
+      "sha256": "bafa1adc9693d658a5ffcfd226d84d9bee9c3e8053229a66f69d78f9f98fb1ae",
+      "run_id": "1957c7a06b054683ab586f3434af9366",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-8124cf3c0ac9434abfa13b7b75b1080b/artifacts/MLmodel",
+      "sha256": "d0c600131d0124ecfbff1b9928329f6b64f41cef52696ad9bef6312346099e37",
+      "run_id": "45623aba631a4131aac82e9702716ef0",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-a57d8c548c844eebbc648c7810b1d23b/artifacts/MLmodel",
+      "sha256": "0f87e70ad1fd5ecd21e6746ae6ca0c6758e34450ff403f8e393006c2247678db",
+      "run_id": "e0ba41feacb244bf910328e243d3df2c",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-b28c74d1226e465283e8b03e5996b641/artifacts/MLmodel",
+      "sha256": "fd0373e2a25926840a8423abbfbd9258e54802d303968e0db41ec8ce0de827c8",
+      "run_id": "f60b498fa1d44f26bff8e9f8df3ede9b",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-b51349626e634433aba66d798cde094e/artifacts/MLmodel",
+      "sha256": "3eb81603629099d8c3a40e2bd94960ed9169686575e1a440410da4b164a6620e",
+      "run_id": "ee2cb69d877847dd947fa1431ca88d9f",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-b739d94551d44bfc80166d89e93435f8/artifacts/MLmodel",
+      "sha256": "9634898e076b7a1b627de37ae36b29210332b2f34c89bf84165ae1c2b0f24582",
+      "run_id": "a82f30d4e3f449c28bb440fb9b6a9702",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-bbf635bda6cc4128929c81cc9ef24f0e/artifacts/MLmodel",
+      "sha256": "34ca07133a143d9c91a9c2654a77c9b0c8711f356188b9baf8314e4041fcacb0",
+      "run_id": "1a67031dc05b44f4888a029ef6ab5ffb",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-beaa23c5f4ee4a63bd75e6c5178b3157/artifacts/MLmodel",
+      "sha256": "6cc3c727c0bb75c6beac61cddbe4749a7a00d0261e64bc7fb9332488d6675d31",
+      "run_id": "8035ce4903ae4c7786ac3f13a3f7410f",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-cda627d2e42644fa83d35dd562c9dbb7/artifacts/MLmodel",
+      "sha256": "9cfeba9926b0a5c841bb4376c232a0b236c9dab6054be86245e616e4c83864b5",
+      "run_id": "b5adcbf847e0466785691a4c5cd8ec09",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-cdb1027eaffb434e9d02d1e4440d0400/artifacts/MLmodel",
+      "sha256": "10e16e2e130962b915fe06e65cd6faaaa6f2437a0a5344d2be36db16a4832d68",
+      "run_id": "8d79d97ee63d4e65b88b9bc52657abe9",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-d47faa8155654804a2f868a831927322/artifacts/MLmodel",
+      "sha256": "a343458977085de69ece36af78524ed25ee48810c32816ae13ff4a895828af67",
+      "run_id": "899d80906e614a8b910e8163f98f3f7b",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-deb5930b2ee64e7986110b7f9a6741f1/artifacts/MLmodel",
+      "sha256": "fb054b0347a6d29bc208e3b1c94c299b1f1657b8eb0a045158d7104b93ed7456",
+      "run_id": "6be627b92fac4283a91fa481eac5d410",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-e43cb55171ca47238eeb66f47dab0b2d/artifacts/MLmodel",
+      "sha256": "a1cb9a7fbf1d7c10c1bbcca8e4d74b01ab98ab9f75cf3ac27ceaab71b2cf37a3",
+      "run_id": "9aad1c6a87414b9ca4277d777d9ea8f1",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-e8707715a46b4c6ab4e84ff2f3647d40/artifacts/MLmodel",
+      "sha256": "2afc3407b7195b61246adbdcfb22cab2af770524547581c4820f441a86997060",
+      "run_id": "b7588fbc6c044fdcba6e5250ba78670e",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-efe7c0d5a4804222a7d8944d91ec3680/artifacts/MLmodel",
+      "sha256": "2eca352268ec60289d76d1db831d39874a00c67d51c05294adcc9f9746999f19",
+      "run_id": "e9ca3c97081c4f4db2a53ea267817a35",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-f21b777cd9d8443eab26e6ce72327b87/artifacts/MLmodel",
+      "sha256": "7f69217cd29bb1f33ff34bf4d536585d647b9a42bff1196c1f0282d8f545ce98",
+      "run_id": "413491114b654f89af7e5753e0f0cbf4",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": "mlruns/models/m-f29acf85ae46479da179c318b5e35415/artifacts/MLmodel",
+      "sha256": "8da051d90528333e2da28243184f44c395e07867332e30b2e8ac2bd4e8c88a48",
+      "run_id": "32bad19cdee743a08ea1e8a46e0f64da",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    },
+    {
+      "file": ".person2-local/registry/mlruns/models/m-0fd6281417054bf385101d2a68c3f6a5/artifacts/MLmodel",
+      "sha256": "a1c1a4727a89118b4688c3456883992870e65b82ef573c4d658ee49b2affd97c",
+      "run_id": "4b451f68e1c04de49875b095a4defd40",
+      "signature": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"kWp\", \"required\": true}, {\"type\": \"double\", \"name\": \"lat\", \"required\": true}, {\"type\": \"double\", \"name\": \"Lon\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_year\", \"required\": true}, {\"type\": \"long\", \"name\": \"month\", \"required\": true}, {\"type\": \"long\", \"name\": \"day_of_week\", \"required\": true}, {\"type\": \"long\", \"name\": \"is_weekend\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_doy\", \"required\": true}, {\"type\": \"double\", \"name\": \"sin_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"cos_month\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_declination_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_elevation_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"solar_noon_zenith_deg\", \"required\": true}, {\"type\": \"double\", \"name\": \"daylight_hours\", \"required\": true}, {\"type\": \"double\", \"name\": \"extraterrestrial_radiation_h0\", \"required\": true}, {\"type\": \"long\", \"name\": \"has_valid_lag1\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag2_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag7_daily_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_std_7d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_14d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"rolling_mean_30d_yield\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_mean\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_max\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_min\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_temp_range\", \"required\": true}, {\"type\": \"double\", \"name\": \"lag1_rh_mean\", \"required\": true}]",
+        "outputs": "[{\"type\": \"double\", \"name\": \"target_daily_yield\", \"required\": true}]",
+        "params": null
+      },
+      "feature_names_match": true,
+      "integer_feature_count": 5,
+      "flavors": [
+        "python_function",
+        "sklearn"
+      ]
+    }
+  ],
+  "authentic_smoke": {
+    "registered_input_sha256": "4768dfa8fd7de26bb377a44736cc9935e1a366c95ff011a736ee31513adba0c5",
+    "current_input_sha256": "4768dfa8fd7de26bb377a44736cc9935e1a366c95ff011a736ee31513adba0c5",
+    "native_parser_input_sha256": "31f66435d11faeef2baa3bc99e06a85d7d21a215d471ab0ceaa7b0889ebfff45",
+    "conversion": "Archived pandas FMA accumulation reproduced portably; original registered digest is still mandatory",
+    "input_hash_matches": true,
+    "frozen_vs_archived_registered_prediction_max_abs_diff": 1.3322676295501878e-15,
+    "strict_serving_check_bypassed": false
+  }
+}

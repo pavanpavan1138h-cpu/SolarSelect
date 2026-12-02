@@ -1,0 +1,3 @@
+Checking monitoring/configs/prometheus_alert_rules.yml
+  SUCCESS: 11 rules found
+

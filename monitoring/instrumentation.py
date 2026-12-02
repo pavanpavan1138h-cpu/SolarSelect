@@ -6,10 +6,14 @@ from monitoring.metrics import REGISTRY
 from monitoring.drift import FeatureWindow
 
 PREDICTION_VALUE_BUCKETS = (-1, 0, 1, 2, 3, 4, 5, 7.5, 10)
-GOVERNANCE_REJECTION_CODES = ("PREDICTION_PENDING_LAG_POLICY", "MODEL_VARIANT_NOT_ENABLED")
+GOVERNANCE_REJECTION_CODES = ("PREDICTION_PENDING_LAG_POLICY", "MODEL_VARIANT_NOT_ENABLED", "UNSUPPORTED_GEOGRAPHY")
 INPUT_REJECTION_CODES = ("VALIDATION_ERROR", "INVALID_MODEL_INPUT", "INVALID_ROOF_INPUT")
 
 DEFAULT_METRIC_DEFINITIONS = (
+    ("solarselect_release_rejections_total", "counter", "Controlled release authorization failures by bounded code."),
+    ("solarselect_governance_audit_failures_total", "counter", "Governance audit persistence failures."),
+    ("solarselect_governance_audit_intact", "gauge", "Private audit integrity at last governance-summary read."),
+    ("solarselect_release_authorization_configured", "gauge", "Release roster and policy review configured; not version approval."),
     ("solarselect_data_drift_mode", "gauge", "Latest evaluation data mode, one-hot bounded labels; LIVE requires operator traffic classification."),
     ("solarselect_observations_recorded_total", "counter", "Successfully persisted validated inference rows by bounded traffic mode."),
     ("solarselect_observation_failures_total", "counter", "Best-effort observation writes that failed without failing predictions."),

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "deployment_context": "local academic demonstration",
+  "protected_registry_directories": ["model_registry"],
+  "policy_review": {"reviewed_by": "TBD", "approved_policy_sha256": null, "reviewed_at": null},
+  "approvers": {},
+  "approval_records": {},
+  "owners": {
+    "data_and_model_owner": "Person 1 role; named accountable owner TBD",
+    "backend_and_drift": "Person 2 role",
+    "candidate_pipeline_and_deployment": "Person 3 role",
+    "governance_reviewer": "Person 4 role; independent sign-off TBD",
+    "release_approver": "TBD",
+    "legal_privacy_reviewer": "TBD",
+    "incident_commander": "TBD"
+  },
+  "gosl": {"status": "UNDEFINED", "acceptance_criteria": null},
+  "notice": "No real approval is supplied by this file. The protected registry is blocked from promotion/rollback until authorized OS identities, policy review and a version-bound unexpired approval are supplied by the project owner. This is a local OS/filesystem control, not remote authentication."
+}

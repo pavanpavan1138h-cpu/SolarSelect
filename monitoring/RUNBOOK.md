@@ -83,3 +83,12 @@ How alerts are evaluated today (read this first):
 ## PerformanceDegradation
 **Meaning:** live MAE is more than 25 % above the held-out reference (0.905). Needs actual yields; inert otherwise.
 **Respond:** review residuals by site/season and escalate to Person 1 for a governed retraining decision. Never auto-promote.
+# Person 4 audit alerts
+
+## governanceauditpersistencefailure
+
+Freeze model release attempts and inspect private audit storage availability, permissions and disk space. Preserve available records. A failed write is not a successfully recorded decision. Follow `docs/governance/person4/INCIDENT_MANAGEMENT_POLICY.md`; security/incident contacts remain TBD. Alert notification delivery is not configured.
+
+## governanceauditintegrityfailure
+
+Freeze releases and preserve the suspect chain, lifecycle head and independently retained copies. Never rewrite genuine history to repair a mismatch. The integrity gauge updates at the last governance-summary read, not continuously. Follow `docs/governance/person4/GOVERNANCE_AUDIT_TRAIL.md`. Independent audit anchoring and access protection are deployment requirements.

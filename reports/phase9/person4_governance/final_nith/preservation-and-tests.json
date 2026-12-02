@@ -1,0 +1,11 @@
+{
+  "protected_files_checked": 435,
+  "protected_files_changed": [],
+  "total_tests": 714,
+  "passed": 710,
+  "skipped": 4,
+  "failed": 0,
+  "governance_cases": 51,
+  "api_selection_cases": 129,
+  "source_zip_sha256": "a7cfe60642632b84d89863ac74c4d1fa0f03a740cad36dd9bc263291606e90de"
+}

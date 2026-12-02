@@ -1,8 +1,13 @@
 {
-  "title": "SolarSelect — MLOps & API Monitoring",
+  "title": "SolarSelect \u00e2\u20ac\u201d MLOps & API Monitoring",
   "uid": "solarselect-mon",
   "description": "Operational, API performance, ML model inference, and governance monitoring for SolarSelect (Prometheus datasource).",
-  "tags": ["solarselect", "mlops", "prometheus", "api"],
+  "tags": [
+    "solarselect",
+    "mlops",
+    "prometheus",
+    "api"
+  ],
   "timezone": "browser",
   "editable": false,
   "graphTooltip": 1,
@@ -33,7 +38,12 @@
       "id": 100,
       "type": "row",
       "title": "System Overview",
-      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 1},
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
@@ -41,8 +51,16 @@
       "type": "stat",
       "title": "Model Status",
       "description": "Readiness state of the SolarSelect inference model provider (1 = LOADED, 0 = UNAVAILABLE).",
-      "gridPos": {"x": 0, "y": 1, "w": 4, "h": 4},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -55,21 +73,51 @@
         "graphMode": "none",
         "justifyMode": "center",
         "textMode": "value",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
           "noValue": "UNKNOWN",
           "mappings": [
-            {"type": "value", "options": {"1": {"text": "LOADED", "color": "green", "index": 0}}},
-            {"type": "value", "options": {"0": {"text": "UNAVAILABLE", "color": "red", "index": 1}}}
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "LOADED",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            },
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "UNAVAILABLE",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "red", "value": null},
-              {"color": "green", "value": 1}
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
             ]
           }
         },
@@ -81,8 +129,16 @@
       "type": "stat",
       "title": "Total API Requests",
       "description": "Cumulative HTTP requests handled by the SolarSelect API since startup (excluding /metrics scrapes).",
-      "gridPos": {"x": 4, "y": 1, "w": 4, "h": 4},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -95,7 +151,13 @@
         "graphMode": "area",
         "justifyMode": "center",
         "textMode": "auto",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -103,7 +165,12 @@
           "decimals": 0,
           "thresholds": {
             "mode": "absolute",
-            "steps": [{"color": "blue", "value": null}]
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
           }
         },
         "overrides": []
@@ -114,8 +181,16 @@
       "type": "stat",
       "title": "Total Inferences",
       "description": "Cumulative row predictions completed across all model variants since startup.",
-      "gridPos": {"x": 8, "y": 1, "w": 4, "h": 4},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -128,7 +203,13 @@
         "graphMode": "area",
         "justifyMode": "center",
         "textMode": "auto",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -136,7 +217,12 @@
           "decimals": 0,
           "thresholds": {
             "mode": "absolute",
-            "steps": [{"color": "semi-dark-blue", "value": null}]
+            "steps": [
+              {
+                "color": "semi-dark-blue",
+                "value": null
+              }
+            ]
           }
         },
         "overrides": []
@@ -147,8 +233,16 @@
       "type": "stat",
       "title": "API Error Count",
       "description": "Cumulative API error responses since API start. Includes client input rejections (HTTP 422) and governance rejections (HTTP 409) as well as server errors (5xx); see the Governance section for the split. Resets when the API restarts.",
-      "gridPos": {"x": 12, "y": 1, "w": 4, "h": 4},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -161,7 +255,13 @@
         "graphMode": "none",
         "justifyMode": "center",
         "textMode": "auto",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -170,9 +270,18 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "green", "value": null},
-              {"color": "orange", "value": 1},
-              {"color": "red", "value": 10}
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
             ]
           }
         },
@@ -184,8 +293,16 @@
       "type": "table",
       "title": "Active Model Information",
       "description": "Identity, serving variant, and provenance source of the active model (long fingerprint hashes hidden).",
-      "gridPos": {"x": 16, "y": 1, "w": 8, "h": 4},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -227,7 +344,9 @@
         "cellHeight": "sm"
       },
       "fieldConfig": {
-        "defaults": {"noValue": "local-frozen"},
+        "defaults": {
+          "noValue": "local-frozen"
+        },
         "overrides": []
       }
     },
@@ -235,7 +354,12 @@
       "id": 200,
       "type": "row",
       "title": "API Performance",
-      "gridPos": {"x": 0, "y": 5, "w": 24, "h": 1},
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
@@ -243,8 +367,16 @@
       "type": "timeseries",
       "title": "HTTP Request Rate by Endpoint",
       "description": "Per-second HTTP request rate grouped by FastAPI route template (5m rate window).",
-      "gridPos": {"x": 0, "y": 6, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -253,13 +385,28 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "mean"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "reqps",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12, "showPoints": "auto"}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "auto"
+          }
         },
         "overrides": []
       }
@@ -269,8 +416,16 @@
       "type": "timeseries",
       "title": "HTTP Prediction Latency (p50 / p95 / p99)",
       "description": "Latency of POST /api/v1/predict (single-row) in milliseconds, matching the PredictLatencyP95High alert scope. Batch requests are far slower by design, so /api/v1/predict/batch is shown separately as p95 only. Series are suppressed when the 5m window has no samples (no NaN).",
-      "gridPos": {"x": 8, "y": 6, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 8,
+        "y": 6,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -294,14 +449,29 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
           "noValue": "Insufficient samples",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 8, "spanNulls": false}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "spanNulls": false
+          }
         },
         "overrides": []
       }
@@ -311,8 +481,16 @@
       "type": "bargauge",
       "title": "Total Requests by Endpoint",
       "description": "Cumulative request distribution across API routes since startup.",
-      "gridPos": {"x": 16, "y": 6, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 16,
+        "y": 6,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -325,7 +503,13 @@
         "orientation": "horizontal",
         "displayMode": "lcd",
         "showUnfilled": true,
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -334,7 +518,12 @@
           "min": 0,
           "thresholds": {
             "mode": "absolute",
-            "steps": [{"color": "blue", "value": null}]
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
           }
         },
         "overrides": []
@@ -345,8 +534,16 @@
       "type": "timeseries",
       "title": "HTTP Status Breakdown (2xx / 4xx / 5xx)",
       "description": "Request rate partitioned by HTTP status class.",
-      "gridPos": {"x": 0, "y": 13, "w": 12, "h": 6},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 6
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -355,18 +552,74 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "mean"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "reqps",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 15}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15
+          }
         },
         "overrides": [
-          {"matcher": {"id": "byName", "options": "2xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "green"}}]},
-          {"matcher": {"id": "byName", "options": "4xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]},
-          {"matcher": {"id": "byName", "options": "5xx"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]}
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5xx"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
         ]
       }
     },
@@ -375,8 +628,16 @@
       "type": "timeseries",
       "title": "API Errors by Error Code (5m Window)",
       "description": "Count of API errors per bounded error code over rolling 5-minute intervals.",
-      "gridPos": {"x": 12, "y": 13, "w": 12, "h": 6},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 6
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -385,15 +646,28 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "short",
           "decimals": 0,
           "noValue": "0",
-          "custom": {"drawStyle": "bars", "fillOpacity": 60}
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60
+          }
         },
         "overrides": []
       }
@@ -402,7 +676,12 @@
       "id": 300,
       "type": "row",
       "title": "Model Monitoring",
-      "gridPos": {"x": 0, "y": 19, "w": 24, "h": 1},
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
@@ -410,8 +689,16 @@
       "type": "timeseries",
       "title": "Inference Throughput & Failures",
       "description": "Per-second row prediction rate alongside model inference failure rate by variant.",
-      "gridPos": {"x": 0, "y": 20, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -425,18 +712,43 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "mean"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "mean"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "ops",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 12}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12
+          }
         },
         "overrides": [
           {
-            "matcher": {"id": "byRegexp", "options": ".*failures/s"},
-            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*failures/s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
           }
         ]
       }
@@ -446,8 +758,16 @@
       "type": "timeseries",
       "title": "Model Inference Latency (p50 / p95)",
       "description": "Model predict() execution latency in milliseconds by variant (suppressed when idle).",
-      "gridPos": {"x": 8, "y": 20, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 8,
+        "y": 20,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -461,14 +781,28 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
           "noValue": "Insufficient samples",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 10}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
         },
         "overrides": []
       }
@@ -478,8 +812,16 @@
       "type": "timeseries",
       "title": "Predicted Yield Distribution (p10 / p50 / p90)",
       "description": "Approximate p10/p50/p90 of predicted specific daily yield (kWh/kWp/day) over rolling 15-minute windows. Quantiles are interpolated inside fixed histogram buckets (1 kWh/kWp/day wide between 0 and 5), so treat values as coarse estimates, not exact predictions.",
-      "gridPos": {"x": 16, "y": 20, "w": 8, "h": 7},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 16,
+        "y": 20,
+        "w": 8,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -498,15 +840,28 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "suffix: kWh/kWp/day",
           "decimals": 2,
           "noValue": "Insufficient samples",
-          "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 8}
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8
+          }
         },
         "overrides": []
       }
@@ -515,7 +870,12 @@
       "id": 400,
       "type": "row",
       "title": "Governance & Input Validation",
-      "gridPos": {"x": 0, "y": 27, "w": 24, "h": 1},
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
@@ -523,8 +883,16 @@
       "type": "stat",
       "title": "Governance Rejections",
       "description": "Cumulative policy rejections (e.g., HTTP 409 prospective roof lag-policy guard).",
-      "gridPos": {"x": 0, "y": 28, "w": 6, "h": 5},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -536,7 +904,13 @@
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -545,8 +919,14 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "green", "value": null},
-              {"color": "blue", "value": 1}
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "blue",
+                "value": 1
+              }
             ]
           }
         },
@@ -558,8 +938,16 @@
       "type": "stat",
       "title": "Input Validation Rejections",
       "description": "Cumulative HTTP 422 client validation rejections (payload, feature, or roof geometry).",
-      "gridPos": {"x": 6, "y": 28, "w": 6, "h": 5},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 6,
+        "y": 28,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -571,7 +959,13 @@
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -580,9 +974,18 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "green", "value": null},
-              {"color": "orange", "value": 1},
-              {"color": "red", "value": 20}
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 20
+              }
             ]
           }
         },
@@ -594,8 +997,16 @@
       "type": "stat",
       "title": "Non-Finite Predictions (NaN/Inf)",
       "description": "Total non-finite model outputs detected. Any value > 0 indicates a critical inference defect.",
-      "gridPos": {"x": 12, "y": 28, "w": 6, "h": 5},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -607,7 +1018,13 @@
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -616,8 +1033,14 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "green", "value": null},
-              {"color": "red", "value": 1}
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
             ]
           }
         },
@@ -629,8 +1052,16 @@
       "type": "stat",
       "title": "Negative Predictions",
       "description": "Total negative specific yield predictions flagged with NEGATIVE_PREDICTION_WARNING.",
-      "gridPos": {"x": 18, "y": 28, "w": 6, "h": 5},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 18,
+        "y": 28,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -642,7 +1073,13 @@
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -651,8 +1088,14 @@
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              {"color": "green", "value": null},
-              {"color": "orange", "value": 1}
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
             ]
           }
         },
@@ -664,8 +1107,16 @@
       "type": "timeseries",
       "title": "Governance & Input Rejections Over Time (5m Window)",
       "description": "Rolling 5-minute counts of governance policy rejections and input validation rejections by code.",
-      "gridPos": {"x": 0, "y": 33, "w": 24, "h": 6},
-      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 24,
+        "h": 6
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
       "targets": [
         {
           "refId": "A",
@@ -679,15 +1130,28 @@
         }
       ],
       "options": {
-        "legend": {"displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"]},
-        "tooltip": {"mode": "multi", "sort": "desc"}
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
       },
       "fieldConfig": {
         "defaults": {
           "unit": "short",
           "decimals": 0,
           "noValue": "0",
-          "custom": {"drawStyle": "bars", "fillOpacity": 55}
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 55
+          }
         },
         "overrides": []
       }
@@ -764,6 +1228,111 @@
         },
         "overrides": []
       }
+    },
+    {
+      "id": 401,
+      "title": "Release authorization configured (not approval)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "solarselect_release_authorization_configured",
+          "refId": "A",
+          "legendFormat": "{{code}}",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "description": "Person4 local governance evidence. Configuration is not release approval; integrity reflects the last summary read. No external notification delivery is implied."
+    },
+    {
+      "id": 402,
+      "title": "Audit intact at last governance summary read",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 44,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "solarselect_governance_audit_intact",
+          "refId": "A",
+          "legendFormat": "{{code}}",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "description": "Person4 local governance evidence. Configuration is not release approval; integrity reflects the last summary read. No external notification delivery is implied."
+    },
+    {
+      "id": 403,
+      "title": "Release rejections by bounded code",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 44,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "sum by (code) (solarselect_release_rejections_total)",
+          "refId": "A",
+          "legendFormat": "{{code}}",
+          "instant": true
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "description": "Person4 local governance evidence. Configuration is not release approval; integrity reflects the last summary read. No external notification delivery is implied."
     }
   ],
   "_note": "Manual ECDF/DKW input drift gauges update only after explicit evaluation, including offline/synthetic tests. Legacy PSI alerts and outcome performance remain offline Python evaluations."

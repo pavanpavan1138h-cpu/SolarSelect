@@ -1,0 +1,53 @@
+{
+  "first_completed_regression": {
+    "tests": 663,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 658
+  },
+  "final_regression": {
+    "tests": 701,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 696
+  },
+  "governance": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38
+  },
+  "dedicated_api": {
+    "tests": 129,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 129
+  },
+  "continuation": {
+    "full_regression": {
+      "tests": 714,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 710
+    },
+    "dedicated_api": {
+      "tests": 129,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 129
+    },
+    "focused_core": {
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 52
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "train_rows": 5328,
+  "trees_identical_to_frozen_champion": false,
+  "inference_trees_identical_to_frozen_champion": true,
+  "two_fresh_runs_identical": true,
+  "max_abs_prediction_diff_vs_frozen": 1.7763568394002505e-15,
+  "probe_rows": 1128,
+  "dataset_sha256": "40b0367fc531fcfe96bbf589422ae13b05a3be95b171797bd086f16c43fd055b",
+  "diagnostics": {
+    "parameters_equal": true,
+    "tree_fields": {
+      "children_left": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "children_right": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "feature": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "threshold": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "value": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "impurity": {
+        "shapes_equal": true,
+        "exact": false,
+        "max_abs_diff": 6.075140390748857e-13
+      },
+      "n_node_samples": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      },
+      "weighted_n_node_samples": {
+        "shapes_equal": true,
+        "exact": true,
+        "max_abs_diff": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "page": "Overview",
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "page": "Roof Configuration",
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "page": "Energy Analysis",
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "page": "Financial Analysis",
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "page": "Recommendations",
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "page": "Model & MLOps Centre",
+    "exceptions": [],
+    "pass": true,
+    "governance_heading_present": true
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "authoritative_root": "C:\\Users\\nithe\\SOLAR-MLOPS-3 FINAL\\FINAL_MLOPs_NITH",
+  "previous_workspace_outdated_evidence": false,
+  "previous_source_extras_not_in_zip": [
+    "dvc.lock"
+  ],
+  "recovered": [
+    "dvc.lock"
+  ],
+  "changed_packaged_files": [
+    "PERSON4_START_HERE.md",
+    ".person2-local/observations.sqlite3",
+    "docs/governance/person4/GOVERNANCE_VERIFICATION_REPORT.md",
+    "reports/phase9/person4_governance/CHECKLIST_TRACEABILITY.md",
+    ".person4-local/governance_audit.jsonl"
+  ],
+  "protected_files_verified": 435,
+  "protected_files_changed": [],
+  "source_zip_unchanged": true,
+  "checklist_complete": 46,
+  "checklist_partial": 6,
+  "checklist_documented": 4,
+  "deliverables_present": 12,
+  "fresh_full_suite": {
+    "protected_files_checked": 435,
+    "protected_files_changed": [],
+    "total_tests": 714,
+    "passed": 710,
+    "skipped": 4,
+    "failed": 0,
+    "governance_cases": 51,
+    "api_selection_cases": 129,
+    "source_zip_sha256": "a7cfe60642632b84d89863ac74c4d1fa0f03a740cad36dd9bc263291606e90de"
+  },
+  "chrome_checked_pages": [
+    "Overview",
+    "Roof Configuration",
+    "Energy Analysis",
+    "Financial Analysis",
+    "Recommendations",
+    "Model & MLOps Centre"
+  ],
+  "chrome_executed": [
+    "Placement: FEASIBLE,189 panels,84.105 kWp",
+    "Genuine historical predictions via frozen API",
+    "Governance audit Verified and approval Review required",
+    "Peer model card expanded and MODEL_CARDS document read",
+    "SIMULATED stable: STABLE,0 drifted features",
+    "SIMULATED +15 C: DRIFTED,1 drifted feature",
+    "Grafana provisioned dashboard with actual Prometheus metrics"
+  ],
+  "live_evidence": "live-verification.json",
+  "remaining_gaps": [
+    "4 Docker-dependent test skips",
+    "Real approver roster and policy/threshold sign-off intentionally empty",
+    "External notification delivery and production infrastructure unconfigured",
+    "Source rights/legal applicability and GOSL require real accountable decisions"
+  ],
+  "all_four_local_integrations_working": true,
+  "application_files_recovered_or_edited": [
+    "dvc.lock",
+    "PERSON4_START_HERE.md",
+    "docs/governance/person4/GOVERNANCE_VERIFICATION_REPORT.md",
+    "reports/phase9/person4_governance/CHECKLIST_TRACEABILITY.md"
+  ],
+  "expected_runtime_updates": [
+    ".person2-local/observations.sqlite3",
+    ".person4-local/governance_audit.jsonl"
+  ],
+  "local_verification_directory": ".person4-local/nith-verification/",
+  "genuine_monitoring_screenshot": "live-monitoring.jpg",
+  "live_urls": {
+    "dashboard": "http://127.0.0.1:19501",
+    "frozen_api": "http://127.0.0.1:19000/docs",
+    "registered_api": "http://127.0.0.1:19001/docs",
+    "versioned_api": "http://127.0.0.1:19010/docs",
+    "prometheus": "http://127.0.0.1:19090",
+    "grafana": "http://127.0.0.1:13000/d/solarselect-mon/solarselect-monitoring"
+  }
+}

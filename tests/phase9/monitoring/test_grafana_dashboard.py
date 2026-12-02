@@ -73,7 +73,7 @@ def test_dashboard_structure_sections_and_grid():
     ]
 
     data_panels = [p for p in panels if p["type"] != "row"]
-    assert len(data_panels) == 19  # existing 18 panels plus manual data drift
+    assert len(data_panels) == 22  # existing19 plus three Person4 governance panels
     for p in data_panels:
         gp = p["gridPos"]
         assert 0 <= gp["x"] < 24 and 1 <= gp["w"] <= 24 and gp["x"] + gp["w"] <= 24

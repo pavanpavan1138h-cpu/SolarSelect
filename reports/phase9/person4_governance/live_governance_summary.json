@@ -1,0 +1,158 @@
+{
+  "scope": "local academic demonstration",
+  "model_cards": {
+    "evidence": "reports/phase9/person4_governance/model_evidence.json",
+    "models": [
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "version": "1",
+        "algorithm": "ExtraTrees",
+        "alias": "champion",
+        "status": "Frozen historical primary; lifecycle v1 imported, formal approver TBD",
+        "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+        "units": "kWh/kWp/day",
+        "feature_count": 29,
+        "sha256": "39b4a11beb5423dff926e43b4594b7938957183daaa16f16bdea7e5dc54ecfe9",
+        "test_metrics": {
+          "rows": 1128,
+          "mae": 0.9049679701742344,
+          "rmse": 1.070044738663775,
+          "r2": 0.257957339502925,
+          "bias_actual_minus_predicted": -0.10356736476879873
+        },
+        "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+        "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+        "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+        "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+      },
+      {
+        "name": "SolarSelect-Yield-FullCohort",
+        "version": "1",
+        "algorithm": "ElasticNet",
+        "alias": "campus-tracking-conditional",
+        "status": "Conditional campus tracking; final notebook metrics reconciled; formal erratum acknowledgement TBD; excluded from default API",
+        "metrics_evidence": "Frozen artifact scoring; Full reconciliation addendum: reports/phase9/person4_governance/full_cohort_reconciliation.json",
+        "units": "kWh/kWp/day",
+        "feature_count": 29,
+        "sha256": "93cb7b3b0a486c7e0e1f1fc974dfa9926236cb1b461d1c7321d7e315b9b4f49e",
+        "test_metrics": {
+          "rows": 1232,
+          "mae": 1.116020982276195,
+          "rmse": 1.9461600651800934,
+          "r2": 0.741614056199897,
+          "bias_actual_minus_predicted": -0.3274002544713195
+        },
+        "intended_use": "Historical Campus 1 site-day tracking with genuine historical lags",
+        "prohibited_use": "New rooftops/climates, guaranteed savings, structural or electrical design, causal inference",
+        "owner_role": "Person 1 model/data; appointed owner/reviewer TBD",
+        "uncertainty": "No calibrated prediction interval; aggregate error is not a confidence interval."
+      }
+    ]
+  },
+  "lifecycle_registry": {
+    "available": true,
+    "ledger_intact": true,
+    "pointer_verified": true,
+    "production_version": "1",
+    "versions": [
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "version": "1",
+        "stage": "production",
+        "evaluation_verdict": null
+      },
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "version": "2",
+        "stage": "validated",
+        "evaluation_verdict": "ACCEPT"
+      }
+    ],
+    "aliases": [
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "alias": "production",
+        "version": "1"
+      },
+      {
+        "name": "SolarSelect-Yield-PeerCohort",
+        "alias": "validated",
+        "version": "2"
+      }
+    ],
+    "recent_decisions": [
+      {
+        "seq": 1,
+        "ts": "2026-12-01T19:29:33+00:00",
+        "event": "BOOTSTRAPPED",
+        "version": "1"
+      },
+      {
+        "seq": 2,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "CANDIDATE_REGISTERED",
+        "version": "2"
+      },
+      {
+        "seq": 3,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "EVALUATED",
+        "version": "2"
+      },
+      {
+        "seq": 4,
+        "ts": "2026-12-01T19:29:53+00:00",
+        "event": "VALIDATED",
+        "version": "2"
+      }
+    ],
+    "ledger_entries": 4,
+    "genuine_store_mutated": false
+  },
+  "approval": {
+    "configured": false,
+    "status": "REVIEW_REQUIRED",
+    "policy_review_owner": "TBD",
+    "automatic_promotion": false
+  },
+  "audit": {
+    "intact": true,
+    "entries": 1984,
+    "private_records_exposed": false
+  },
+  "gosl": {
+    "status": "UNDEFINED",
+    "acceptance_criteria": null
+  },
+  "documents": [
+    "AI_GOVERNANCE_FRAMEWORK.md",
+    "MODEL_CARDS.md",
+    "RESPONSIBLE_AI_FRAMEWORK.md",
+    "MODEL_RISK_ASSESSMENT.md",
+    "REGULATORY_COMPLIANCE_MAPPING.md",
+    "DATASET_PROVENANCE_REPORT.md",
+    "DRIFT_RESPONSE_POLICY.md",
+    "RETRAINING_APPROVAL_POLICY.md",
+    "DEPLOYMENT_ROLLBACK_POLICY.md",
+    "INCIDENT_MANAGEMENT_POLICY.md",
+    "GOVERNANCE_AUDIT_TRAIL.md",
+    "GOVERNANCE_VERIFICATION_REPORT.md"
+  ],
+  "limitations": [
+    "Known Melbourne campus historical inference only",
+    "Prospective roofs require an approved lag policy",
+    "No legal compliance or ISO/NIST certification claim",
+    "Local OS/filesystem control; production gateway/ACL review required"
+  ],
+  "active_serving": {
+    "source": "local",
+    "registered_name": null,
+    "registered_version": null,
+    "cohort": "peer_cohort",
+    "units": "kWh/kWp/day"
+  },
+  "drift": {
+    "status": "INSUFFICIENT_DATA",
+    "mode": "INSUFFICIENT_DATA"
+  }
+}

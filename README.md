@@ -1,5 +1,11 @@
 # SolarSelect — An End-to-End MLOps System for AI-Based Solar Panel Selection
 
+## Current integrated working project — 2 December 2026
+
+This version combines the application and monitoring, persistent data drift checks, retraining/model versioning, and Governance & Responsible AI work. Fresh verification in `FINAL_MLOPs_NITH` completed with **710 passed, 0 failed, and 4 Docker-dependent skips**. Native Prometheus/Grafana integration was also exercised locally. Approved model, dataset, and registry assets were preserved; release approvals and production/legal readiness retain the documented gaps.
+
+Start with [the current setup and verified URLs](PERSON4_START_HERE.md), [the governance checklist](reports/phase9/person4_governance/CHECKLIST_TRACEABILITY.md), and [the fresh verification evidence](reports/phase9/person4_governance/final_nith/FINAL_VERIFICATION.json). Datasets and frozen model artifacts retain the existing DVC workflow; environments, credentials, private audit state and disposable verification services are not published to Git. The older phase-status tables below describe the original project milestones; use the current handoff and verification documents for the integrated implementation status.
+
 [![Python 3.13.9](https://img.shields.io/badge/python-3.13.9-blue.svg)](https://www.python.org/downloads/release/python-3139/)
 [![License: ODbL / Academic](https://img.shields.io/badge/license-Academic%20Open-green.svg)](#licensing)
 [![Status: Phase 7 Design Active](https://img.shields.io/badge/status-Phase%207%20Design%20Active-orange.svg)](#authoritative-project-status-phases-110)
