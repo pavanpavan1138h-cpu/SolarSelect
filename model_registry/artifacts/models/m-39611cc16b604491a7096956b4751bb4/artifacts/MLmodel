@@ -1,0 +1,56 @@
+artifact_path: file:///private/tmp/claude-501/-Users-apple-Desktop-eval-bench/294bac6d-b304-4eaf-916b-56afab25afcc/scratchpad/full/SolarSelect/model_registry/artifacts/models/m-39611cc16b604491a7096956b4751bb4/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.16
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.7.2
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-39611cc16b604491a7096956b4751bb4
+model_size_bytes: 22201159
+model_uuid: m-39611cc16b604491a7096956b4751bb4
+prompts: null
+run_id: 33d1308a2b384d3f816057accc8ec059
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "kWp", "required": true}, {"type": "double",
+    "name": "lat", "required": true}, {"type": "double", "name": "Lon", "required":
+    true}, {"type": "long", "name": "day_of_year", "required": true}, {"type": "long",
+    "name": "month", "required": true}, {"type": "long", "name": "day_of_week", "required":
+    true}, {"type": "long", "name": "is_weekend", "required": true}, {"type": "double",
+    "name": "sin_doy", "required": true}, {"type": "double", "name": "cos_doy", "required":
+    true}, {"type": "double", "name": "sin_month", "required": true}, {"type": "double",
+    "name": "cos_month", "required": true}, {"type": "double", "name": "solar_declination_deg",
+    "required": true}, {"type": "double", "name": "solar_noon_elevation_deg", "required":
+    true}, {"type": "double", "name": "solar_noon_zenith_deg", "required": true},
+    {"type": "double", "name": "daylight_hours", "required": true}, {"type": "double",
+    "name": "extraterrestrial_radiation_h0", "required": true}, {"type": "long", "name":
+    "has_valid_lag1", "required": true}, {"type": "double", "name": "lag1_daily_yield",
+    "required": true}, {"type": "double", "name": "lag2_daily_yield", "required":
+    true}, {"type": "double", "name": "lag7_daily_yield", "required": true}, {"type":
+    "double", "name": "rolling_mean_7d_yield", "required": true}, {"type": "double",
+    "name": "rolling_std_7d_yield", "required": true}, {"type": "double", "name":
+    "rolling_mean_14d_yield", "required": true}, {"type": "double", "name": "rolling_mean_30d_yield",
+    "required": true}, {"type": "double", "name": "lag1_temp_mean", "required": true},
+    {"type": "double", "name": "lag1_temp_max", "required": true}, {"type": "double",
+    "name": "lag1_temp_min", "required": true}, {"type": "double", "name": "lag1_temp_range",
+    "required": true}, {"type": "double", "name": "lag1_rh_mean", "required": true}]'
+  outputs: '[{"type": "double", "name": "target_daily_yield", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-01 19:29:32.304922'

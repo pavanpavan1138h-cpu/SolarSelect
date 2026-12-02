@@ -1,0 +1,9 @@
+{
+  "train_rows": 5328,
+  "trees_identical_to_frozen_champion": true,
+  "two_fresh_runs_identical": true,
+  "max_abs_prediction_diff_vs_frozen": 1.7763568394002505e-15,
+  "probe_rows": 1128,
+  "dataset_sha256": "40b0367fc531fcfe96bbf589422ae13b05a3be95b171797bd086f16c43fd055b",
+  "ok": true
+}

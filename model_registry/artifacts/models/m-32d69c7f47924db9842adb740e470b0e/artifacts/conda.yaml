@@ -1,0 +1,10 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.13.16
+- pip<=26.2.1
+- pip:
+  - mlflow==3.18.0
+  - scikit-learn==1.7.2
+  - skops==0.16.0
+name: mlflow-env

@@ -1,0 +1,72 @@
+{
+  "_note": "Retraining and promotion policy. Values marked 'provisional' are engineering defaults that were NOT supplied by the project owner; they must be confirmed before production use (same status as monitoring/configs/alert_rules.json). Changing any value changes the policy hash recorded in every retraining run.",
+  "policy_version": "1.0.0",
+  "model": {
+    "registered_name": "SolarSelect-Yield-PeerCohort",
+    "cohort": "peer_cohort",
+    "target": "target_daily_yield",
+    "units": "kWh/kWp/day",
+    "algorithm": "ExtraTreesRegressor",
+    "trusted_skops_types": ["sklearn.tree._tree.Tree"]
+  },
+  "dataset": {
+    "features_file": "data/processed/unisolar/peer_cohort/features.csv",
+    "feature_dictionary": "data/processed/unisolar/feature_dictionary.csv",
+    "date_column": "Date",
+    "site_column": "SiteKey",
+    "target_column": "target_daily_yield",
+    "min_train_rows": 3000,
+    "basis": "Features are produced ONLY by src/prepare_phase3_data.py (DVC stage prepare_phase3_data). Retraining never recomputes lag/rolling/calendar features, so training and serving share one feature definition."
+  },
+  "training": {
+    "seed": 42,
+    "hyperparameters": {
+      "n_estimators": 100, "max_depth": 12, "min_samples_split": 2,
+      "min_samples_leaf": 1, "max_features": 0.8, "n_jobs": -1
+    },
+    "basis": "Identical to the frozen Phase 5 primary model (models/phase5/final_model_metadata.json). Retraining refreshes the data, not the algorithm; any hyperparameter change is a new model-development task."
+  },
+  "triggers": {
+    "performance_mae_ratio": 1.25,
+    "performance_min_labelled_rows": 100,
+    "drift_max_psi": 0.25,
+    "drift_min_rows": 300,
+    "min_new_labelled_rows": 500,
+    "max_model_age_days": 90,
+    "soft_triggers_required": 2,
+    "cooldown_days": 14,
+    "drift_excluded_features": ["day_of_year", "month", "day_of_week", "is_weekend", "sin_doy", "cos_doy", "sin_month",
+      "cos_month", "solar_declination_deg", "solar_noon_elevation_deg", "solar_noon_zenith_deg", "daylight_hours",
+      "extraterrestrial_radiation_h0", "has_valid_lag1"],
+    "drift_exclusion_basis": "Calendar and solar-geometry features are deterministic functions of the date: a new season always shifts them (PSI > 5 on 'month' for March-April data) without any change in the process being modelled. Drift is therefore scanned on observed inputs only (site mix, lagged yields, rolling yields, lagged weather).",
+    "basis": "performance_mae_ratio and drift_max_psi equal the thresholds of PerformanceDegradation / FeatureDriftAlert in monitoring/configs/alert_rules.json (provisional there as well). drift_min_rows=300 keeps at least ~30 rows per PSI decile (a 5-day, ~100-row window produced PSI 7 purely from sampling noise). The other values are provisional: 500 rows ~ one month of the 22-site cohort; 90 days because training covered one season sequence only (May-Feb)."
+  },
+  "evaluation": {
+    "holdout_days": 21,
+    "min_eval_rows": 300,
+    "bootstrap_iterations": 2000,
+    "bootstrap_seed": 2026,
+    "min_site_rows": 15,
+    "basis": "The evaluation window is the most recent block of dates, strictly after the candidate's training window and after the champion's training window, so neither model has seen it."
+  },
+  "acceptance": {
+    "max_mae_regression_pct": 2.0,
+    "max_rmse_regression_pct": 2.0,
+    "max_r2_drop": 0.02,
+    "max_abs_bias": 0.30,
+    "reject_if_significantly_worse": true,
+    "max_site_mae_regression_pct": 30.0,
+    "max_sites_regressed": 3,
+    "must_beat_persistence": true,
+    "improvement_threshold_pct": 1.0,
+    "basis": "provisional. The champion is only replaced when the candidate is within a small tolerance of the champion on MAE/RMSE/R2, is not significantly worse (the 95% paired date-block bootstrap interval of the relative MAE change must not lie wholly above zero), beats the lag-1 persistence baseline, keeps bias bounded and does not collapse on individual sites. A 3-week window cannot prove superiority (daily model-vs-model error differences are noisy), so 'IMPROVED' (significant gain) is reported separately from 'accepted' (non-inferior)."
+  },
+  "promotion": {
+    "required_evaluation_verdict": "ACCEPT",
+    "require_named_approver": true,
+    "auto_promote": false,
+    "serving_smoke_rows": 8,
+    "serving_parity_atol": 1e-9,
+    "basis": "Nothing is promoted automatically (see FeatureDriftAlert / PerformanceDegradation runbooks: 'Never auto-promote'). A human approver is recorded in the ledger."
+  }
+}
