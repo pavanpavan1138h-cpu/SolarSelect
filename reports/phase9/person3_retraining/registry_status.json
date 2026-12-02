@@ -1,0 +1,43 @@
+{
+  "directory": "/private/tmp/claude-501/-Users-apple-Desktop-eval-bench/294bac6d-b304-4eaf-916b-56afab25afcc/scratchpad/full/SolarSelect/model_registry",
+  "initialised": true,
+  "versions": [
+    {
+      "version": 1,
+      "stage": "production",
+      "aliases": [
+        "production"
+      ],
+      "run_id": "33d1308a2b384d3f816057accc8ec059",
+      "train_end": "2022-02-28",
+      "verdict": null
+    },
+    {
+      "version": 2,
+      "stage": "validated",
+      "aliases": [
+        "validated"
+      ],
+      "run_id": "3030cd0683ae4ddaa1a21a7db18d5f14",
+      "train_end": "2022-04-02",
+      "verdict": "ACCEPT"
+    }
+  ],
+  "ledger": {
+    "entries": 4,
+    "intact": true,
+    "problems": []
+  },
+  "production_per_ledger": "1",
+  "previous_per_ledger": null,
+  "alias_production": "1",
+  "alias_previous": null,
+  "alias_candidate": null,
+  "alias_validated": "2",
+  "pointer": {
+    "valid": true,
+    "version": "1",
+    "ledger_seq": 1
+  },
+  "consistent": true
+}

@@ -1,0 +1,38 @@
+# Retraining pipeline as a DVC graph (Phase 9, Person 3). Additive: the root dvc.yaml is untouched.
+# Run from this directory:   dvc repro        (wdir points back at the repository root)
+# It re-uses the root stage `prepare_phase3_data` outputs as inputs, so a data update flows:
+#   prepare_phase3_data (root dvc.yaml) -> check_triggers -> retrain_candidate
+# Registration/evaluation state lives in model_registry/ (MLflow + ledger), not in DVC outputs; promotion is a
+# separate human-approved command (scripts/lifecycle.py promote) and is deliberately NOT a DVC stage.
+stages:
+  check_triggers:
+    wdir: ../..
+    cmd: python scripts/lifecycle.py triggers > reports/phase9/person3_retraining/trigger_evaluation.json
+    deps:
+      - scripts/lifecycle.py
+      - src/model_lifecycle
+      - data/processed/unisolar/peer_cohort/features.csv
+      - model_registry/ledger.jsonl
+    params:
+      - configs/retraining_policy.json:triggers
+    outs:
+      - reports/phase9/person3_retraining/trigger_evaluation.json:
+          cache: false
+
+  retrain_candidate:
+    wdir: ../..
+    cmd: python scripts/lifecycle.py retrain --actor dvc-pipeline > reports/phase9/person3_retraining/retrain_run.json
+    deps:
+      - scripts/lifecycle.py
+      - src/model_lifecycle
+      - data/processed/unisolar/peer_cohort/features.csv
+      - data/processed/unisolar/feature_dictionary.csv
+      - reports/phase9/person3_retraining/trigger_evaluation.json
+    params:
+      - configs/retraining_policy.json:training
+      - configs/retraining_policy.json:evaluation
+      - configs/retraining_policy.json:acceptance
+      - configs/retraining_policy.json:dataset
+    outs:
+      - reports/phase9/person3_retraining/retrain_run.json:
+          cache: false

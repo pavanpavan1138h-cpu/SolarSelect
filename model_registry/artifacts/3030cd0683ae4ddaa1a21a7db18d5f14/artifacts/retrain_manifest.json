@@ -1,0 +1,67 @@
+{
+  "policy_sha256": "c85b762afe8f904f2852c37cf6ea5b4a04e071286b85c6064bab8f57ff0402ac",
+  "policy_version": "1.0.0",
+  "seed": 42,
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 12,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": 0.8,
+    "n_jobs": -1
+  },
+  "windows": {
+    "train_start": "2021-05-01",
+    "train_end": "2022-04-02",
+    "train_rows": 6003,
+    "eval_start": "2022-04-03",
+    "eval_end": "2022-04-23",
+    "eval_rows": 453,
+    "train_keys_sha256": "eda45b9d6007119b572d0c8c2bf2563fe3aaf5d8d5f2eb199047c10663df80a6",
+    "eval_keys_sha256": "c760c451d6395b084d3a1c4631892ba58d1cb3aeed2a27d784d236464992c3f8",
+    "overlap_rows": 0
+  },
+  "dataset": {
+    "path": "data/processed/unisolar/peer_cohort/features.csv",
+    "sha256": "40b0367fc531fcfe96bbf589422ae13b05a3be95b171797bd086f16c43fd055b",
+    "md5": "8869a1969ca3b4f163aaf57093ddbd60",
+    "rows": 6456,
+    "dvc_recorded_md5": "8869a1969ca3b4f163aaf57093ddbd60"
+  },
+  "code": {
+    "commit": "b5fd39b7c9377e4be7691bd44031e04f7472288d",
+    "source": "ARCHIVE_MANIFEST.json",
+    "dirty": null
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+    "libraries": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3",
+      "mlflow": "3.18.0",
+      "skops": "0.16.0",
+      "joblib": "1.5.2"
+    }
+  },
+  "trigger": {
+    "decision": "RETRAIN",
+    "reason": "soft triggers corroborate",
+    "as_of": "2022-04-23",
+    "hard_triggers": [],
+    "soft_triggers": [
+      {
+        "trigger": "new_labelled_data",
+        "detail": "1128 labelled site-days since 2022-02-28"
+      },
+      {
+        "trigger": "feature_drift",
+        "detail": "max PSI 3.340 on lag1_temp_mean"
+      }
+    ]
+  },
+  "evaluation_prediction_fingerprint": "90fea8156716b2b3ecaf3418cd168c80a1aa487127515b6066b2fa98fe0da666",
+  "parent_version": "1"
+}
