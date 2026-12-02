@@ -1,0 +1,3 @@
+mlflow==3.18.0
+scikit-learn==1.7.2
+skops==0.16.0

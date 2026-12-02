@@ -1,0 +1,206 @@
+
+### 1. bootstrap: import frozen Phase 5 champion as v1 (production)
+{
+  "bootstrapped_version": "1"
+}
+Successfully registered model 'SolarSelect-Yield-PeerCohort'.
+Created version '1' of model 'SolarSelect-Yield-PeerCohort'.
+
+### 2. reproduce: retraining pipeline rebuilds the frozen champion exactly
+{
+  "train_rows": 5328,
+  "trees_identical_to_frozen_champion": true,
+  "two_fresh_runs_identical": true,
+  "max_abs_prediction_diff_vs_frozen": 1.7763568394002505e-15,
+  "probe_rows": 1128,
+  "dataset_sha256": "40b0367fc531fcfe96bbf589422ae13b05a3be95b171797bd086f16c43fd055b",
+  "ok": true
+}
+
+### 3. triggers: should retraining happen?
+{
+ "decision": "RETRAIN",
+ "reason": "soft triggers corroborate",
+ "as_of": "2022-04-23",
+ "hard_triggers": [],
+ "soft_triggers": [
+  {
+   "trigger": "new_labelled_data",
+   "detail": "1128 labelled site-days since 2022-02-28"
+  },
+  {
+   "trigger": "feature_drift",
+   "detail": "max PSI 3.340 on lag1_temp_mean"
+  }
+ ]
+}
+
+### 4. retrain: train candidate, register, evaluate vs production, gate
+Registered model 'SolarSelect-Yield-PeerCohort' already exists. Creating a new version of this model...
+Created version '2' of model 'SolarSelect-Yield-PeerCohort'.
+{
+ "trained": true,
+ "version": "2",
+ "stage": "validated",
+ "verdict": "ACCEPT",
+ "improvement": "NON_INFERIOR",
+ "failed_checks": [],
+ "metrics": {
+  "candidate": {
+   "n": 453,
+   "mae": 0.8642692158144992,
+   "rmse": 1.020089512595294,
+   "r2": 0.11022812100730872,
+   "bias_actual_minus_pred": 0.1009692393084525,
+   "target_mean": 2.396746301726254,
+   "mae_pct_of_mean": 36.060104283545165
+  },
+  "champion": {
+   "n": 453,
+   "mae": 0.8834341690335963,
+   "rmse": 1.0660023240987768,
+   "r2": 0.028330851571551463,
+   "bias_actual_minus_pred": -0.27099970250866484,
+   "target_mean": 2.396746301726254,
+   "mae_pct_of_mean": 36.85972805704566
+  },
+  "persistence": {
+   "n": 453,
+   "mae": 0.9134901189981018,
+   "rmse": 1.1884517932650414,
+   "r2": -0.20771719907648767,
+   "bias_actual_minus_pred": 0.09677654272315354,
+   "target_mean": 2.396746301726254,
+   "mae_pct_of_mean": 38.11375940541398
+  }
+ },
+ "relative_change_vs_champion_pct": {
+  "mae": -2.1693697041469395,
+  "rmse": -4.3070085745168125,
+  "r2_abs_diff": 0.08189726943575726
+ },
+ "manifest_sha256": "5a9a6f36c526b0746e33ec9d814bcb6759a5c7e2413f1134a4ba1896b9544c57",
+ "elapsed_seconds": 4.45
+}
+
+### 5. status before promotion (v2 validated, v1 production)
+{
+ "versions": [
+  {
+   "version": 1,
+   "stage": "production",
+   "aliases": [
+    "production"
+   ],
+   "run_id": "7faa57fa38a8408285baca7497b66efe",
+   "train_end": "2022-02-28",
+   "verdict": null
+  },
+  {
+   "version": 2,
+   "stage": "validated",
+   "aliases": [
+    "validated"
+   ],
+   "run_id": "55436aa713fd4a88b40880fbaeb4f038",
+   "train_end": "2022-04-02",
+   "verdict": "ACCEPT"
+  }
+ ],
+ "production_per_ledger": "1",
+ "alias_production": "1",
+ "alias_validated": "2",
+ "consistent": true
+}
+
+### 6. promote v2 with a named approver
+{
+  "promoted": "2",
+  "previous": "1",
+  "ledger_seq": 5
+}
+
+### 7. API serves v2
+{
+  "ready_status_code": 200,
+  "served_version": "2",
+  "expected_version": "2",
+  "predict_status_code": 200,
+  "predictions_match_registered_reference": true,
+  "ok": true
+}
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+### 8. rollback to v1
+{
+  "production": "1",
+  "rolled_back_from": "2",
+  "ledger_seq": 6
+}
+
+### 9. API serves v1 again
+{
+  "ready_status_code": 200,
+  "served_version": "1",
+  "expected_version": "1",
+  "predict_status_code": 200,
+  "predictions_match_registered_reference": true,
+  "ok": true
+}
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+### 10. corrupt the production pointer: API must fail closed, reconcile must recover
+{
+ "pointer": {
+  "valid": false,
+  "problem": "production pointer failed its integrity check"
+ },
+ "consistent": false
+}
+{
+  "ready_status_code": 200,
+  "served_version": "1",
+  "expected_version": "1",
+  "predict_status_code": 200,
+  "predictions_match_registered_reference": true,
+  "ok": true
+}
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+### 11. final status
+{
+ "versions": [
+  {
+   "version": 1,
+   "stage": "production",
+   "aliases": [
+    "production"
+   ],
+   "run_id": "7faa57fa38a8408285baca7497b66efe",
+   "train_end": "2022-02-28",
+   "verdict": null
+  },
+  {
+   "version": 2,
+   "stage": "archived",
+   "aliases": [],
+   "run_id": "55436aa713fd4a88b40880fbaeb4f038",
+   "train_end": "2022-04-02",
+   "verdict": "ACCEPT"
+  }
+ ],
+ "ledger": {
+  "entries": 6,
+  "intact": true,
+  "problems": []
+ },
+ "production_per_ledger": "1",
+ "pointer": {
+  "valid": true,
+  "version": "1",
+  "ledger_seq": 6
+ },
+ "consistent": true
+}
+
+DRILL COMPLETE: registry at /private/tmp/claude-501/-Users-apple-Desktop-eval-bench/294bac6d-b304-4eaf-916b-56afab25afcc/scratchpad/drill/registry

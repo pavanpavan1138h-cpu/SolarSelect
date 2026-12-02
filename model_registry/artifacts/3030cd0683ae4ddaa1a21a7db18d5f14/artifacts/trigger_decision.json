@@ -1,0 +1,65 @@
+{
+  "decision": "RETRAIN",
+  "reason": "soft triggers corroborate",
+  "as_of": "2022-04-23",
+  "hard_triggers": [],
+  "soft_triggers": [
+    {
+      "trigger": "new_labelled_data",
+      "detail": "1128 labelled site-days since 2022-02-28"
+    },
+    {
+      "trigger": "feature_drift",
+      "detail": "max PSI 3.340 on lag1_temp_mean"
+    }
+  ],
+  "cooldown": {
+    "active": false,
+    "days": 14
+  },
+  "signals": {
+    "performance": {
+      "status": "OK",
+      "n": 1128,
+      "mae": 0.9049679701742342,
+      "reference_mae": 0.905,
+      "mae_ratio_to_reference": 0.9999646079273307,
+      "threshold": 1.25
+    },
+    "new_labelled_rows": {
+      "rows": 1128,
+      "since": "2022-02-28",
+      "threshold": 500
+    },
+    "model_age_days": {
+      "days": 54,
+      "threshold": 90
+    },
+    "feature_drift": {
+      "status": "OK",
+      "max_psi": 3.3401649080109945,
+      "worst_feature": "lag1_temp_mean",
+      "features": {
+        "lag1_temp_mean": 3.3402,
+        "lag1_temp_max": 2.5563,
+        "lag1_temp_min": 1.9989,
+        "rolling_mean_14d_yield": 1.8539,
+        "rolling_mean_30d_yield": 1.7704,
+        "rolling_mean_7d_yield": 1.1285,
+        "rolling_std_7d_yield": 0.9426,
+        "lag7_daily_yield": 0.3656
+      },
+      "features_scanned": 15,
+      "threshold": 0.25
+    }
+  },
+  "champion_version": "1",
+  "note": "Drift is advisory; retraining output is a candidate and is never promoted automatically.",
+  "dataset": {
+    "path": "data/processed/unisolar/peer_cohort/features.csv",
+    "sha256": "40b0367fc531fcfe96bbf589422ae13b05a3be95b171797bd086f16c43fd055b",
+    "md5": "8869a1969ca3b4f163aaf57093ddbd60",
+    "rows": 6456,
+    "dvc_recorded_md5": "8869a1969ca3b4f163aaf57093ddbd60"
+  }
+}

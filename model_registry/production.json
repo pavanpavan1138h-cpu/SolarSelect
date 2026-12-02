@@ -1,0 +1,15 @@
+{
+ "activated_at": "2026-12-01T19:29:33+00:00",
+ "approved_by": "phase9-person3 (bootstrap of frozen Phase 5 champion)",
+ "artifact_sha256": "77b1294e5c1d370a82e7beaf76961463885a6dfa756fa293048e95758a14b35f",
+ "event": "BOOTSTRAPPED",
+ "ledger_event_hash": "11a985d12b061135324957d6d2d0e5ef3efb8a17d3222df627790fc04c3a513e",
+ "ledger_seq": 1,
+ "model_id": "m-39611cc16b604491a7096956b4751bb4",
+ "pointer_sha256": "6a1166cf7ad03b3b964562439603203edc129e39bba7743fdffdbecd922a6462",
+ "previous_version": null,
+ "registered_name": "SolarSelect-Yield-PeerCohort",
+ "run_id": "33d1308a2b384d3f816057accc8ec059",
+ "schema": 1,
+ "version": "1"
+}
